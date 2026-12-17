@@ -1,37 +1,61 @@
-\documentclass[tikz,border=3bp]{standalone}
+\documentclass[tikz,border=4bp]{standalone}
 \ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
 \usepackage{mathptmx}
-\usetikzlibrary{arrows.meta}
-\definecolor{ink}{HTML}{11283E}
-\definecolor{blue}{HTML}{10477D}
-\definecolor{ok}{HTML}{087B5C}
-\definecolor{miss}{HTML}{CD5718}
-\definecolor{line}{HTML}{ABC3D7}
+\usetikzlibrary{arrows.meta,positioning,backgrounds}
+\definecolor{ink}{HTML}{0F172A}
+\definecolor{muted}{HTML}{475569}
+\definecolor{navy}{HTML}{0B4F8A}
+\definecolor{ok}{HTML}{0B7A5C}
+\definecolor{miss}{HTML}{C84B11}
+\definecolor{line}{HTML}{CBD5E1}
+\definecolor{cardbg}{HTML}{F8FAFC}
+\definecolor{okbg}{HTML}{E6F5F0}
+\definecolor{missbg}{HTML}{FCECE4}
+\definecolor{mist}{HTML}{E8F1F8}
 \begin{document}
-\begin{tikzpicture}[x=1bp,y=-1bp,text=ink,font=\fontsize{9}{10}\selectfont,
+\begin{tikzpicture}[x=1bp,y=-1bp,text=ink,font=\fontsize{8.5}{10}\selectfont,
     >=Stealth, every node/.style={inner sep=0pt}]
-\path[use as bounding box] (0,0) rectangle (476,78);
-\node[anchor=west,font=\bfseries\small] at (1,6) {Identical paths};
-\node[anchor=west,font=\bfseries\small] at (199,6) {Read step};
-\node[anchor=west,font=\bfseries\small] at (318,6) {Accuracy};
-\draw[line] (0,15)--(180,15) (198,15)--(296,15) (317,15)--(476,15);
-\node at (91,6) {Step 1};
-\node at (155,6) {Step 2};
-\foreach \i/\y in {1/32,2/62}{
-  \node[anchor=west] at (2,\y) {Chain \i};
-  \draw[->,line,line width=.8bp] (103,\y)--(142,\y);
-  \fill[ok] (91,\y) circle[radius=7bp];
-  \node[text=white] at (91,\y) {\bfseries 1};
-  \draw[miss,line width=1.1bp] (149,\y-6) rectangle (161,\y+6);
-  \node[text=miss] at (155,\y) {\bfseries 0};
-  \node[anchor=west] at (199,\y) {$\rho_{\i}=\i$};
+\path[use as bounding box] (0,0) rectangle (482,88);
+
+% Subtle panel cards
+\fill[cardbg,draw=line,line width=0.6bp,rounded corners=3bp] (1,18) rectangle (192,86);
+\fill[cardbg,draw=line,line width=0.6bp,rounded corners=3bp] (202,18) rectangle (324,86);
+\fill[cardbg,draw=line,line width=0.6bp,rounded corners=3bp] (334,18) rectangle (481,86);
+
+% Section headers
+\node[anchor=west,font=\bfseries] at (4,9) {Identical paths};
+\node[text=muted,font=\footnotesize] at (100,9) {Step 1};
+\node[text=muted,font=\footnotesize] at (164,9) {Step 2};
+\node[anchor=west,font=\bfseries] at (205,9) {Index-specific read};
+\node[anchor=west,font=\bfseries] at (337,9) {Resulting accuracy};
+
+% Row highlight stripes
+\fill[okbg,rounded corners=2bp] (6,24) rectangle (187,48);
+\fill[okbg,rounded corners=2bp] (207,24) rectangle (319,48);
+\fill[mist,rounded corners=2bp] (339,24) rectangle (476,48);
+
+\foreach \i/\y in {1/36,2/68}{
+  \node[anchor=west,font=\bfseries] at (12,\y) {Chain \i};
+  \draw[->,muted,line width=0.85bp] (113,\y)--(149,\y);
+  \fill[ok] (100,\y) circle[radius=7.5bp];
+  \node[text=white,font=\bfseries] at (100,\y) {1};
+  \fill[missbg,draw=miss,line width=1.05bp,rounded corners=1.5bp] (157,\y-6.5) rectangle (171,\y+6.5);
+  \node[text=miss,font=\bfseries] at (164,\y) {0};
+  \node[anchor=west] at (214,\y) {$\rho_{\i}=\i$};
 }
-\draw[blue,line width=1.2bp] (91,32) circle[radius=10bp] (155,62) circle[radius=11bp];
-\node[anchor=west,text=ok] at (243,32) {Correct};
-\node[anchor=west,text=miss] at (243,62) {Wrong};
-\node[anchor=west] at (318,32) {First chain};
-\node[anchor=west] at (318,62) {Pool mean};
-\node[anchor=east,text=blue] at (473,32) {$1$};
-\node[anchor=east,text=blue] at (473,62) {$(1+0)/2=1/2$};
+
+% Selection rings (broken equivariance)
+\draw[navy,line width=1.4bp] (100,36) circle[radius=10.5bp];
+\draw[navy,line width=1.4bp] (164,68) circle[radius=11.0bp];
+
+% Read outcome badges
+\node[anchor=west,text=ok,font=\bfseries] at (260,36) {Correct};
+\node[anchor=west,text=miss,font=\bfseries] at (260,68) {Wrong};
+
+% Summary metrics
+\node[anchor=west] at (345,36) {First chain};
+\node[anchor=west] at (345,68) {Pool mean};
+\node[anchor=east,text=navy,font=\bfseries] at (471,36) {$1$};
+\node[anchor=east,text=navy,font=\bfseries] at (471,68) {$(1+0)/2 = 1/2$};
 \end{tikzpicture}
 \end{document}

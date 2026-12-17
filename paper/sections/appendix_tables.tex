@@ -102,11 +102,11 @@ From-scratch competition & Mean loss & 3 & 1.33 $\pm$ 0.27 \\
 \centering
 \small
 \setlength{\tabcolsep}{3.5pt}
-\caption{Observed differences between training configurations of matched preliminary runs, first minus second, in points (mean $\pm$ sample SD over five seeds, paired by seed; independent $K=1$ accuracy and Q-selected accuracy at $K=8$, $2{,}048$ test puzzles per run). The configurations differ in more than the named component: the column ``Rows gives the training batch sizes of the two configurations, ``Env. counts the seeds whose two runs were trained in different computing environments, and the sampled noise is not paired between the two runs of a seed. The anchor adds the same-noise replay of chain~0 whenever it is not the winner. The eight-chain/one-chain row includes the degraded run (seed~3). These differences are descriptive and were not prespecified as a family; the SD of the anchor row is dominated by seed~1, whose reference run (with $\varepsilon=0.1$, no anchor) reaches only $65.77\%$.}
+\caption{Observed differences between training configurations of matched preliminary runs, first minus second, in points (mean $\pm$ sample SD over five seeds, paired by seed; independent $K=1$ accuracy and Q-selected accuracy at $K=8$, $2{,}048$ test puzzles per run). The configurations differ in more than the named component: the column ``Rows'' gives the training batch sizes of the two configurations, ``Env.'' counts the seeds whose two runs were trained in different computing environments, and the sampled noise is not paired between the two runs of a seed. The anchor adds the same-noise replay of chain~0 whenever it is not the winner. The eight-chain/one-chain row includes the degraded run (seed~3). These differences are descriptive and were not prespecified as a family; the SD of the anchor row is dominated by seed~1, whose reference run (with $\varepsilon=0.1$, no anchor) reaches only $65.77\%$.}
 \label{tab:factor-contrasts}
 \begin{tabular}{lllcrr}
 \toprule
-Comparison & Setting & Rows & Env. &$\Delta$ $K=1$ & $\Delta$ Q@8 \\
+Comparison & Setting & Rows & Env. & $\Delta$ $K=1$ & $\Delta$ Q@8 \\
 \midrule
 With vs.\ without halt exploration ($\varepsilon=0.1$ vs.\ $0$) & Fine-tuning, refill & 132 / 132 & 4/5 & $-$1.11 $\pm$ 2.46 & $-$0.15 $\pm$ 0.60 \\
 With vs.\ without anchor replay of chain 0 & Fine-tuning, refill & 132 / 132 & 3/5 & +2.05 $\pm$ 9.23 & $-$2.30 $\pm$ 1.21 \\

@@ -1,79 +1,83 @@
 \section{What Training Selects and Readout Retains}
 \label{sec:theory}
-We first hold the realized trajectories fixed. This removes sampling assumptions from the readout comparison. We then study what the training rule optimizes at fixed parameters.
+
+Readout comparisons fix the observed trajectories. Training results fix the parameters and sampling law. Appendices~\ref{app:full-theory}--\ref{app:checks} give proofs and extensions.
 
 \paragraph{The cost of a common step.}
-On a finite set of puzzles, write $A_t(x)=\max_{i\le n} C_{i,t}(x)$ and $A_*(x)=\max_{t\le H}A_t(x)$. Let $A_\rho(x)$ indicate that the retained pool contains a correct answer and $B_\rho(x)$ that the answer returned is correct. A readout may use a subset of the $n$ chains. It must return one retained board unchanged.
+On a finite puzzle set, write $A_t(x)=\max_{i\le n} C_{i,t}(x)$ and $A_*(x)=\max_{t\le H}A_t(x)$. Let $A_\rho(x)$ indicate that a readout's retained pool contains a correct board and $B_\rho(x)$ that the returned board is correct. A readout may use any subset of the $n$ chains, returning one retained board unchanged.
 \begin{proposition}[Common-step oracle]\label{prop:timing}
-Let $O=\max_t\sum_x A_t(x)$ and define
+Let $O=\max_t\sum_x A_t(x)$ and define the shared-step timing loss $D$, retention loss $L$, and ranking mistakes $M$ by
 \begin{equation}
 \begin{aligned}
 D&=\min_t\sum_x(A_*(x)-A_t(x)),\\
-L&=\sum_x(A_*(x)-A_\rho(x)),\\
-M&=\sum_x(A_\rho(x)-B_\rho(x)).
+L&=\sum_x(A_*(x)-A_\rho(x)),\quad
+M=\sum_x(A_\rho(x)-B_\rho(x)).
 \end{aligned}
 \end{equation}
-Then $\sum_x B_\rho(x)-O=D-L-M$. The readout beats every selector at one step shared across the dataset, even with access to labels, if and only if $L+M<D$.
+Then $\sum_x B_\rho(x)-O=D-L-M$. A readout beats every selector restricted to one global step—even with labels—if and only if $L+M<D$.
 \end{proposition}
-Indeed, both scores subtract their losses from $\sum_x A_*(x)$. Here $L$ includes solutions excluded by taking fewer chains, and $M$ counts ranking mistakes. An oracle free to change the step per puzzle attains $\sum_x A_*(x)$ and cannot be beaten. The same bound need not apply to a solver that edits boards or samples new paths.
+Both methods start with $\sum_x A_*(x)$ solvable puzzles.
+The best common step loses $D$ of them. The readout loses $L$ before ranking and another $M$ when choosing among retained boards.
+Restricting the subset and choosing the wrong time can both contribute to $L$.
 
 \paragraph{What does one more chain buy?}
-Fix the read step of each chain independently of subset membership. For each puzzle order the $n$ chains by decreasing read score with fixed tie priority, and write $c_r$ for correctness at rank $r$.
+Fix each chain's read step independently of subset membership. For each puzzle, order the $n$ chains by decreasing read score under a fixed tie priority and let $c_r\in\{0,1\}$ be correctness at rank $r$.
 \begin{proposition}[Selection from a finite pool]\label{prop:finite-rank}
 For a uniform $k$-subset, the probability of selecting a correct board on this puzzle is
 \begin{equation}
 U(k)=\sum_{r=1}^n\frac{\binom{n-r}{k-1}}{\binom nk} c_r.
 \end{equation}
-For $1\le k<n$, the change $U(k+1)-U(k)$ equals
+For $1\le k<n$, the marginal gain $U(k+1)-U(k)$ equals
 \begin{equation}
 \sum_{r=1}^{n-1}\frac{r\binom{n-r}{k}}{(n-k)\binom nk}(c_r-c_{r+1}).
 \end{equation}
 \end{proposition}
-The identities average over puzzles even when the same subset serves all puzzles. If accuracy by rank is nonincreasing, mean accuracy cannot fall with pool size. With a wrong top board and a correct runner-up in a pool of two, it falls from $1/2$ to zero. Ranking by increasing training loss gives the same weights on a different quantity. The minimum loss cannot increase as candidates are added, yet the selected board can get worse. Appendix~\ref{app:rank} proves the formulas and treats adversarial ties.
+By linearity, both identities average over puzzles even when a single fixed subset serves the whole dataset. Mean accuracy is nondecreasing in $k$ whenever rank accuracy is nonincreasing, yet can drop if top-ranked boards are miscalibrated (e.g., from $1/2$ to $0$ in a two-chain pool with an incorrect top score). Ordering by increasing training loss yields the same weights on minimum loss; Appendix~\ref{app:rank} proves both formulas and defines worst-subset adversarial-tie bounds $b_k^-$.
 
-\paragraph{Winner replay changes the objective.}
-Let $\ell(\theta;\omega)$ denote the loss of the differentiable last cycle with incoming carries and earlier cycles held fixed. At the reference parameters, define $J=\argmin_{k\le K}\ell(\theta;\omega_k)$.
+\paragraph{Winner replay optimizes a lower-tail objective.}
+Let $\ell(\theta;\omega)$ be the loss of the differentiated final cycle with incoming carries and earlier cycles held fixed, and set $J=\argmin_{k\le K}\ell(\theta;\omega_k)$ at the reference parameters.
 \begin{proposition}[Local winner objective]\label{prop:wta-objective}
-With differentiable candidate losses and a unique winner at the reference point, identical reconstructed prefixes and random inputs, and exact replay at unchanged parameters, the replay gradient equals $\nabla_\theta\min_k\ell(\theta;\omega_k)$. Under a frozen i.i.d. candidate law, integrable loss, almost-sure differentiability and unique winners at that point, and a local integrable Lipschitz envelope, its expectation differentiates
+With differentiable candidate losses, a unique winner at the reference point, identical reconstructed prefixes and random inputs, and exact replay at unchanged parameters, the replay gradient equals $\nabla_\theta\min_k\ell(\theta;\omega_k)$. Under a frozen i.i.d.\ candidate law, integrable loss, almost-sure differentiability and unique winners, and a local integrable Lipschitz envelope, its expectation differentiates
 \begin{equation}
 \label{eq:main-wta}
-\begin{aligned}
-R_K(\theta)&=\E\min_k\ell(\theta;\omega_k)\\
-&=\int_0^1Q_\theta(u)K(1-u)^{K-1}\,du,
-\end{aligned}
+R_K(\theta)=\E\min_k\ell(\theta;\omega_k)=\int_0^1 F_\theta^{-1}(u)\,K(1-u)^{K-1}\,du,
 \end{equation}
-where $Q_\theta$ is the loss quantile function.
+where $F_\theta^{-1}$ is the loss quantile function.
 \end{proposition}
-Increasing $K$ changes the loss functional toward its lower tail. This is the optimistic multiple-choice objective \citep{guzmanrivera2012,lee2016mcl,letzelter2024wta}, applied to noise paths of one network. Survival conditioning can couple candidates, so the i.i.d. representation need not hold for an active training pool. The samplewise branch identity remains valid. Finite precision replay approximates it; detached prefixes, winner indices and halt decisions are not differentiated. Equation~\eqref{eq:main-wta} therefore describes a local frozen-law target.
+Larger $K$ favors the lower tail of the loss distribution \citep{guzmanrivera2012,lee2016mcl,letzelter2024wta}.
+Halting can couple surviving chains, so Eq.~\eqref{eq:main-wta} describes only the frozen local objective.
 
-\paragraph{Batching changes training occupation.}
-For policy $\beta$, let $T^\beta\le H$ be a row's residency and $S_\beta(t)=\Pr(T^\beta\ge t)$. For episodic batching put $\tau=\max_{i\le B}T_i^{\ep}$.
+% Queue the wide results table one page ahead of the experiments in two columns.
+\MainBaselineTable
+
+\paragraph{Batching induces an occupation measure.}
+For policy $\beta\in\{\rf,\ep\}$, let $T^\beta\le H$ be a row's residency, $S_\beta(t)=\Pr(T^\beta\ge t)$, and $\tau=\max_{i\le B}T_i^{\ep}$ the episode length.
 \begin{theorem}[Frozen occupation]\label{thm:occupation}
-Under fixed parameters and i.i.d. complete row trajectories across rows and renewals, with $1\le T^\beta\le H$ and integrable per-residency rewards, the physical-update average of $\varphi_t$ converges almost surely to the sum below (only terms with $S_\beta(t)>0$ are used):
+Under fixed parameters and i.i.d.\ complete row trajectories across rows and renewals, with $1\le T^\beta\le H$ and integrable per-residency rewards, the time average of the mean reward over active rows at each update converges almost surely to
 \begin{equation}
 \begin{aligned}
 &\sum_{t=1}^{H} w_t^\beta\E[\varphi_t\mid T^\beta\ge t],\\
 w_t^{\rf}&=\frac{S_{\rf}(t)}{\E T^{\rf}},\qquad
-w_t^{\ep}=\frac{1-(1-S_{\ep}(t))^B}{\E\tau}.
+w_t^{\ep}=\frac{1-(1-S_{\ep}(t))^B}{\E\tau},
 \end{aligned}
 \label{eq:main-occupation}
 \end{equation}
-Fresh-example rates are $B/\E T^{\rf}$ and $B/\E\tau$ per update, respectively.
+summing over steps with $S_\beta(t)>0$. Fresh-example rates per update are $B/\E T^{\rf}$ (refill) and $B/\E\tau$ (episodic).
 \end{theorem}
-These weights explain why matching update counts does not match exposure. Under a common halting law, episodic batching puts relatively more weight on later depths. Exploration changes that law, so this ordering cannot be transferred directly to policies with different veto rules.
+Equation~\eqref{eq:main-occupation} shows why matching update counts does not match fresh-example exposure or depth weighting: under a shared halting law, episodic batching concentrates weight on late steps while averaging over fewer active rows. Section~\ref{sec:occupancy-evidence} tests whether scalar loss reweighting alone reproduces refill's gain.
 
 \begin{corollary}[Exploration floor]\label{thm:floor}
-For the independently redrawn veto in Section~\ref{sec:method}, let $v(t)=\varepsilon(H-t)/(H-1)$ and $S_\varepsilon(t)=\prod_{s<t}v(s)$. Every base policy satisfies $\E T\ge\sum_{t=1}^{H}S_\varepsilon(t)$. Always requesting halting attains equality.
+Under the per-step veto in Section~\ref{sec:method}, let $v(t)=\varepsilon(H-t)/(H-1)$ and $S_\varepsilon(t)=\prod_{s<t}v(s)$. Every base halting policy satisfies $\E T\ge\sum_{t=1}^{H}S_\varepsilon(t)$, with equality when halting is always requested.
 \end{corollary}
-At $H=16,\varepsilon=0.1$, this floor is approximately $1.1102$ steps. It limits residency and exposure; it does not guarantee that deep steps train enough to generalize.
+At $H=16$ and $\varepsilon=0.1$, this floor is $\E_\varepsilon[T]\approx 1.1102$ steps (Figure~\ref{fig:training-exposure}b): it bounds exposure from above without guaranteeing sufficient deep-step supervision.
 
-\paragraph{Coverage and retention are different events.}
-For a conditionally i.i.d. final-step pool, $1-\Anyat{K}=\E_x(1-p_x)^K$ where $p_x$ is single-chain correctness. Absorption makes first-hit and final-step coverage equal. More generally, a chain can reach a correct answer and end wrong; its probability is their single-chain coverage difference.
+\paragraph{Coverage and retention are distinct events.}
+For a conditionally i.i.d.\ final-step pool with per-chain success probability $p_x$, $1-\Anyat{K}=\E_x(1-p_x)^K$. Absorption equates first-hit and final-step coverage; without absorption, a chain can solve a puzzle and subsequently escape.
 \begin{proposition}[Readout accounting]\label{prop:readout}\label{prop:pool}\label{prop:commit-id}
-For any correctness path $C_t$, let $E_H=\mathbf1\{\exists t\le H:C_t=1\}$ and $d_t=\mathbf1\{C_t=1,C_{t+1}=0\}$. Then
+For any correctness path $C_t$, define $E_H=\mathbf1\{\exists t\le H:C_t=1\}$ and down-crossings $d_t=\mathbf1\{C_t=1,C_{t+1}=0\}$. Then
 \begin{equation}
 0\le E_H-C_H\le\sum_{t<H}d_t.
 \end{equation}
-For commit-x2 at $\rho$, $C_\rho-C_H=\mathrm{resc}-\mathrm{harm}$, where $\mathrm{resc}=\mathbf1\{C_\rho=1,C_H=0\}$ and $\mathrm{harm}=\mathbf1\{C_\rho=0,C_H=1\}$.
+For commit-x2 at $\rho$, $C_\rho-C_H=\mathrm{resc}-\mathrm{harm}$, with $\mathrm{resc}=\mathbf1\{C_\rho=1,C_H=0\}$ and $\mathrm{harm}=\mathbf1\{C_\rho=0,C_H=1\}$.
 \end{proposition}
-Net accuracy alone cannot identify the two counts. Section~\ref{sec:readout-evidence} gives a paired comparison where the underlying paths are available.
+Net accuracy deltas cannot separate rescues from harms; Section~\ref{sec:readout-evidence} reports paired rescue/harm counts wherever per-puzzle paths are recorded.

@@ -1,10 +1,32 @@
-\section{Discussion}
+\section{Discussion and Limitations}
 \label{sec:discussion}
 
-The degraded run illustrates two different failures. On 511 puzzles a better selector could have chosen a correct final board. On another 55 the entire pool had lost the solution. Only the second group can support a gain over perfect final selection. An oracle at the best common step still misses 38 previously or subsequently solved puzzles. In four other runs this gap is zero. Measuring it first tells us whether retiming could beat that oracle at all.
+\paragraph{Which error deserves attention?}
+Of 576 terminal score errors on seed~3, 511 still had a correct board in the pool.
+Another 55 had lost all correct boards, and ten puzzles had none in the first 16 steps.
+These cases call for better ranking, earlier retention and better generation, respectively.
+On the other four runs $D=0$, so even perfect retention cannot beat the best shared-step oracle.
 
-The best read time depends on which chains share a clock. With an independent clock for each chain, the first positive score beats waiting for a second one on all five validation runs. Reading the whole pool when any chain first fires gives much worse results. Requiring a second positive score helps that shared rule. These comparisons use the same traces that motivated the analysis. A prospective comparison on fresh runs would test whether these gains transfer.
+\paragraph{Two comparisons answer different questions.}
+The four-chain result asks whether retention can compensate for losing half the candidate pool.
+Its worst-case margin on seed~3 is four puzzles, or about $0.20$ pp.
+The 70 subsets overlap and use the same puzzles. They exhaust the possible choices of four chains within this pool and provide only one training run with a positive margin.
+For a reader without labels, a more practical comparison holds all eight chains fixed and gives the fixed-step score selector its best step and tie breaks in hindsight.
+Even with adverse ties, x1 gains 77 puzzles on seed~3 and between zero and four on the other runs (Figure~\ref{fig:terminal-oracle}c).
+Thus a score selector can improve even when no timing gain over the oracle is available.
 
-\paragraph{Limitations.} Our paired fine-tuning gains coexist with large variation from scratch. Halting changes exposure, mean-loss training uses more backward computation, and our occupancy controls differ in hardware and implementation. Post-solution states are rare in training even for healthy runs. Their scarcity alone cannot explain degradation. The later readout experiments used separate rollouts with incomplete weight identification. All policies here compute the full horizon. We establish no speed advantage.
+\paragraph{A prospective test.}
+On new training runs, freeze the readout thresholds before inspecting validation traces.
+Compare a fixed terminal step, a shared first trigger and separate triggers on exactly the same sampled boards.
+Report $D$, $L$ and $M$ for each run, including runs with $D=0$.
+This would distinguish a general improvement in ranking from a gain specific to runs that overwrite correct solutions.
 
-Only our own TRM and CoRe rows in Table~\ref{tab:main} use our evaluation procedures. Our Sudoku-Extreme TRM scores $\oldTRMFirstKOne\pm\oldTRMFirstKOneSD\%$ under final-update selection, versus a reported $\repTRMAtt\%$. We trained Maze TRM with our own recipe. Cross-paper protocols differ, and these puzzles give limited evidence about general reasoning.
+\paragraph{Limitations.}
+The timing rules need prospective testing on fresh runs.
+Two of eleven refill runs degraded, and post-solution states were scarce even in stable runs (Figure~\ref{fig:training-exposure}d).
+The occupancy controls and Maze baselines differ in implementation or computing environment.
+Separate from-scratch readout passes lack paired puzzle records with primary tests and independent final-weight verification.
+All policies compute 16 steps. The results establish neither faster inference nor transfer beyond these puzzles.
+
+\paragraph{Conclusion.}
+The value of an extra trajectory depends on when its answer is read. Measuring the shared-step deficit before changing the reader distinguishes failures that timing can repair from those that require a different intervention.

@@ -1,50 +1,87 @@
 \section{Experiments}
 \label{sec:experiments}
 
-We test competition, training occupancy, and readout on Sudoku-Extreme, with Maze-Unique and Game-of-24 extensions. The primary Sudoku protocol evaluates $2{,}048$ test puzzles with final-update exponential-moving-average weights and $16$ steps. K1 is the accuracy of a separately sampled single chain. In a pool of eight chains, chain-0 accuracy reads a prescribed chain, Q@8 selects the chain with the highest correctness score, and Any@8 uses labels to measure coverage; these are distinct measurements. Means weight runs equally; $\pm$ denotes sample SD. Experiments with different training configurations are reported separately and never pooled. Appendix~\ref{app:empirical} gives per-run values and protocols.
+\paragraph{Protocol.}
+On Sudoku-Extreme we evaluate final-update EMA weights on $2{,}048$ test puzzles.
+Each training run contributes equally to the mean and sample SD. We keep batches separate.
+Equal update counts can hide differences in exposure and backward computation (Table~\ref{tab:exposure}).
+Appendix~\ref{app:empirical} gives protocols and deviations.
 
-\paragraph{Main results.} Table~\ref{tab:main} lists published single-trajectory values together with our own runs of TRM and CoRe on three tasks. Our two models are compared on the same test puzzles for a given Sudoku-Extreme seed and on the same $1{,}000$ mazes. With one chain, CoRe reaches $\BaseRefillRepeat\pm\BaseRefillRepeatSD\%$ on Sudoku-Extreme against $\oldTRMFirstKOne\pm\oldTRMFirstKOneSD\%$ for TRM, and $\MazeRefillMean\%$ against $\MazeTrmMean\%$ on Maze-Unique; selecting from eight chains raises CoRe to $\BaseRefillRepeatQEight\%$ and $\MazeQEightMean\%$. On Game-of-24 all accuracies are low, and the label-free verifier raises CoRe from $\GameCompactFirstOne\%$ to $\GameCompactVerifierEight\%$. Each Game-of-24 seed draws its own test split, so only run~0 of CoRe and the single TRM run share a test set: $\GameSeedZeroCoreFirst\%$ against $\GameSeedZeroTrmFirst\%$. The Sudoku-Extreme row comes from five runs, none of which degraded. Two other batches of the same configuration each contain one run whose accuracy fell late in training, and they reach $\BaseRefillPrelim\%$ (five preliminary runs) and $\MOneBWtaMean\%$ (three from-scratch competition runs); Table~\ref{tab:all-runs} lists all three.
+\paragraph{Benchmarks.}
+Table~\ref{tab:main} reports $\BaseRefillRepeat\%$ single-chain and $\BaseRefillRepeatQEight\%$ score-selected eight-chain accuracy on the five-run Sudoku repeat batch.
+No run in this batch degraded.
+Two other batches of the same configuration each had one late decline and averaged $\BaseRefillPrelim\%$ ($n=5$) and $\MOneBWtaMean\%$ ($n=3$) on single-chain tests (Table~\ref{tab:all-runs}).
+Published baselines differ in architecture and checkpoint selection.
 
-\MainBaselineTable
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_competition.pdf}
+\caption{\textbf{Competition helps consistently in fine-tuning.}
+(a)~Lines pair runs from the same parent. Horizontal bars mark means.
+(b)~From scratch, one run falls below the best control (dotted line).
+Both panels use single-chain test accuracy.
+(c)~Score selection (solid, mean $\pm$ SD clipped at 100) and oracle coverage (dotted) as the pool grows.
+(d)~Validation chain~0 accuracy peaks at $85.9\%$ in run~2 before dropping to $54.9\%$.}
+\label{fig:competition}
+\end{figure*}
 
 \subsection{Competition depends on the training regime}
 \label{sec:competition}
 
-Two experiments compare lowest-loss winner replay, uniform random-chain replay, and mean-loss training of all eight chains, with $B=132$ refill slots. The fine-tuning experiment continues five matched episodic parents for $8{,}192$ updates; parents and data order are matched, while the sampled noise is not. The from-scratch experiment trains three independent runs per rule for $65{,}104$ updates.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig_competition.pdf}
-\caption{\textbf{Competition across two training regimes.} (a)~Fine-tuning from five matched parents ($8{,}192$ additional updates); lines join runs that share a parent, bars mark rule means. (b)~From scratch, three independent runs per rule ($65{,}104$ updates); bars give mean $\pm$ sample SD, and runs are not paired across rules. Both panels show independent $K=1$ test accuracy on $2{,}048$ puzzles per run. (c)~Test accuracy of the from-scratch runs against the number of evaluation chains: Q-selected (solid, mean $\pm$ sample SD band, clipped at $100$) and label-based any-correct coverage (dashed, means only), on a $\log_2$ axis. (d)~Validation chain-0 accuracy during from-scratch training, one line per run; the bold run is winner-replay run~2. Rules differ in fresh-example exposure and backward computation. The prespecified from-scratch outcome is inconclusive.}
-\label{fig:competition}
-\end{figure*}
+We compare winner replay, random replay and mean loss with eight chains and 132 refill slots (Table~\ref{tab:competition}).
+After $8{,}192$ updates with matched data order, winner replay beat both controls on all five parent checkpoints.
+Paired gains were $\MOneARandomDelta\pm\MOneARandomDeltaSD$ and $\MOneAMeanDelta\pm\MOneAMeanDeltaSD$ percentage points (pp), respectively.
 
 \CompetitionTable
 
-Winner replay gains $35.64\pm16.07$ points over random and $17.99\pm6.92$ over mean loss in fine-tuning, positive on all five parents (Figure~\ref{fig:competition}a). From scratch, the winner-replay runs reach $88.87$, $83.79$, and $51.32\%$; the $74.66\pm20.37\%$ mean compares with $70.12\pm2.00\%$ and $69.29\pm6.14\%$ (Table~\ref{tab:competition}). Mean differences are $+\MOneBRandomDelta$ and $+\MOneBMeanDelta$ points, but both prespecified nonoverlap conditions fail. The prespecified classification is \emph{inconclusive}; the fine-tuning result does not override it.
+From scratch ($65{,}104$ updates), winner replay reached $88.87\%$, $83.79\%$ and $51.32\%$.
+Run~2 fell below both control maxima, so the prespecified single-chain separation test was \emph{inconclusive} (Figure~\ref{fig:competition}).
+In the secondary pool comparison, every winner run exceeded every control at each tested $K\ge4$.
+At $K=4$, the lowest score-selected accuracy among winner runs was $\PoolWinnerMinQFour\%$, compared with a control maximum of $\PoolControlMaxQFour\%$.
+This separation concerns score selection after sampling several trajectories. It does not settle the primary comparison.
+In run~2, validation chain~0 peaked at $\ValWinnerTwoPeak\%$ after $\ValWinnerTwoPeakUpdate$ updates and fell to $\ValWinnerTwoFinal\%$.
+The same run still reached $\ValWinnerTwoQEightFinal\%$ validation $\Qat{8}$ (Figure~\ref{fig:readout-seeds}c).
 
-Pool selection separates the rules more clearly than single chains do. From $K=4$ onward, every winner-replay run has higher Q-selected accuracy than every control run ($\PoolWinnerMinQFour$ versus at most $\PoolControlMaxQFour\%$ at $K=4$), while each rule's mean chain-0 accuracy stays within one point across pool sizes (Figure~\ref{fig:competition}c; values in Appendix~\ref{app:empirical}). This is a descriptive secondary metric and does not change the prespecified outcome. Across nine validation evaluations spaced $8{,}138$ updates apart, winner-replay run~2 peaks at $\ValWinnerTwoPeak\%$ at update $\ValWinnerTwoPeakUpdate$ and ends at $\ValWinnerTwoFinal\%$ (Figure~\ref{fig:competition}d), while its validation Q@8 ends at $\ValWinnerTwoQEightFinal\%$ (Figure~\ref{fig:readout-seeds}c). In this run, single-chain accuracy falls late in training while pool selection stays high.
-
-Halting produces unequal fresh-example exposure, and the mean-loss rule backpropagates through all chains; the comparisons hold update count fixed, not exposure or computation. The primary tests and the commitment readouts used separate rollouts, contrary to the prespecified same-rollout requirement, and for the from-scratch runs we could not independently confirm that the readout analysis used the same final weights as the primary test. We therefore report the prespecified classification unchanged and compute readout contrasts only within a readout rollout.
-
-\subsection{Occupancy matters beyond scalar loss weights}
+\subsection{Does loss weighting explain refill?}
 \label{sec:occupancy-evidence}
-
-The batching control replaces episodic batching with refill without halt exploration, gaining $18.48\pm1.50$ K1 points across five matched parents. The loss-reweighting control retains episodic batches but scales each step's task and correctness losses by $n_t/B$, gaining $3.86\pm2.30$ points ($n=5$). This falls below its five-point criterion for explaining the refill gain (Table~\ref{tab:mechanism-controls}). AdamATan2 partly absorbs scalar rescaling through second-moment normalization. In both controls, baselines and treatments were trained with different implementations and computing environments, which constrains causal attribution. A longer episodic control leaves a $15.75\pm7.98$-point gap ($n=2$, seeds previously used to choose settings, fourfold updates and about twice the row-steps).
 
 \MechanismControlsTable
 
-The continuation control keeps solved slots running with probability $0.5$. Both prespecified criteria fail: final-minus-peak K8 validation per-chain accuracy is $-23.69$ and $-17.21$ points for the K1-training runs (tolerance $-5$); independent K1 changes by $-2.25$ and $-1.51$ points for the K8-training runs (tolerance $-1$). Occupancy analysis motivates a retention intervention without guaranteeing its success.
+Refill without exploration gained $\EOneDelta\pm\EOneDeltaSD$ pp over episodic batching across five matched parents (Table~\ref{tab:mechanism-controls}).
+Weighting episodic losses by $n_t/B$ gained just $\ESixDelta\pm\ESixDeltaSD$ pp, below the five-point criterion.
+Second-moment normalization may absorb scalar rescaling \citep{everett2024atan2}.
+Matching exposure with four times as many episodic updates left a $\ExposureDelta\pm\ExposureDeltaSD$ pp gap ($n=2$).
+Continuing solved slots with probability $0.5$ failed both retention criteria.
+In single-chain training, final validation accuracy fell $23.69$ and $17.21$ pp below the respective peaks, exceeding the five-point tolerance.
+With eight training chains, continuation lowered independent single-chain test accuracy by $2.25$ and $1.51$ pp against a one-point tolerance.
+These comparisons test a particular continuation policy. The occupation formula alone gives no guarantee of stable solutions.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_readout_dynamics.pdf}
+\caption{\textbf{A correct solution can disappear.}
+Preliminary seed~3, validation puzzle~0.
+(a)~Two principal components explain $43.3\%$ of the variance across 32 chains.
+(b)~Snapshots of chain~0 mark clues in gray and errors in orange.
+(c,d)~The logit stays positive at step~16 despite 30 cell errors. The chain was correct at steps 2--6, and commit-x2 retained step~3.}
+\label{fig:readout-dynamics}
+\end{figure*}
 
 \subsection{Reading a transient correct answer}
 \label{sec:readout-evidence}
 
-\paragraph{Which errors can timing repair?}
-On the preliminary validation traces, the best step shared by all puzzles loses $D=38$ puzzles on seed~3 and zero elsewhere (Figure~\ref{fig:terminal-oracle}). At step~16 the seed~3 loss rises to 55. With all eight chains, commit-x2 retains a solution on every puzzle ever solved and chooses incorrectly on nine of these. It solves 2,029 puzzles, recovering 53 and sacrificing seven relative to the terminal oracle. Even the worst three-chain subset solves 1,990. Four suffice to beat the best common step under every tie choice.
+On preliminary validation seed~3, the best common step lost $D=38$ solutions.
+With eight chains, commit-x2 retained a solution for each puzzle solved within 16 steps ($L=0$) and made $M=9$ ranking errors under index ties.
+It solved $2{,}029$ puzzles, rescuing 53 and sacrificing 7 relative to the terminal oracle.
+Even under adversarial ties, all 70 four-chain subsets solved at least $2{,}004$, exceeding the best eight-chain common-step oracle by at least four (Figure~\ref{fig:terminal-oracle}).
+The reference oracle uses the full eight-chain pool and chooses one step after seeing the entire validation set.
+The subsets use only model scores to choose both the retention time and the returned board.
+At the next smaller pool size the guarantee fails.
+The worst three-chain subset solved $1{,}990$.
 
 \begin{table}[t]
 \centering
-\caption{\textbf{When should the pool read?} On the same eight validation trajectories per puzzle, each chain can read at its own trigger or all can read when the first chain triggers. Counts show puzzles solved exclusively by one strategy. Both use the same score selector with index ties.}
+\caption{\textbf{Individual vs.\ shared clocks across all five seeds.} On the same eight validation trajectories per puzzle, each chain either commits on its own clock or all chains read when the first chain triggers. Entries count puzzles solved exclusively by one strategy under score selection with index ties.}
 \label{tab:own}
 \small
 \begin{tabular}{@{}crrrr@{}}
@@ -62,29 +99,48 @@ Seed & Own only & Shared only & Own only & Shared only \\
 \end{tabular}
 \end{table}
 
-The simpler first-positive rule (x1) beats x2 on each of the five runs when each chain keeps its own board. If all chains instead read when the first chain triggers, x2 beats x1 on all five. Allowing each chain its own time gains 99--205 puzzles for x1 but changes the count by only $-2$ to $+7$ for x2 (Table~\ref{tab:own}). Appendix~\ref{app:timing} reports all post-hoc comparisons. The validation traces motivated the rules and also serve to evaluate them.
+\paragraph{When should the pool commit?}
+With separate clocks, one positive logit (x1) beat two consecutive positives (x2) on all five runs.
+When the first trigger set the time for the whole pool, the ordering reversed on every run.
+Separate clocks gained 99--205 puzzles over a shared trigger for x1 (Table~\ref{tab:own}).
+On seed~3, for example, x1 solved 118 puzzles missed by the shared trigger and missed just two that it solved.
+For x2 the corresponding counts were seven and six.
+The shared trigger forces a choice on every chain as soon as one chain qualifies, even if the others are still improving.
+Requiring confirmation delays that decision for the entire pool.
+The same validation traces motivated and evaluated these rules (Appendix~\ref{app:timing}).
 
-In a degraded preliminary run (seed~3), $96.50\%$ of chains reach a correct board within $32$ steps on $2{,}048$ validation puzzles with eight chains each. Over steps eight through sixteen, correct chains escape at $12.7\%$ per step versus at most $0.12\%$ in healthy runs. This post-hoc single-run diagnosis separates arrival from retention. The example in Figure~\ref{fig:readout-dynamics}, chosen by a rule fixed before plotting, commits while correct and then leaves. The five repeat runs with the same configuration did not degrade; implementation and computing environment changed together, leaving the cause unresolved.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig_readout_dynamics.pdf}
-\caption{\textbf{Readout preserves a transient answer.} Degraded preliminary run (seed~3), validation puzzle~0. (a)~$32$ chains projected on two principal components that explain $43.3\%$ of the state variance; chain~0 is highlighted, with green circles for correct and orange squares for wrong steps. (b)~Boards of chain~0 at steps $1,3,7,16$; orange cells are wrong and gray cells are clues. The green board marks the retained solution. (c)~Its correctness logit and (d)~share of wrong cells over the same steps; shading marks the correct steps $2$--$6$. Chain~0 commits at step~3 and first exits at step~7.}
-\label{fig:readout-dynamics}
-\end{figure*}
+\paragraph{Arrival and retention.}
+On seed~3, $96.50\%$ of chains found a solution within 32 steps.
+During steps 8--16, correct chains left the solution at a rate of $12.7\%$ per step versus at most $0.12\%$ in the other runs (Figure~\ref{fig:trajectory-dwell}i).
+Figure~\ref{fig:readout-dynamics} shows a concrete failure.
+On puzzle~0 the first two positive scores on chain~0 occurred at steps 2 and 3.
+The logit at commitment was $3.38$.
+The model then changed 45 cells away from the solution at step~7 and ended with 30 errors, yet its final logit was again positive ($3.09$).
+The same chain therefore supplies both the correct retained board and a confidently incorrect terminal board.
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_cross_task.pdf}
-\caption{\textbf{Cross-task metrics answer different questions.} (a)~Maze-Unique, three CoRe and three TRM runs, $1{,}000$ test mazes each: CoRe Q-selected accuracy (solid, mean $\pm$ sample SD band), any-correct coverage and chain-0 accuracy (means only) against pool size on a $\log_2$ axis; TRM has only a one-chain evaluation (mean $\pm$ SD and runs). The two models were trained in different computing environments. (b)~Game-of-24, four episodic runs with $16$ training chains, checkpoints selected on $95$ validation puzzles and tested on $409$: first-candidate accuracy and label-free verifier selection, each mean $\pm$ sample SD band. (c)~One run per Game-of-24 configuration (run~0 for the episodic $16$-chain configuration) at $K=8$ evaluation chains (TRM: $K=1$); values in Table~\ref{tab:game24}.}
+\caption{\textbf{More candidates can help coverage without improving selection.}
+(a)~Maze-Unique, three runs on $1{,}000$ mazes. Lines show score selection, coverage and chain~0.
+(b)~Game-of-24, four episodic runs with $K_{\rm tr}=16$, 95 validation and 409 test puzzles per run. Error bars show sample SD.
+(c)~Single runs at $K=8$ (TRM uses one chain). See Table~\ref{tab:game24}.}
 \label{fig:cross-task}
 \end{figure*}
 
-The from-scratch winner-replay readouts show commit-x2 minus their own fixed chain~0 accuracy of $0.00$, $+5.37$, and $+34.28$ points (mean $+13.22\pm18.44$). Run~2 changes from $54.05\%$ to $88.33\%$ within its readout, not from its primary K1 value of $51.32\%$. Its primary Q@8 and Any@8 are $94.87\%$ and $97.17\%$: weak first-chain accuracy coexists with high coverage. These three later readouts lack per-puzzle joint records, so rescues and harms cannot be separated. All $16$ steps were computed; winner replay's $6.84\pm0.05$ mean read step is a depth proxy, not a speedup.
+In separate from-scratch evaluations, x2 changed chain~0 accuracy by $0.00$, $+5.37$ and $+34.28$ pp (Table~\ref{tab:readout-scratch}).
+
+The largest increase came from run~2 ($54.05\%$ to $88.33\%$).
+These changes compare two readouts of the same rollout. Subtracting the independent primary test result would also change the sampled trajectories.
 
 \subsection{Maze and symbolic arithmetic}
 \label{sec:cross-task}
 
-Three Maze-Unique CoRe runs reach $62.53\pm10.00\%$ K1 versus $22.90\pm17.02\%$ for three TRM runs ($1{,}000$ mazes each); the models were trained in different computing environments. Q-selected accuracy is $\MazeQEightMean\%$ at $K=8$, where any-correct coverage is $\MazeAnyEightMean\%$; at $K=32$ the two are $\MazeQThirtyTwoMean\%$ and $\MazeAnyThirtyTwoMean\%$ (Figure~\ref{fig:cross-task}a). In these three runs, selection rather than coverage limits the pool. CoRe's same-rollout commitment gains are $+7.70$, $+1.10$, and $+0.20$ points.
+On Maze-Unique, score selection fell from $\MazeQEightMean\%$ at $K=8$ to $\MazeQThirtyTwoMean\%$ at $K=32$ as coverage rose from $\MazeAnyEightMean\%$ to $\MazeAnyThirtyTwoMean\%$ (Figure~\ref{fig:cross-task}).
+At $K=32$ this leaves a $25.23$ pp gap between having a solution and selecting one.
+The finite-pool identity in Proposition~\ref{prop:finite-rank} explains how such a reversal is possible. A highly ranked wrong candidate can displace a correct one even as the larger pool covers more puzzles.
+The measurements here use separate pool sizes, so the identity provides an interpretation rather than a paired estimate of displacement.
 
-On Game-of-24, four episodic $K=16$ runs reach $9.47\pm2.33\%$ K1 first-candidate accuracy and $40.40\pm1.76\%$ Verifier@32. Checkpoints are validation-selected ($95$ puzzles) before testing ($409$ puzzles). The symbolic verifier needs no answer labels, unlike Sudoku Any@$K$. The single-run refill configuration is lower than its episodic counterpart at K1 ($6.36$ versus $11.98\%$) and Verifier@32 ($40.59$ versus $43.03\%$) (Figure~\ref{fig:cross-task}).
+On Game-of-24 a symbolic verifier reached $\GameCompactVerifierThirtyTwo\%$ at $K=32$.
+Only run~0 shared a test split with TRM, so the comparison of four-run averages also reflects differences in puzzle difficulty. The paired first-candidate accuracies on that split were $\GameSeedZeroCoreFirst\%$ for CoRe and $\GameSeedZeroTrmFirst\%$ for TRM.
+One refill run trailed its episodic counterpart both on the first candidate ($6.36\%$ versus $11.98\%$) and with verification at 32 ($40.59\%$ versus $43.03\%$).

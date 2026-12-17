@@ -27,25 +27,18 @@ Part~(i) uses only the RMS normalization of Eq.~\eqref{eq:noise}: the perturbed 
 Fix an input and a reference parameter value. Generate incoming carries and the first $R-1$ cycles at that reference value, and hold them fixed while differentiating the last cycle and readout. Write $\ell(\theta;\omega)$ for this local surrogate, where $\theta$ varies only in the recorded last cycle, input encoding and readout, and $\omega$ collects the parameter-free randomness used to generate a candidate. Thus $W$ receives a reparameterization gradient through the recorded noise injection only. An i.i.d. candidate law below means either a common fixed carry or i.i.d. carries from a frozen reference law; it is not a survival-conditioned training pool.
 
 \begin{proposition}[What winner-take-all optimizes]\label{full:prop:wta-objective}
-Let $F_\theta$ and $q_\theta$ be the distribution and quantile function of the local loss $\ell(\theta;\omega)$, and take $K$ i.i.d.\ candidates with $J=\argmin_k\ell(\theta;\omega_k)$.
+Let $F_\theta$ and $F_\theta^{-1}$ be the distribution and quantile function of the local loss $\ell(\theta;\omega)$, and take $K$ i.i.d.\ candidates with $J=\argmin_k\ell(\theta;\omega_k)$.
 (i)~At the reference parameters, exact replay with unchanged parameters, incoming carries and random inputs returns $\nabla_\theta\min_k\ell(\theta;\omega_k)$, the gradient of the winning local branch. This samplewise identity assumes identical reconstructed prefixes and forward computations; it does not require independence. Finite precision replay is a numerical approximation to this identity when the reconstructed states differ.
 (ii)~Its expectation is the gradient of
 \begin{equation}
-\setlength{\jot}{4pt}
-\begin{aligned}
-R_K(\theta)&=\E\min_{k\le K}\ell(\theta;\omega_k)\\
-&=\int_0^1q_\theta(u)\,K(1-u)^{K-1}\,du,
-\end{aligned}
+R_K(\theta)=\E\min_{k\le K}\ell(\theta;\omega_k)
+=\int_0^1 F_\theta^{-1}(u)\,K(1-u)^{K-1}\,du,
 \label{full:eq:spectral}
 \end{equation}
 and the noise path of the winner has density $K\,(1-F_\theta(\ell(\theta;\omega)))^{K-1}$ with respect to the prior.
 (iii)~Let $a_k=m\,\ell(\theta;\omega_k)$ for $m\ge1$ valid tokens, $\hat p_K=K^{-1}\sum_ke^{-a_k}$, $w=\mathrm{softmax}(-a)$ and $p^{\rm loc}=\E e^{-a_1}$. Then $\min_ka_k\le-\log\hat p_K\le\min_ka_k+\log K$,
 \begin{equation}
-\setlength{\jot}{4pt}
-\begin{aligned}
-\E[-\log\hat p_K]&\ge-\log p^{\rm loc},\\
-\E[-\log\hat p_K]&\le mR_K+\log K.
-\end{aligned}
+-\log p^{\rm loc} \le \E[-\log\hat p_K] \le mR_K+\log K,
 \label{full:eq:iwae}
 \end{equation}
 $\nabla(-\log\hat p_K)=\sum_kw_k\nabla a_k$ and $\|w-e_J\|_1\le2(K-1)e^{-\gamma}$, with $\gamma=a_{(2)}-a_{(1)}$ the gap between the two lowest total losses $a_k=m\,\ell(\theta;\omega_k)$ for $K\ge2$ (for $K=1$ the weights coincide). Equivalently, for the per-token gap $\gamma_\ell=\gamma/m$, the exponent is $-m\gamma_\ell$.
@@ -128,12 +121,7 @@ For $\Tmax=16$, $\varepsilon=0.1$, the exact floor has $\E_\varepsilon[T]\simeq\
 \begin{proposition}[Self-confirming early halting]\label{full:prop:selfconfirm}
 For $K=\Ktr$ and $t<\Tmax$ with positive survival, let $J$ be the winner at step $t$, $b_t=\E[\frac1K\sum_k\mathrm{BCE}(q_{t,k},C_{t,k})\mid T\ge t]$ and $p_t=\Pr(C_{t,J}=1\mid T\ge t)$. Then $\Pr(C_{t,J}=1,q_{t,J}\le0\mid T\ge t)\le\Ktr b_t/\log2$, so
 \begin{equation}
-\setlength{\jot}{4pt}
-\begin{aligned}
-\Pr(\text{halt at }t\mid T\ge t)
-&\ge (1-v_\varepsilon(t))\\
-&\quad\times\bigl(p_t-\Ktr b_t/\log2\bigr),
-\end{aligned}
+\Pr(\text{halt at }t\mid T\ge t) \ge (1-v_\varepsilon(t))\bigl(p_t-\Ktr b_t/\log2\bigr),
 \label{full:eq:selfconfirm}
 \end{equation}
 and $\E[T]\le\sum_t\prod_{s<t}\bigl[1-(1-v_\varepsilon(s))(p_s-\Ktr b_s/\log2)_+\bigr]$. Under refill $b_1\le\E[T]\,\bar L_Q$ for the long-run Q loss $\bar L_Q$.

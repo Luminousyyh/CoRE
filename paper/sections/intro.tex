@@ -1,19 +1,40 @@
 \section{Introduction}
 \label{sec:intro}
 
-Suppose a recursive solver produces eight Sudoku boards at every step. Give a selector the solution key and let it return any one of the eight boards at step sixteen. What can still go wrong? Some puzzles were solved at step five, but every trajectory has since overwritten the solution. The selector can fix a ranking mistake. It cannot recover a board that has disappeared.
+Suppose a solver returns eight Sudoku boards at step 16.
+Even a reader with the answer key can fail if all eight boards are wrong.
+Did the solver ever find the answer?
+On one validation puzzle a chain solved the board at step 2, stayed correct through step 6, and ended with 30 wrong cells.
+Better ranking at step 16 cannot recover that board.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_terminal_oracle.pdf}
-\caption{\textbf{When can four trajectories beat eight?} Post-hoc Sudoku-Extreme validation analysis, 2,048 puzzles per seed. (a)~Score selection (Q) and any-correct coverage (oracle) at each shared step. (b)~For each pool size, lines span all fixed subsets and all ways of breaking score ties after two consecutive positive scores (x2). Circles show the subset mean with index ties. Dashed lines mark the terminal and best shared-step oracles. (c)~First column of gains compares the worst four-chain x2 subset to the best eight-chain oracle at one global step. Remaining gains compare eight-chain first-positive (x1) and x2 readouts to the best global-step Q selector. Ties favor each baseline. Only seed~3 clears the oracle.}
+\caption{\textbf{When can four trajectories beat an eight-chain oracle?}
+Post-hoc Sudoku-Extreme validation analysis, $2{,}048$ puzzles per run.
+(a)~On seed~3, step~1 falls outside the plot (349 oracle, 258 score-selected).
+The best common step loses 38 solutions and the last loses 55.
+The terminal score selector misses another 511.
+(b)~Ranges cover all subsets and ties. Hollow circles average over subsets with index ties.
+(c)~Only seed~3 admits an improvement over the common-step oracle. The first-positive rule matches or beats the best fixed-step score selector on all five runs.}
 \label{fig:terminal-oracle}
 \end{figure*}
 
-A natural remedy is to read every trajectory earlier. But the step that works for one puzzle may be too early for another. Even on one puzzle, chains can reach a solution at different times. A learned correctness score can therefore serve two purposes. It can rank answers, and it can decide when to keep one. We ask how much of the loss survives perfect ranking and how much a change in timing can recover.
+A single earlier step also has a cost.
+Different puzzles require different amounts of computation, and chains can solve the same puzzle at different times.
+Figure~\ref{fig:terminal-oracle} shows a case where each chain can use its own predicted correctness to retain an answer before a second decision ranks the retained boards.
+The competing oracle may inspect labels and choose the best step in hindsight, but it must use that step for every chain and puzzle.
+An oracle allowed to choose a step per puzzle cannot be beaten this way.
 
-Recursive models reuse parameters across steps and learn when to halt \citep{wang2025hrm,jolicoeur2025trm}. Recent variants also sample multiple trajectories \citep{huang2026eqr,baek2026gram}. We introduce Competitive Recursive Reasoners (CoRe), which make the distinction between training and inference explicit. During training, labels identify the lowest-loss branch for replay. During inference, each chain retains one board using its own score history. The highest score among these boards determines the answer (Figure~\ref{fig:method}).
+Recursive models learn when to halt \citep{wang2025hrm,jolicoeur2025trm} and can generate multiple trajectories \citep{huang2026eqr,baek2026gram,sghaier2026ptrm}.
+We separate three decisions in \textbf{Competitive Recursive Reasoners} (CoRe, Figure~\ref{fig:method}).
+Which chain supplies the task gradient?
+Which depths receive supervision as examples leave the batch?
+Which visited board does each chain retain?
 
-We derive an exact comparison on a fixed pool. A readout beats every selector restricted to one global step precisely when its combined retention and selection errors cost fewer puzzles than the best such step loses through timing alone. Enumeration also determines how many trajectories suffice under the least favorable subset and tie choices. In one degraded validation run, four suffice against eight (Figure~\ref{fig:terminal-oracle}). In the other four runs, all puzzles ever solved have a solution at the last step, leaving no room to beat that oracle. These runs reveal when timing can matter, without establishing that a particular stopping rule generalizes.
-
-What does competition contribute during training? We characterize the local objective of replay and the distribution of depths seen by a trainer that replaces halted examples. Replaying the winner improves single-chain accuracy over random replay and mean loss on each of five matched Sudoku-Extreme parents. Starting from scratch gives an inconclusive comparison. We report both regimes and study how the readout behaves on Maze and Game-of-24.
+\paragraph{Contributions.}
+We give an exact test for when adaptive readout beats every common-step selector and a rank identity for the value of adding a chain (Propositions~\ref{prop:timing} and~\ref{prop:finite-rank}).
+The test exposes a timing deficit on just one of five validation runs.
+We derive the local objective of winner replay and the depth distributions of two batching policies under frozen parameters (Section~\ref{sec:theory}).
+Across three puzzle tasks we compare how often a pool contains a solution with how often a reader selects it.
+Matched training controls isolate a consistent fine-tuning gain, while one late decline leaves the from-scratch comparison unresolved.

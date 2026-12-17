@@ -1,191 +1,282 @@
-"""Schematic gradient routing above a measured three-chain example.
+"""Render Figure 2: CoRe training gradient routing above a measured three-chain inference trace.
 
-Run python paper/figure_sources/draw_method.py. All plotted readout scores and
-board cells come from the public puzzle-0 trace. The top paths are schematic.
+All readout scores and Sudoku board cells in panel (b) come directly from
+paper/data/mechanism/seed3_traj_20261016.npz (puzzle 0, chains 0-2). Panel (a) is schematic.
 """
-from pathlib import Path
+from __future__ import annotations
+
 import json
-
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, Rectangle, Circle, FancyBboxPatch
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import numpy as np
+from matplotlib.patches import FancyArrowPatch, Rectangle, Circle, FancyBboxPatch
+from matplotlib.path import Path as MplPath
+from matplotlib.patches import PathPatch
 
-PAPER = Path(__file__).resolve().parents[1]
-OUT = PAPER / "figures"
+from style import (
+    NAVY, VERM, EMERALD, TEAL, INK, MUTED, GRAY, LIGHT, BAND, MIST, PALE_OK,
+    PANEL_BG, PAPER, OUT, apply_style, save_figure, plt,
+)
+
+apply_style("CoRe.method")
 TRACE = PAPER / "data/mechanism/seed3_traj_20261016.npz"
-W, H = 486, 269  # 6.75 inches in the full-width figure environment
-INK, BLUE, MID, GRAY = "#102A43", "#114C83", "#3479AE", "#536E85"
-MIST, LINE, CLOUD = "#DEEAF3", "#A3BDCE", "#F1F7FB"
-TEAL, PALE, ORANGE = "#087B61", "#E1F3EC", "#BC571B"
-plt.rcParams.update({
-    "font.family": "serif", "font.serif": ["Times New Roman", "STIXGeneral", "DejaVu Serif"],
-    "mathtext.fontset": "stix", "pdf.fonttype": 42, "svg.fonttype": "none",
-    "svg.hashsalt": "CoRe.method", "lines.solid_capstyle": "round",
-})
+W, H = 486, 286  # 6.75 x 3.97 in at exact 72 pt/in
 
 
-def main():
+def main() -> None:
     OUT.mkdir(exist_ok=True)
     data = np.load(TRACE, allow_pickle=False)
-    # Chain IDs are fixed in advance. Derive times and select on logits alone.
     ids = np.arange(3)
     q = data["s3_final_p0_q"][:, ids].astype(float)
     preds = data["s3_final_p0_pred"][:, ids]
     positive = q > 0
     T, K = q.shape
-    times = np.array([next((i for i in range(1, T) if positive[i-1:i+1, j].all()), T-1)
-                      for j in range(K)])
+    times = np.array([
+        next((i for i in range(1, T) if positive[i - 1:i + 1, j].all()), T - 1)
+        for j in range(K)
+    ])
     scores = q[times, ids]
     chosen = int(np.argmax(scores))
     output = preds[times[chosen], chosen]
     clues = data["puz0_inputs"].reshape(9, 9)
-    assert T == 16 and np.array_equal(times+1, [3, 3, 2]) and chosen == 1
+    assert T == 16 and np.array_equal(times + 1, [3, 3, 2]) and chosen == 1
     assert np.array_equal(output.reshape(9, 9), data["puz0_labels"].reshape(9, 9))
 
     fig = plt.figure(figsize=(W / 72, H / 72), facecolor="white")
     ax = fig.add_axes([0, 0, 1, 1], xlim=(0, W), ylim=(H, 0))
     ax.set_axis_off()
 
-    def label(x, y, s, size=8.35, color=INK, bold=False, align="center", **kw):
-        return ax.text(x, y, s, size=size, ha=align, va="center", color=color,
-                       fontweight="bold" if bold else "normal", zorder=8, **kw)
+    def label(x, y, s, size=8.3, color=INK, bold=False, align="center", **kw):
+        return ax.text(
+            x, y, s, size=size, ha=align, va="center", color=color,
+            fontweight="bold" if bold else "normal", zorder=8, **kw,
+        )
 
-    def line(xs, ys, color=LINE, width=.75, style="-", zorder=2):
+    def line(xs, ys, color=LIGHT, width=0.8, style="-", zorder=2):
         ax.plot(xs, ys, color=color, lw=width, ls=style, zorder=zorder)
 
-    def arrow(x, y, xx, yy, color=INK, width=.95, style="-", scale=7):
-        ax.add_patch(FancyArrowPatch((x, y), (xx, yy), arrowstyle="-|>", color=color, lw=width,
-                                    mutation_scale=scale, linestyle=style, shrinkA=0, shrinkB=0,
-                                    zorder=4))
+    def arrow(x, y, xx, yy, color=INK, width=0.95, style="-", scale=7.5, rad=0.0, zorder=4):
+        ax.add_patch(FancyArrowPatch(
+            (x, y), (xx, yy), arrowstyle="-|>", color=color, lw=width,
+            mutation_scale=scale, linestyle=style, shrinkA=0, shrinkB=0,
+            connectionstyle=f"arc3,rad={rad}", zorder=zorder,
+        ))
 
-    def dot(x, y, radius, fill, stroke="none", lw=.6):
-        ax.add_patch(Circle((x, y), radius, facecolor=fill, edgecolor=stroke, lw=lw, zorder=5))
+    def dot(x, y, radius, fill, stroke="none", lw=0.65, zorder=5):
+        ax.add_patch(Circle((x, y), radius, facecolor=fill, edgecolor=stroke, lw=lw, zorder=zorder))
 
-    def box(x, y, w, h, fill, edge="none", radius=2.5):
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0,rounding_size={radius}",
-                                   edgecolor=edge, facecolor=fill, linewidth=.66, zorder=1))
+    def card(x, y, w, h, fill=PANEL_BG, edge=LIGHT, lw=0.7, radius=4.0, zorder=1):
+        ax.add_patch(FancyBboxPatch(
+            (x, y), w, h, boxstyle=f"round,pad=0,rounding_size={radius}",
+            edgecolor=edge, facecolor=fill, linewidth=lw, zorder=zorder,
+        ))
 
-    def board(x, y, prediction=None):
-        unit = 7.8
+    def board(x, y, prediction=None, unit=8.0):
         for r in range(9):
             for c in range(9):
                 fixed = clues[r, c] > 1
                 val = clues[r, c] if fixed else (prediction[r, c] if prediction is not None else 0)
-                xx, yy = x + unit*c, y + unit*r
-                fill = MIST if fixed else ("white" if prediction is None else "#F1F9F6")
-                ax.add_patch(Rectangle((xx, yy), unit, unit, facecolor=fill, edgecolor="none"))
+                xx, yy = x + unit * c, y + unit * r
+                fill = MIST if fixed else ("white" if prediction is None else PALE_OK)
+                ax.add_patch(Rectangle((xx, yy), unit, unit, facecolor=fill, edgecolor="none", zorder=2))
                 if val:
-                    label(xx+unit/2, yy+unit/2+.15, str(int(val)-1), 7.05, INK if fixed else TEAL, fixed)
+                    label(
+                        xx + unit / 2, yy + unit / 2 + 0.15, str(int(val) - 1),
+                        7.15, INK if fixed else EMERALD, fixed,
+                    )
         for k in range(10):
-            xx, yy = x+unit*k, y+unit*k
-            color, lw = (INK, .74) if k % 3 == 0 else (LINE, .28)
-            line([xx, xx], [y, y+9*unit], color, lw)
-            line([x, x+9*unit], [yy, yy], color, lw)
+            xx, yy = x + unit * k, y + unit * k
+            col, lw = (INK, 0.85) if k % 3 == 0 else ("#94A3B8", 0.28)
+            line([xx, xx], [y, y + 9 * unit], col, lw, zorder=3)
+            line([x, x + 9 * unit], [yy, yy], col, lw, zorder=3)
 
-    # Training. Position along a drawn branch is illustrative, not a PCA value.
-    label(2, 8, "(a)   Training", 10.6, bold=True, align="left")
-    label(483, 8, "One shared model  ·  independent perturbations", 8.6, GRAY, align="right")
-    line([2, 484], [17, 17], LINE, .55)
-    label(40, 29, "Input puzzle", 9.1, INK, True)
-    board(5, 40)
-    label(149, 29, "Explore without gradients", 9.1, INK, True)
-    label(266, 29, "Select by task loss", 9.1, INK, True)
-    label(405, 29, "Replay the winner", 9.1, INK, True)
-    arrow(79, 75, 93, 75)
-    xx = [96, 107, 120, 133, 144, 155, 169, 181, 195]
-    tracks = [
-        ([75, 72, 62, 64, 56, 48, 53, 45, 45], r"$\ell_1$", GRAY),
-        ([75, 74, 77, 71, 76, 68, 70, 77, 75], r"$\ell_J$", BLUE),
-        ([75, 81, 88, 85, 92, 98, 95, 105, 103], r"$\ell_K$", GRAY),
+    # =========================================================================
+    # PANEL (a): TRAINING — Select-and-Replay + Detached Q Head + Refill
+    # =========================================================================
+    label(4, 10, "(a)  Training: Select-and-Replay with Refill", 9.6, INK, True, "left")
+    label(482, 10, r"Shared network $f_\theta$  ·  independent perturbations $P_W(z,\xi_k)$", 8.0, MUTED, False, "right")
+    line([4, 482], [19, 19], LIGHT, 0.65)
+
+    # Four structured stage backdrops
+    card(4, 24, 82, 99, PANEL_BG, LIGHT, 0.6)
+    card(96, 24, 118, 99, PANEL_BG, LIGHT, 0.6)
+    card(226, 24, 86, 99, PANEL_BG, LIGHT, 0.6)
+    card(324, 24, 158, 99, PANEL_BG, LIGHT, 0.6)
+
+    # Stage headers
+    label(45, 33, "1. Input & carry", 8.2, INK, True)
+    label(155, 33, "2. Explore (no gradients)", 8.2, INK, True)
+    label(269, 33, "3. Select winner", 8.2, INK, True)
+    label(403, 33, r"4. Replay winner $J$", 8.2, INK, True)
+
+    # Stage 1: Input puzzle + (z_H, z_L) badge
+    board(9, 41, unit=7.8)
+    label(45, 117, r"State $(z_H, z_L)$", 7.4, MUTED)
+
+    # Connector 1 -> 2
+    arrow(86, 76, 96, 76, INK, 1.0)
+
+    # Stage 2: Smooth Bézier fan-out of K_tr stochastic trajectories
+    x0, y0 = 104, 76
+    dot(x0, y0, 3.2, VERM, "white", 0.5, zorder=6)
+    branch_specs = [
+        (53, r"$\xi_1$", r"$\ell_1$", GRAY, False),
+        (76, r"$\xi_J$", r"$\ell_J$", NAVY, True),
+        (101, r"$\xi_{K_{\mathrm{tr}}}$", r"$\ell_{K_{\mathrm{tr}}}$", GRAY, False),
     ]
-    for n, (yy, name, col) in enumerate(tracks):
-        hot = n == 1
-        line(xx, yy, col, 1.45 if hot else .86, "-" if hot else (0, (2, 1.6)))
-        for x, y in zip(xx[1:], yy[1:]):
-            dot(x, y, 2 if hot else 1.55, col, "white", .4)
-        dot(xx[-1], yy[-1], 4.2, col if hot else "white", col, 1.1)
-        label(209, yy[-1], name, 10, col)
-        arrow(218, yy[-1], 230, 75 if hot else (60 if n == 0 else 90), col, .78)
-    dot(96, 75, 3.25, ORANGE, "white", .45)
-    label(121, 50, r"$\xi_1$", 9.4, GRAY)
-    label(148, 65, r"$\xi_J$", 9.4, BLUE)
-    label(128, 100, r"$\xi_K$", 9.4, GRAY)
-    label(165, 84, r"$\vdots$", 8.6, GRAY)
-    box(233, 55, 67, 40, CLOUD, LINE)
-    label(266.5, 69, r"$J=\mathrm{argmin}_k\ \ell_k$", 9.1, BLUE)
-    label(266.5, 83, "Winner index", 8.0, BLUE, True)
-    label(266.5, 41, r"Labels $y$", 8.2, ORANGE)
-    arrow(266.5, 47, 266.5, 54, ORANGE, .95)
-    label(315, 67, r"$J$", 9, BLUE)
-    arrow(301, 75, 329, 75, BLUE, 1.15)
-    label(406, 45, r"Same incoming state, $\xi_J$ and $\theta$", 8.3, BLUE)
-    for n, x in enumerate([331, 384, 437]):
-        hot = n == 2
-        box(x, 62, 42, 26, BLUE if hot else CLOUD, BLUE if hot else LINE)
-        label(x+21, 75, f"Cycle {n+1}", 8.25, "white" if hot else INK, hot)
-        if not hot:
-            arrow(x+42.5, 75, x+52, 75, GRAY)
-    label(378, 101, "Detached prefix", 8.15, GRAY)
-    line([333, 333, 424, 424], [91, 94, 94, 91], LINE)
-    arrow(477, 95, 439, 95, ORANGE, 1.05)
-    label(458, 104, "Task gradient", 7.65, ORANGE, True)
-    box(2, 118, 482, 21, CLOUD)
-    label(9, 128.5, "All chains", 8.4, BLUE, True, "left")
-    label(54, 128.5, r"Detached states  $\rightarrow$  correctness head $q$", 8.05, INK, False, "left")
-    line([211, 211], [122, 135])
-    label(221, 128.5, "Refill", 8.4, BLUE, True, "left")
-    label(249, 128.5, r"Reset all chains on halt ($q_J>0$, subject to exploration) or at $H$.", 7.95, INK, False, "left")
+    for yb, xi_lbl, loss_lbl, col, is_win in branch_specs:
+        verts = [(x0, y0), (132, y0), (150, yb), (186, yb)]
+        codes = [MplPath.MOVETO, MplPath.CURVE4, MplPath.CURVE4, MplPath.CURVE4]
+        patch = PathPatch(
+            MplPath(verts, codes), facecolor="none", edgecolor=col,
+            lw=1.75 if is_win else 0.95, ls="-" if is_win else "--", zorder=3,
+        )
+        ax.add_patch(patch)
+        # Step markers placed exactly on the cubic Bézier curve
+        p0, p1, p2, p3 = [np.array(v, float) for v in verts]
+        for tau in (0.42, 0.72):
+            pt = ((1 - tau) ** 3 * p0 + 3 * (1 - tau) ** 2 * tau * p1
+                  + 3 * (1 - tau) * tau ** 2 * p2 + tau ** 3 * p3)
+            dot(pt[0], pt[1], 1.9 if is_win else 1.5, col, "white", 0.4, zorder=5)
+        dot(186, yb, 3.8, col if is_win else "white", col, 1.15, zorder=6)
+        label(201, yb, loss_lbl, 8.8, col, is_win)
+        # Perturbation label cleanly positioned
+        if yb < y0:
+            label(144, 48, xi_lbl, 8.2, col)
+        elif yb == y0:
+            label(155, 67, xi_lbl, 8.4, col, True)
+        else:
+            label(144, 108, xi_lbl, 8.2, col)
+    label(166, 89, r"$\vdots$", 8.5, GRAY)
+    label(155, 117, r"Cache noise $\{\xi_k\}$", 7.35, MUTED)
 
-    # Inference. Retain every measured sign, including after the read step.
-    label(2, 153, "(b)   Inference", 10.6, bold=True, align="left")
-    label(483, 153, "Read each chain, then select by its score", 8.6, GRAY, align="right")
-    line([2, 484], [162, 162], LINE, .55)
-    label(6, 174, "Chain", 8.2, INK, True, "left")
-    label(159, 174, "Supervision step", 8.8, INK, True)
-    label(337, 174, "Logit at read", 8.8, INK, True)
-    label(445, 174, "Chosen board", 8.8, INK, True)
-    xs = np.linspace(49, 284, T)
+    # Connector 2 -> 3
+    arrow(214, 76, 226, 76, NAVY, 1.1)
+
+    # Stage 3: Selection box + Labels y
+    card(233, 60, 72, 34, MIST, NAVY, 0.85, radius=3.5, zorder=2)
+    label(269, 72, r"$J=\arg\min_k\,\ell_k$", 8.4, NAVY, True)
+    label(269, 85, "Lowest task loss", 7.35, NAVY)
+    label(269, 44, r"Labels $y$", 8.0, VERM, True)
+    arrow(269, 50, 269, 59, VERM, 1.0)
+    label(269, 111, "Train only", 7.35, MUTED)
+
+    # Connector 3 -> 4
+    arrow(312, 76, 326, 76, NAVY, 1.15)
+    label(318, 67, r"$J$", 8.4, NAVY, True)
+
+    # Stage 4: Exact replay of winner J (Cycles 1, 2 detached; Cycle 3 differentiated)
+    label(403, 45, r"Reuse incoming carry, $\xi_J$, and $\theta$", 7.65, NAVY)
+    cx = [332, 383, 434]
+    for idx, x in enumerate(cx):
+        hot = idx == 2
+        card(x, 57, 42, 28, NAVY if hot else "white", NAVY if hot else LIGHT, 0.9 if hot else 0.75, radius=3.0, zorder=2)
+        label(x + 21, 68, f"Cycle {idx + 1}", 7.9, "white" if hot else INK, True)
+        label(x + 21, 79, r"$\nabla_\theta$" if hot else "detached", 7.15, "#DCEEF7" if hot else MUTED)
+        if idx < 2:
+            arrow(x + 42.5, 71, x + 50.5, 71, GRAY, 0.85, scale=6.5)
+
+    # Detached bracket & gradient return arrow
+    line([334, 334, 423, 423], [89, 93, 93, 89], GRAY, 0.75)
+    label(378.5, 102, "Detached prefix", 7.45, MUTED)
+    arrow(474, 96, 436, 96, VERM, 1.25, scale=8.0)
+    label(455, 106, "Task gradient", 7.6, VERM, True)
+
+    # Integrated bottom status bar for Correctness Head & Slot Refill
+    card(4, 129, 478, 22, MIST, LIGHT, 0.65, radius=3.0, zorder=1)
+    label(12, 140, r"Correctness head $q$", 7.8, NAVY, True, "left")
+    label(93, 140, r"Detached states from all $K_{\mathrm{tr}}$ chains $\rightarrow$ binary BCE", 7.65, INK, False, "left")
+    line([276, 276], [133, 147], LIGHT, 0.8)
+    label(284, 140, "Slot refill", 7.8, NAVY, True, "left")
+    label(327, 140, r"Reset slot if $q_J>0$ (veto $\varepsilon=0.1$) or at $H$", 7.65, INK, False, "left")
+
+    # =========================================================================
+    # PANEL (b): INFERENCE — Recorded 3-chain readout on validation puzzle 0
+    # =========================================================================
+    label(4, 166, "(b)  Inference: Independent Commit-x2 Readout (Measured Puzzle 0)", 9.6, INK, True, "left")
+    label(482, 166, "Label-free selection by highest logit at read", 8.0, MUTED, False, "right")
+    line([4, 482], [175, 175], LIGHT, 0.65)
+
+    label(16, 186, "Chain", 8.0, INK, True)
+    label(158, 186, r"Supervision step (all $H = 16$ steps computed)", 8.0, INK, True)
+    label(334, 186, "Score at read", 8.0, INK, True)
+    label(445, 186, "Selected board", 8.0, INK, True)
+
+    xs = np.linspace(44, 274, T)
     for t, x in enumerate(xs):
-        label(x, 186, str(t+1), 7.1, GRAY)
+        label(x, 198, str(t + 1), 7.2, MUTED)
+
+    row_ys = [213, 232, 251]
     for j in range(K):
-        y = 200 + j*18
+        y = row_ys[j]
         hot = j == chosen
         if hot:
-            box(3, y-8, 372, 16, PALE)
-        label(17, y, str(j), 8.9, TEAL if hot else INK, True)
-        line([xs[0], xs[-1]], [y, y], LINE, .73)
+            card(4, y - 8.5, 362, 17, PALE_OK, EMERALD, 0.75, radius=3.0, zorder=1)
+        elif j % 2 == 0:
+            card(4, y - 8.0, 362, 16, BAND, "none", 0, radius=2.5, zorder=0.8)
+
+        label(16, y, str(j), 8.6, EMERALD if hot else INK, True)
+        line([xs[0], xs[-1]], [y, y], LIGHT, 0.85, zorder=2)
+
+        # Highlight the consecutive positive commit pair (times[j]-1, times[j])
+        if times[j] >= 1 and positive[times[j] - 1, j] and positive[times[j], j]:
+            x_prev, x_cur = xs[times[j] - 1], xs[times[j]]
+            line([x_prev, x_cur], [y, y], EMERALD if hot else NAVY, 2.2, zorder=3.5)
+
         for i, x in enumerate(xs):
-            dot(x, y, 2.55, BLUE if positive[i, j] else "white", BLUE if positive[i, j] else GRAY, .83)
+            is_pos = bool(positive[i, j])
+            fill = NAVY if is_pos else "white"
+            stroke = NAVY if is_pos else GRAY
+            dot(x, y, 2.6, fill, stroke, 0.85, zorder=5)
             if times[j] == i:
-                dot(x, y, 5.1, "none", TEAL if hot else INK, 1.17)
-        arrow(293, y, 307, y, GRAY, .69)
-        label(337, y, f"{scores[j]:.2f}", 9.7 if hot else 8.9, TEAL if hot else INK, hot)
-    arrow(365, 218, 404, 218, TEAL, 1.2)
-    label(386, 209, "Max.", 8.1, TEAL, True)
-    board(410, 183, output.reshape(9, 9))
-    dot(10, 256, 2.55, BLUE, BLUE)
-    label(18, 256, r"$q>0$", 8.2, INK, False, "left")
-    dot(61, 256, 2.55, "white", GRAY, .83)
-    label(69, 256, r"$q\leq0$", 8.2, INK, False, "left")
-    dot(112, 256, 4.45, "none", INK, .96)
-    label(123, 256, r"Read at the second consecutive positive score, or at $H=16$.", 8.25, INK, False, "left")
-    fig.canvas.draw()
-    for t in ax.texts:
-        bbox = t.get_window_extent()
-        if not fig.bbox.contains(*bbox.min) or not fig.bbox.contains(*bbox.max):
-            raise ValueError(f"Text outside figure: {t.get_text()}")
-    for ext in ("pdf", "png", "svg"):
-        fig.savefig(OUT / f"fig_method.{ext}", dpi=300)
-    plt.close(fig)
-    report = dict(example="s3_final_p0", chain_ids=ids.tolist(), read_steps=(times+1).tolist(),
-                  scores=scores.tolist(), selected_chain=chosen, positive=positive.tolist())
+                dot(x, y, 5.2, "none", EMERALD if hot else INK, 1.35, zorder=6)
+
+        arrow(284, y, 304, y, EMERALD if hot else GRAY, 0.85 if hot else 0.7, scale=6.5)
+        label(334, y, f"{scores[j]:.2f}", 9.2 if hot else 8.4, EMERALD if hot else INK, hot)
+
+    # Max selector arrow to board
+    arrow(368, row_ys[chosen], 404, row_ys[chosen], EMERALD, 1.4, scale=8.5)
+    label(386, row_ys[chosen] - 9, "Max.", 8.0, EMERALD, True)
+
+    # Enlarged, crisp Sudoku board (72x72 pt)
+    board(408, 195, output.reshape(9, 9), unit=8.1)
+
+    # Clean bottom legend for Panel (b)
+    ly = 274
+    dot(10, ly, 2.6, NAVY, NAVY, 0.8)
+    label(18, ly, r"$q>0$", 7.8, INK, False, "left")
+    dot(58, ly, 2.6, "white", GRAY, 0.85)
+    label(66, ly, r"$q\leq 0$", 7.8, INK, False, "left")
+    dot(110, ly, 4.7, "none", INK, 1.2)
+    label(120, ly, r"Commit-x2 read step (second consecutive $q>0$, or $H=16$)", 7.8, INK, False, "left")
+
+    save_figure(
+        fig,
+        "fig_method",
+        {
+            "example": "s3_final_p0",
+            "chain_ids": ids.tolist(),
+            "read_steps": (times + 1).tolist(),
+            "scores": scores.tolist(),
+            "selected_chain": chosen,
+        },
+        ["data/mechanism/seed3_traj_20261016.npz"],
+        formats=("pdf", "png", "svg"),
+    )
+
+    report = dict(
+        example="s3_final_p0",
+        chain_ids=ids.tolist(),
+        read_steps=(times + 1).tolist(),
+        scores=scores.tolist(),
+        selected_chain=chosen,
+        positive=positive.tolist(),
+    )
     (PAPER / "evidence").mkdir(exist_ok=True)
     (PAPER / "evidence/method.json").write_text(json.dumps(report, indent=2), encoding="utf8")
-    print("Selected chain", chosen, "at step", times[chosen]+1)
+    print(f"fig_method rendered cleanly (selected chain {chosen} at step {times[chosen] + 1}).")
 
 
 if __name__ == "__main__":
     main()
-

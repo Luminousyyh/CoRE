@@ -221,7 +221,7 @@ def main_table():
         assert '\\newcommand{\\' + macro + '}{' + f"{v:.1f}" + '}' in legacy, (model, macro)
     cols = ['s1', 's8', 'm1', 'm8', 'g1', 'g8']
     def mean_of(v): return float(np.mean(v))
-    cited = [(r['model'] + r'~\citep{' + r['cite'] + '}', [r['sudoku_single'], None, r['maze_single'], None, None, None]) for r in reported['rows']]
+    cited = [(r['model'] + r'$^\dagger$~\citep{' + r['cite'] + '}', [r['sudoku_single'], None, r['maze_single'], None, None, None]) for r in reported['rows']]
     trm = [base['s1'], None, base['m1'], None, base['g1'], None]
     ours_vals = [core[c] for c in cols]
     # Bold marks the largest mean in each column over every row shown, cited rows included.
@@ -233,17 +233,18 @@ def main_table():
         return cell(v, bold)
     rows = [name + ' & ' + ' & '.join(fmt(v, i, True) for i, v in enumerate(vals)) + r' \\' for name, vals in cited]
     rows.append(r'\midrule')
-    rows.append('TRM & ' + ' & '.join(fmt(v, i, False) for i, v in enumerate(trm)) + r' \\')
+    rows.append('TRM (our run) & ' + ' & '.join(fmt(v, i, False) for i, v in enumerate(trm)) + r' \\')
     rows.append(r'\rowcolor{CoReRow}' + '\n' + r'CoRe (ours) & ' + ' & '.join(fmt(v, i, False) for i, v in enumerate(ours_vals)) + r' \\')
-    head = (r' & \multicolumn{2}{c}{Sudoku-Extreme} & \multicolumn{2}{c}{Maze-Unique} & \multicolumn{2}{c}{Game-of-24} \\' '\n'
+    head = (r' & \multicolumn{2}{c}{Sudoku-Extreme ($\uparrow$)} & \multicolumn{2}{c}{Maze-Unique ($\uparrow$)} & \multicolumn{2}{c}{Game-of-24 ($\uparrow$)} \\' '\n'
             r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}' '\n'
-            r'Model & Single & Pool of 8 & Single & Pool of 8 & Single & Pool of 8')
-    caption = (r'\textbf{Test accuracy on three reasoning tasks (\%).} Mean with sample SD over runs. Single reads one chain ($K=1$); '
-               r'Pool of 8 selects one of eight chains by the correctness score on Sudoku-Extreme and Maze-Unique and by a label-free symbolic verifier on Game-of-24. '
-               r'Rows with citations give published values; the Maze-Unique values of HRM and URM were obtained by \citet{huang2026eqr}. '
-               r'The other rows are our runs, described in Appendix~\ref{app:baselines}.')
-    return '\n'.join([r'\begin{table*}[t]', r'\centering', r'\small', r'\definecolor{CoReRow}{HTML}{E8F1F8}',
-                      r'\setlength{\tabcolsep}{6pt}', r'\renewcommand{\arraystretch}{1.15}', r'\caption{' + caption + '}', r'\label{tab:main}',
+            r'Model & Single & Q@8 & Single & Q@8 & Single & Ver.@8')
+    caption = (r'\textbf{Test accuracy on three reasoning tasks (\%, $\uparrow$).} Mean $\pm$ sample SD over runs. '
+               r'Single reads one chain ($K=1$); Q@8 selects among eight chains by the learned correctness score on Sudoku-Extreme and Maze-Unique, '
+               r'whereas Ver.@8 uses a label-free symbolic verifier on Game-of-24. '
+               r'$^\dagger$Published single-trajectory results under authors\textquotesingle\ protocols (HRM/URM Maze-Unique from \citealp{huang2026eqr}); '
+               r'bottom rows are our runs (Appendix~\ref{app:baselines}; CoRe Sudoku reports the five-run repeat batch, Table~\ref{tab:all-runs} lists all refill batches).')
+    return '\n'.join([r'\begin{table*}[t]', r'\centering', r'\small', r'\definecolor{CoReRow}{HTML}{EAF2F8}',
+                      r'\setlength{\tabcolsep}{5.5pt}', r'\renewcommand{\arraystretch}{1.15}', r'\caption{' + caption + '}', r'\label{tab:main}',
                       r'\begin{tabular}{lrrrrrr}', r'\toprule', head + r' \\', r'\midrule', *rows, r'\bottomrule', r'\end{tabular}', r'\end{table*}', ''])
 
 def factor_table(old,contrasts):
@@ -270,7 +271,7 @@ def factor_table(old,contrasts):
                     assert np.allclose(d,(m[c+'_a']-m[c+'_b']).to_numpy(),atol=1e-8),ref
         rows.append(f'{name} & {setting} & {rowsize} & {diff_gpu}/{len(m)} & '+' & '.join(cells)+r' \\')
     assert (note['ft_rf'],note['ft_rf_anchor'],note['r_rf'])==(4,3,0),note
-    return table('Observed differences between training configurations of matched preliminary runs, first minus second, in points (mean $\\pm$ sample SD over five seeds, paired by seed; independent $K=1$ accuracy and Q-selected accuracy at $K=8$, $2{,}048$ test puzzles per run). The configurations differ in more than the named component: the column ``Rows'' gives the training batch sizes of the two configurations, ``Env.'' counts the seeds whose two runs were trained in different computing environments, and the sampled noise is not paired between the two runs of a seed. The anchor adds the same-noise replay of chain~0 whenever it is not the winner. The eight-chain/one-chain row includes the degraded run (seed~3). These differences are descriptive and were not prespecified as a family; the SD of the anchor row is dominated by seed~1, whose reference run (with $\\varepsilon=0.1$, no anchor) reaches only $65.77\\%$.','tab:factor-contrasts','Comparison & Setting & Rows & Env. &$\\Delta$ $K=1$ & $\\Delta$ Q@8',rows,'lllcrr')
+    return table("Observed differences between training configurations of matched preliminary runs, first minus second, in points (mean $\\pm$ sample SD over five seeds, paired by seed; independent $K=1$ accuracy and Q-selected accuracy at $K=8$, $2{,}048$ test puzzles per run). The configurations differ in more than the named component: the column ``Rows'' gives the training batch sizes of the two configurations, ``Env.'' counts the seeds whose two runs were trained in different computing environments, and the sampled noise is not paired between the two runs of a seed. The anchor adds the same-noise replay of chain~0 whenever it is not the winner. The eight-chain/one-chain row includes the degraded run (seed~3). These differences are descriptive and were not prespecified as a family; the SD of the anchor row is dominated by seed~1, whose reference run (with $\\varepsilon=0.1$, no anchor) reaches only $65.77\\%$.",'tab:factor-contrasts','Comparison & Setting & Rows & Env. & $\\Delta$ $K=1$ & $\\Delta$ Q@8',rows,'lllcrr')
 
 def tau_paired(stem):
     """Chain-0 correctness at step 16, tau=0 minus tau=1, paired on the same 1,024 puzzles of one checkpoint."""

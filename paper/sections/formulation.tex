@@ -1,11 +1,14 @@
 \section{Stochastic Pools and Their Readouts}
 \label{sec:formulation}
-Fix an input $x$. A chain evolves as $s_t=\Phi_\theta(s_{t-1},x,\xi_t)$, with independent initial states and fresh noise across chains and steps. Write $C_{k,t}$ for exact correctness and $q_{k,t}$ for a learned correctness logit. Training uses $K_{\rm tr}$ candidates; evaluation uses a separately specified $K$. A readout takes chain $k$ at step $\rho_k\le H$. Fixed readout sets $\rho_k=H$; commit-x2 sets
+
+Fix an input $x$. A stochastic chain evolves as $s_t=\Phi_\theta(s_{t-1},x,\xi_t)$ for supervision steps $t=1,\dots,H$, with independent initial states and fresh Gaussian perturbations across chains and steps. Let $C_{k,t}\in\{0,1\}$ denote exact decoded correctness of chain $k$ at step $t$, and let $q_{k,t}\in\R$ denote a learned correctness logit. Training uses $K_{\rm tr}$ candidates per example; evaluation uses a separately specified pool size $K$.
+
+A \emph{readout} retains one board from each chain $k$ at a step $\rho_k\le H$. Fixed-step readout sets $\rho_k=H$, whereas \emph{commit-x2} retains the first board completing two consecutive positive logits, falling back to $H$:
 \begin{equation}
 \label{eq:rules}
 \rho_k=\min\!\left(\{t\ge2:q_{k,t-1}>0,\ q_{k,t}>0\}\cup\{H\}\right).
 \end{equation}
-Let $I_Q=\argmax_kq_{k,\rho_k}$, with a fixed tie rule. The pool metrics are
+More generally, commit-x$d$ requires $d$ consecutive positive scores. Given retained states, the pool selects $I_Q=\argmax_k q_{k,\rho_k}$ with a fixed tie rule (or adversarial tie extremes when certifying lower bounds). Following Eq.~\eqref{eq:rules}, we separate three pool metrics:
 \begin{equation}
 \label{eq:metrics}
 \begin{aligned}
@@ -14,8 +17,4 @@ Let $I_Q=\argmax_kq_{k,\rho_k}$, with a fixed tie rule. The pool metrics are
 \Anyat{K}&=\Pr(\max_k C_{k,\rho_k}=1).
 \end{aligned}
 \end{equation}
-The pool-average correctness has expectation $\Single$ when the read correctness marginals are equal, for example under exchangeable paths and an equivariant read rule. An independent $K{=}1$ evaluation and chain~0 of a $K{=}8$ rollout are distinct measurements. Any@K uses labels and is an oracle coverage metric; Game-of-24 instead permits a label-free symbolic verifier.
-
-\begin{definition}[Batching policies]\label{def:batching}
-Slot refill processes $B$ persistent rows per update and replaces each halted row at the next update. Episodic batching starts $B$ rows together, averages each update over its active rows, and starts a new batch after all rows halt.
-\end{definition}
+Pool-average correctness equals $\Single$ in expectation whenever read correctness marginals match—for instance, under exchangeable chains and an equivariant read rule (Appendix~\ref{app:checks}, Figure~\ref{fig:readout-counterexample}). An independent $K{=}1$ rollout and chain~0 of a $K{=}8$ rollout are distinct measurements and are reported separately. Crucially, $\Anyat{K}$ requires ground-truth labels and measures oracle candidate coverage rather than implementable accuracy; on Game-of-24, a label-free symbolic verifier replaces the learned score selector.

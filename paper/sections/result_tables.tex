@@ -27,23 +27,23 @@ CoRe & Episodic, then refill fine-tuning & 5 & 81.08 $\pm$ 5.62 & 98.58 $\pm$ 0.
 \begin{table*}[t]
 \centering
 \small
-\definecolor{CoReRow}{HTML}{E8F1F8}
-\setlength{\tabcolsep}{6pt}
+\definecolor{CoReRow}{HTML}{EAF2F8}
+\setlength{\tabcolsep}{5.5pt}
 \renewcommand{\arraystretch}{1.15}
-\caption{\textbf{Test accuracy on three reasoning tasks (\%).} Mean with sample SD over runs. Single reads one chain ($K=1$); Pool of 8 selects one of eight chains by the correctness score on Sudoku-Extreme and Maze-Unique and by a label-free symbolic verifier on Game-of-24. Rows with citations give published values; the Maze-Unique values of HRM and URM were obtained by \citet{huang2026eqr}. The other rows are our runs, described in Appendix~\ref{app:baselines}.}
+\caption{\textbf{Test accuracy on three reasoning tasks (\%, $\uparrow$).} Mean $\pm$ sample SD over runs. Single reads one chain ($K=1$); Q@8 selects among eight chains by the learned correctness score on Sudoku-Extreme and Maze-Unique, whereas Ver.@8 uses a label-free symbolic verifier on Game-of-24. $^\dagger$Published single-trajectory results under authors\textquotesingle\ protocols (HRM/URM Maze-Unique from \citealp{huang2026eqr}); bottom rows are our runs (Appendix~\ref{app:baselines}; CoRe Sudoku reports the five-run repeat batch, Table~\ref{tab:all-runs} lists all refill batches).}
 \label{tab:main}
 \begin{tabular}{lrrrrrr}
 \toprule
- & \multicolumn{2}{c}{Sudoku-Extreme} & \multicolumn{2}{c}{Maze-Unique} & \multicolumn{2}{c}{Game-of-24} \\
+ & \multicolumn{2}{c}{Sudoku-Extreme ($\uparrow$)} & \multicolumn{2}{c}{Maze-Unique ($\uparrow$)} & \multicolumn{2}{c}{Game-of-24 ($\uparrow$)} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-Model & Single & Pool of 8 & Single & Pool of 8 & Single & Pool of 8 \\
+Model & Single & Q@8 & Single & Q@8 & Single & Ver.@8 \\
 \midrule
-HRM~\citep{wang2025hrm} & 55.0 & --- & 0.3 & --- & --- & --- \\
-URM~\citep{gao2025urm} & 77.6 & --- & 51.4 & --- & --- & --- \\
-EqR~\citep{huang2026eqr} & 86.4 & --- & \textbf{82.2} & --- & --- & --- \\
-GRAM~\citep{baek2026gram} & 86.6 & --- & --- & --- & --- & --- \\
+HRM$^\dagger$~\citep{wang2025hrm} & 55.0 & --- & 0.3 & --- & --- & --- \\
+URM$^\dagger$~\citep{gao2025urm} & 77.6 & --- & 51.4 & --- & --- & --- \\
+EqR$^\dagger$~\citep{huang2026eqr} & 86.4 & --- & \textbf{82.2} & --- & --- & --- \\
+GRAM$^\dagger$~\citep{baek2026gram} & 86.6 & --- & --- & --- & --- & --- \\
 \midrule
-TRM & 67.72{\,\scriptsize\color{black!55}$\pm$4.78} & --- & 22.90{\,\scriptsize\color{black!55}$\pm$17.02} & --- & 5.87 & --- \\
+TRM (our run) & 67.72{\,\scriptsize\color{black!55}$\pm$4.78} & --- & 22.90{\,\scriptsize\color{black!55}$\pm$17.02} & --- & 5.87 & --- \\
 \rowcolor{CoReRow}
 CoRe (ours) & \textbf{88.54}{\,\scriptsize\color{black!55}$\pm$1.25} & \textbf{98.69}{\,\scriptsize\color{black!55}$\pm$0.66} & 62.53{\,\scriptsize\color{black!55}$\pm$10.00} & \textbf{69.30}{\,\scriptsize\color{black!55}$\pm$5.46} & \textbf{9.47}{\,\scriptsize\color{black!55}$\pm$2.33} & \textbf{27.51}{\,\scriptsize\color{black!55}$\pm$2.28} \\
 \bottomrule

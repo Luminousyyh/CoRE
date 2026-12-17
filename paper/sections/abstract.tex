@@ -1,1 +1,11 @@
-A recursive solver can reach the right answer and then overwrite it. Can reading fewer trajectories at different times beat even perfect selection at a common step? We study this question in Competitive Recursive Reasoners (CoRe), which train by replaying the lowest-loss trajectory with its original noise. We characterize the local replay objective and show how to separate missing answers from ranking mistakes on a fixed pool. On one degraded Sudoku-Extreme validation run, each of the 70 four-chain subsets of an eight-chain pool solved at least 2,004 of 2,048 puzzles by retaining a board after two consecutive positive scores. Even a selector with the labels solved at most 2,000 when all eight trajectories shared one step across puzzles. The other four runs showed no such advantage. A simpler first-positive rule matched or beat the best fixed-step score selector on all five runs. These comparisons are post hoc. In separate training experiments, winner replay improved single-chain accuracy on five matched fine-tuning runs, while training from scratch was inconclusive.
+A recursive solver can find the right answer and overwrite it.
+Can four trajectories then beat an oracle that sees eight?
+We study Competitive Recursive Reasoners (CoRe), which train by replaying the lowest-loss trajectory and retain an answer from each chain at a score-dependent step.
+For a fixed pool, separate read times beat the best single step shared across puzzles exactly when retention and ranking errors together cost fewer solutions than the shared step loses.
+On one Sudoku-Extreme validation run, all 70 four-chain subsets solved at least $2{,}004$ of $2{,}048$ puzzles, even under adverse ties.
+An eight-chain oracle restricted to a single step solved at most $2{,}000$.
+The other four runs left no room for such a gain.
+This analysis is post hoc.
+We also characterize the local training objective and the distribution of supervision depths.
+Winner replay improved single-chain accuracy on all five matched fine-tuning runs.
+Training from scratch gave inconclusive results.

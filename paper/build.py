@@ -28,8 +28,11 @@ def build():
     if not end:
         raise RuntimeError("Missing end of main text")
     # Deferred floats may occupy an additional page after the end of the text.
-    floats = re.findall(r"\\newlabel\{(?:fig|tab):[^}]+\}\{\{[^}]*\}\{(\d+)\}", aux.split(r"\bibstyle")[0])
-    print("Last main page including floats:", max(map(int, [end.group(1), *floats])))
+    floats = re.findall(r"\\newlabel\{(?:fig|tab|alg):[^}]+\}\{\{[^}]*\}\{(\d+)\}", aux.split(r"\bibstyle")[0])
+    last_page = max(map(int, [end.group(1), *floats]))
+    print("Last main page including floats:", last_page)
+    if last_page > 8:
+        raise RuntimeError("Main text or a main float exceeds the eight-page preprint budget.")
     shutil.copyfile(out / "main.pdf", ROOT / "CoRe.pdf")
     print("Wrote", ROOT / "CoRe.pdf")
 

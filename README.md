@@ -5,9 +5,25 @@
   <p><a href="paper/CoRe.pdf"><strong>Read the preprint</strong></a>　·　<a href="paper/main.tex">LaTeX</a>　·　<a href="paper/data/per_seed_results.csv">Per-seed results</a>　·　<a href="formal/">Lean proofs</a></p>
 </div>
 
-A recursive solver can reach a correct Sudoku board and lose it a few steps later. **CoRe** studies which trajectory to train, which states reach the optimizer, and when to return an answer.
+A recursive solver can reach a correct Sudoku board and overwrite it a few steps later. Could four trajectories beat eight, even if the eight have a perfect selector? The answer depends on **when each trajectory can keep its answer**.
 
-![CoRe explores candidate trajectories, replays the selected branch, and reads answers from recurrent states.](paper/figures/method_candidates/A/fig.svg)
+[**Play the training and readout demo →**](https://luminousyyh.github.io/?v=63000ea#core-motion) · [Figure gallery](paper/figure_sources/) · [Exact comparisons](experiments/terminal_oracle.json)
+
+![One shared step, all fixed subsets of saved boards, and contrasts across five validation runs.](paper/figures/fig_terminal_oracle.svg)
+
+On one degraded Sudoku-Extreme validation run, all **70 four-chain subsets** solved at least **2,004 of 2,048** puzzles using a separate read time per chain. Even with labels and all eight chains, the best single step shared across puzzles solved **2,000**. Each subset stays fixed across the dataset. Every score tie can go against the four-chain readout.
+
+**This happened in one of five preliminary runs.** In the other four, every puzzle solved anywhere in the rollout had a solution at the last step. An oracle allowed a separate step for every puzzle cannot be beaten by returning a board from those same paths. These results are post hoc. We evaluated rules on the validation traces that motivated them.
+
+## Which answer should the solver keep?
+
+Each chain predicts a correctness score. Save its board the first time that score is positive (x1), or wait for two consecutive positive scores (x2). If it never triggers, keep the final board. Pick the highest score recorded at these read times.
+
+With separate read times, x1 beats x2 in all five runs. When all eight chains read together at the first trigger, the ordering reverses. For x1, giving each chain its own read time recovers a net 99 to 205 puzzles per run.
+
+![CoRe explores candidate trajectories, replays the selected branch, and reads answers from recurrent states.](paper/figures/fig_method.svg)
+
+**Reading the diagram.** In the measured example, the first three chains read their boards at steps 3, 3 and 2. The readout compares logits of 3.38, 3.73 and 3.23 and takes chain 1. The trajectories above are schematic. [Figure sources and data](paper/figure_sources/)
 
 ## What changes when the gradient follows the winner?
 
@@ -29,8 +45,12 @@ Run these commands from the repository root in a fresh Python 3.12 environment. 
 ```sh
 python -m experiments.verify
 python -m pip install -r requirements.txt
+python -m experiments.terminal_oracle
+python -m experiments.check_timing
 python paper/scripts/build_numbers.py
 python paper/scripts/draw_data_figures.py
+python paper/figure_sources/draw_method.py
+python paper/figure_sources/draw_oracle.py
 python paper/build.py
 ```
 
@@ -52,6 +72,7 @@ The smoke test checks finite nonzero gradients and exact repetition of the fixed
 | How is a candidate selected and replayed? | [Pool](crrm_lab/models.py) · [underlying model](repairs/xrrm_paper_protocol_v2/model.py) |
 | Which examples stay in the batch? | [Refill](crrm_lab/refill.py) · [specifications](crrm_lab/specs.py) |
 | Which answer is returned? | [Readout](crrm_lab/readout.py) · [scoring](crrm_lab/scoring.py) |
+| How are all subsets and tie choices checked? | [Analysis](experiments/terminal_oracle.py) · [derivation](paper/appendix/verification.tex) |
 | Where are the reported contrasts? | [Paired audit](paper/data/audit_20261108/) · [from-scratch audit](paper/data/audit_20261116/) |
 | What does the formal argument cover? | [Correspondence ledger](formal/coverage.md) · [archived audit](formal/verification/receipt.json) |
 

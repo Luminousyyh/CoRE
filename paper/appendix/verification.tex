@@ -1,6 +1,6 @@
 \section{Formal Correspondence and Numerical Checks}
 \label{app:checks}
-The Lean development covers local replay under a frozen sampling law, the occupation measures of episodic batching and refill, the exploration floor of halting, and pathwise reading with stopping. The archived audit records 441 public declarations and reports no axioms beyond propositional extensionality, classical choice, and quotient soundness. This audit concerns the formal statements. Correspondence with Section~\ref{sec:theory} and Appendix~\ref{app:full-theory} depends on matching the hypotheses and quantifiers of each statement. The two causal mechanism hypotheses remain empirical.
+The Lean development covers local replay under a frozen sampling law, the occupation measures of episodic batching and refill, the exploration floor of halting, and pathwise reading with stopping. The archived audit records 441 public declarations and reports no axioms beyond propositional extensionality, classical choice, and quotient soundness. This audit concerns the formal statements. Correspondence with Section~\ref{sec:theory} and Appendix~\ref{app:full-theory} depends on matching the hypotheses and quantifiers of each statement. The two causal mechanism hypotheses remain empirical. Propositions~\ref{prop:timing} and~\ref{prop:finite-rank} and the enumeration below are new paper arguments outside that Lean audit.
 
 Numerical checks complement the proofs. They evaluate finite sums, synthetic simulations, finite differences, and the exchange, inverse, and integer-allocation identities used in the occupation analysis. Neither these checks nor the formal proofs establish a trained model's contraction, absorption, or margin assumptions. All mathematical conditions remain explicit in the full statements.
 
@@ -9,26 +9,85 @@ Two deterministic, identical chains can both be correct at step~1 and wrong at s
 
 \begin{figure}[h]
 \centering
-\begin{tikzpicture}[x=2cm,y=.65cm,font=\small,>=Stealth]
-\definecolor{good}{HTML}{009E73}
-\definecolor{bad}{HTML}{D55E00}
-\node[anchor=east] at (0,1) {Chain 1};
-\node[anchor=east] at (0,0) {Chain 2};
-\node at (1,1.8) {Step 1};\node at (2,1.8) {Step 2};
-\foreach \y in {0,1}{
-\draw[->,gray] (.65,\y)--(2.35,\y);
-\node[circle,fill=good,text=white,minimum size=6mm] at (1,\y) {1};
-\node[rectangle,draw=bad,very thick,fill=white,text=bad,minimum size=5.4mm] at (2,\y) {0};}
-\draw[very thick,black] (1,1) circle (.26);
-\draw[very thick,black] (2,0) circle (.26);
-\node[anchor=west] at (2.6,1) {$\rho_1=1$: correct};
-\node[anchor=west] at (2.6,0) {$\rho_2=2$: wrong};
-\node at (1.5,-1) {Same paths, different index-specific read steps};
-\end{tikzpicture}
-\caption{\textbf{A read rule can break equal correctness marginals.} The two chains have identical paths (filled green circle: correct; hollow orange square: wrong). Black rings mark the read states. The first-chain result is $1$, while the average over the two retained answers is $1/2$.}
+\includegraphics[width=\textwidth]{figures/tikz_readout.pdf}
+\caption{\textbf{A read rule can break equal correctness marginals.} Blue rings indicate the selected states. The two paths are identical, but the index determines which state is read.}
 \label{fig:readout-counterexample}
 \end{figure}
 
 \subsection{Local dynamics: what the assumptions certify}
 \label{app:dynamics}\label{sec:pilot}
 The full statements distinguish the Jacobians of the bare normalized injection from those of the complete learned recursive map. A single composition has $A=J_fA_{\rm inj}$ and $B=J_fB_{\rm inj}$; multiple injections propagate each derivative in computation order. Taylor bounds require the whole expansion segment to stay in the regular neighborhood, while the Gaussian noise used in training is untruncated. Stable covariance requires $\rho(A)<1$. An excited unit-modulus Jordan block of size $r$ has block-projected covariance growth $\Theta(t^{2r-1})$; another expanding block can make total covariance grow exponentially. Preliminary probes of trained models do not certify these spectral assumptions, so no contraction or covariance-growth conclusion is inferred for the trained CoRe models.
+
+\subsection{Selection, timing and ties on a fixed pool}
+\label{app:rank}
+\paragraph{Proof of Proposition~\ref{prop:timing}.}
+At any given step $t$, a selector with labels can return a correct board on exactly $\sum_x A_t(x)$ puzzles. No selector restricted to returning one of those boards can do better. Optimizing the shared step after seeing the labels gives $O=\sum_x A_*(x)-D$. On the same puzzles the loss of any rule returning an observed board decomposes pointwise as
+\[
+1-B_\rho=(1-A_*)+(A_*-A_\rho)+(A_\rho-B_\rho).
+\]
+The summands are nonnegative and mutually exclusive. Summing and subtracting gives the identity. If the common step must be $H$, replace the minimum defining $D$ by its value at $H$. The strict inequality is necessary because the oracle is attainable with labels. \hfill$\square$
+
+\paragraph{Proof of Proposition~\ref{prop:finite-rank}.}
+For rank $r$ to win, the subset must contain that rank and take its other $k-1$ members from the $n-r$ lower ranks. Dividing the number of such choices by $\binom nk$ gives the first formula, with infeasible binomial coefficients interpreted as zero. Let $F_k(r)$ be the chance that the best sampled rank is at most $r$. Counting subsets missing all of the first $r$ positions gives
+\[
+F_k(r)=1-\frac{\binom{n-r}{k}}{\binom nk},\qquad
+F_{k+1}(r)-F_k(r)=\frac{r}{n-k}\frac{\binom{n-r}{k}}{\binom nk}.
+\]
+Write $U(k)=c_n+\sum_{r<n}F_k(r)(c_r-c_{r+1})$ and subtract adjacent values. Linearity proves the dataset average even if all puzzles share the same randomly chosen indices. We never resample a path. Ordering by increasing loss and replacing $c_r$ by loss gives the corresponding expected minimum. With unique ranks and differentiable losses at frozen prefixes, replacing it by the gradient gives the expected selected gradient by differentiation of a finite sum. This sampling scheme differs from the i.i.d. draws of Proposition~\ref{prop:wta-objective}. \hfill$\square$
+
+\paragraph{Certifying all subsets.}
+For each fixed $k$-subset $S$ and puzzle $x$, let $G_x(S)$ be the set of retained boards attaining the largest recorded logit. Write $B_x^-(S)$ and $B_x^+(S)$ for minimum and maximum correctness on that set. Define
+\[
+b_k^-=\min_{|S|=k}\sum_x B_x^-(S),\qquad
+b_k^+=\max_{|S|=k}\sum_x B_x^+(S).
+\]
+Thus $b_k^->O$ certifies strict dominance for every fixed subset even when tie choices vary by puzzle. The minimum is outside the sum. This does not certify a different adversely chosen subset on every puzzle. Computing $b_k^\pm$ requires the joint records across puzzles. A mean over subsets alone cannot certify the worst subset.
+
+\subsection{Timing controls on preliminary validation trajectories}
+\label{app:timing}
+We use the first 16 steps of the same eight trajectories on each of 2,048 validation puzzles, separately for five final moving-average models. The rules were explored after examining validation behavior, including the late degradation of seed~3. Their differences are descriptive. We compare the recorded half-precision logits after conversion to double precision, using strict positivity and preferring lower chain indices at equal logits unless we explicitly take extrema. We do not assert that rounding preserves the unrecorded ordering.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Retiming versus ranking.} Counts of solved validation puzzles. Ever uses labels across all chains and steps. $A_H$ counts puzzles solved by any terminal chain. $O$ allows the best single step for all puzzles. $Q_H$ and best Q rank by scores at the final or best global step. The last four columns are extreme counts for commit-x2.}
+\label{tab:extremes}
+\small
+\begin{tabular}{crrrrrrrrr}
+\toprule
+Seed & Ever & $A_H$ & $O$ & $Q_H$ & Best Q & $b_2^+$ & $b_3^-$ & $b_4^-$ & $b_8^-$\\
+\midrule
+0&2040&2040&2040&2032&2032&1983&1994&2010&2030\\
+1&2036&2036&2036&2021&2022&1968&1976&1993&2018\\
+2&2041&2041&2041&2035&2037&1983&2003&2017&2037\\
+3&2038&1983&2000&1472&1957&1982&1990&2004&2028\\
+4&2037&2037&2037&2025&2025&1984&1989&2005&2024\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across five seeds and two rules (terminal and x2), we enumerate all $2^8-1$ nonempty subsets per rule, for 2,550 evaluations of 2,048 puzzles each. For every pool size we also check both rank formulas by integer arithmetic. On seed~3 the mean for triples with index ties is $112044/(56\cdot2048)$. Even the most favorable pair solves only 1,982, below 1,983 at the terminal oracle. All 56 triples clear the terminal oracle. A triple can fall short of the best global-step oracle at step~7, whereas all 70 four-chain subsets clear it. On the remaining seeds, no subset under x2 beats the terminal oracle, even with favorable ties. These comparisons reuse trajectories and puzzles. They supply no independent replications.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Shared and individual clocks.} Solved puzzles for the eight-chain pool with index ties. The last column compares the least favorable individual x1 with the most favorable fixed-step score selector over all 16 steps and all ties.}
+\label{tab:clock}
+\small
+\begin{tabular}{crrrrrrrr}
+\toprule
+& \multicolumn{3}{c}{One clock per chain} & \multicolumn{3}{c}{One clock per puzzle} & & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Seed & x1 & x2 & x3 & x1 & x2 & x3 & Peak & Min.\ gain\\
+\midrule
+0&2036&2031&2032&1937&2033&2036&2036&$+1$\\
+1&2022&2018&2021&1828&2011&2016&2024&$0$\\
+2&2040&2037&2038&1922&2038&2038&2040&$+3$\\
+3&2034&2029&2024&1918&2028&2032&1799&$+77$\\
+4&2030&2024&2022&1825&2019&2023&2030&$+4$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For x$d$, a chain retains its first board completing $d$ consecutive positive scores, with fallback to the terminal board. With one clock per puzzle, all chains read at the earliest such time among the eight and compete by their scores at that time. Peak chooses each chain's earliest maximal score over time, then ranks the retained boards. All three families compute the full horizon. Individual x1 beats individual x2 in all five runs even under opposite tie extremes. With a shared clock the direction reverses under index ties. Waiting for confirmation is therefore sensitive to how the pool reads its answers.
+
+\paragraph{Paired outcomes on seed~3.}
+Of the 576 errors under terminal Q, ten puzzles never have a correct board, 55 lose every correct board, and 511 have a correct terminal board that Q misses. Under individual x2 these counts are 10, 0 and 9. Relative to terminal Q, x2 fixes 560 and spoils three. Relative to the terminal oracle, x2 solves 53 additional puzzles and misses seven of the oracle's successes. The net gain of 46 agrees with $55-0-9$. Against the best global step the gain is $38-0-9=29$. The same calculation gives zero room to improve over the terminal oracle on each other seed.

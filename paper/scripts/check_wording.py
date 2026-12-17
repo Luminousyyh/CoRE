@@ -61,7 +61,7 @@ def pdf_texts():
 
 def svg_texts():
     from xml.etree import ElementTree
-    files = sorted((ROOT / 'figures').glob('fig_*.svg')) + sorted((ROOT / 'figures/method_candidates').glob('[AB]/fig.svg'))
+    files = sorted((ROOT / 'figures').glob('*.svg'))
     for svg in files:
         tree = ElementTree.parse(svg)
         words = [''.join(node.itertext()) for node in tree.iter() if node.tag.endswith(('text', 'tspan'))]

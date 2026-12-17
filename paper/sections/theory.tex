@@ -1,6 +1,35 @@
 \section{What Training Selects and Readout Retains}
 \label{sec:theory}
-The following results isolate three operations in CoRe. They concern fixed parameters and integrable statistics; the optimizer changes these parameters between updates. Full statements, proofs and formal correspondence are in Appendices~\ref{app:full-theory}--\ref{app:checks}.
+We first hold the realized trajectories fixed. This removes sampling assumptions from the readout comparison. We then study what the training rule optimizes at fixed parameters.
+
+\paragraph{The cost of a common step.}
+On a finite set of puzzles, write $A_t(x)=\max_{i\le n} C_{i,t}(x)$ and $A_*(x)=\max_{t\le H}A_t(x)$. Let $A_\rho(x)$ indicate that the retained pool contains a correct answer and $B_\rho(x)$ that the answer returned is correct. A readout may use a subset of the $n$ chains. It must return one retained board unchanged.
+\begin{proposition}[Common-step oracle]\label{prop:timing}
+Let $O=\max_t\sum_x A_t(x)$ and define
+\begin{equation}
+\begin{aligned}
+D&=\min_t\sum_x(A_*(x)-A_t(x)),\\
+L&=\sum_x(A_*(x)-A_\rho(x)),\\
+M&=\sum_x(A_\rho(x)-B_\rho(x)).
+\end{aligned}
+\end{equation}
+Then $\sum_x B_\rho(x)-O=D-L-M$. The readout beats every selector at one step shared across the dataset, even with access to labels, if and only if $L+M<D$.
+\end{proposition}
+Indeed, both scores subtract their losses from $\sum_x A_*(x)$. Here $L$ includes solutions excluded by taking fewer chains, and $M$ counts ranking mistakes. An oracle free to change the step per puzzle attains $\sum_x A_*(x)$ and cannot be beaten. The same bound need not apply to a solver that edits boards or samples new paths.
+
+\paragraph{What does one more chain buy?}
+Fix the read step of each chain independently of subset membership. For each puzzle order the $n$ chains by decreasing read score with fixed tie priority, and write $c_r$ for correctness at rank $r$.
+\begin{proposition}[Selection from a finite pool]\label{prop:finite-rank}
+For a uniform $k$-subset, the probability of selecting a correct board on this puzzle is
+\begin{equation}
+U(k)=\sum_{r=1}^n\frac{\binom{n-r}{k-1}}{\binom nk} c_r.
+\end{equation}
+For $1\le k<n$, the change $U(k+1)-U(k)$ equals
+\begin{equation}
+\sum_{r=1}^{n-1}\frac{r\binom{n-r}{k}}{(n-k)\binom nk}(c_r-c_{r+1}).
+\end{equation}
+\end{proposition}
+The identities average over puzzles even when the same subset serves all puzzles. If accuracy by rank is nonincreasing, mean accuracy cannot fall with pool size. With a wrong top board and a correct runner-up in a pool of two, it falls from $1/2$ to zero. Ranking by increasing training loss gives the same weights on a different quantity. The minimum loss cannot increase as candidates are added, yet the selected board can get worse. Appendix~\ref{app:rank} proves the formulas and treats adversarial ties.
 
 \paragraph{Winner replay changes the objective.}
 Let $\ell(\theta;\omega)$ denote the loss of the differentiable last cycle with incoming carries and earlier cycles held fixed. At the reference parameters, define $J=\argmin_{k\le K}\ell(\theta;\omega_k)$.
@@ -47,4 +76,4 @@ For any correctness path $C_t$, let $E_H=\mathbf1\{\exists t\le H:C_t=1\}$ and $
 \end{equation}
 For commit-x2 at $\rho$, $C_\rho-C_H=\mathrm{resc}-\mathrm{harm}$, where $\mathrm{resc}=\mathbf1\{C_\rho=1,C_H=0\}$ and $\mathrm{harm}=\mathbf1\{C_\rho=0,C_H=1\}$.
 \end{proposition}
-The identity imposes no sign on the benefit. A commit at $H$ contributes zero, and a net accuracy difference alone does not identify the two counts. The model needs a useful joint law of correctness and score. Section~\ref{sec:readout-evidence} measures the available contrasts; its validation example shows one pathwise failure of final-step reading.
+Net accuracy alone cannot identify the two counts. Section~\ref{sec:readout-evidence} gives a paired comparison where the underlying paths are available.

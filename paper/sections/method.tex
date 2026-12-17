@@ -4,8 +4,8 @@ CoRe trains multiple stochastic trajectories of a shared recursive network. Comp
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/method_candidates/A/fig.pdf}
-\caption{\textbf{Training and reading a stochastic pool.} (a)~$K$ chains share $\theta$, draw independent noise $\xi_k$, and advance without gradient. Labels select the lowest-loss chain $J$, whose step is replayed with the same noise and parameters; the task gradient passes through its last cycle only. The correctness head is trained on stop-gradient states of all chains. A row halts when the winner scores $q_J>0$, subject to exploration $\varepsilon$ and the cap $H$, and its slot receives a fresh example. (b)~At inference each chain is read without labels at the second of its first two consecutive positive scores, or at step $H$; the chain with the highest score at its read step gives the answer. Glyphs and score signs are schematic.}
+\includegraphics[width=\textwidth]{figures/fig_method.pdf}
+\caption{\textbf{Learning from one trajectory and reading a pool.} (a)~The schematic paths share $\theta$ and use independent perturbations. Labels identify the lowest-loss candidate $J$. Replay reuses its noise and incoming state. Only the last cycle receives the task gradient. The correctness head trains on detached states from all chains. Halting replaces the example in its slot. (b)~Recorded scores for chains $0$--$2$ of validation puzzle~0 in the preliminary seed~3 run. Circles show the sign of $q$ over all $16$ steps. Rings mark the second of the first two consecutive positive scores, or $H$ if there is no such pair. Among these three chains, chain~1 has the highest score at its read step. Its board is selected without labels.}
 \label{fig:method}
 \end{figure*}
 

@@ -1,0 +1,7856 @@
+{
+  "puzzles": 2048,
+  "chains": 8,
+  "horizon": 16,
+  "split": "preliminary validation",
+  "post_hoc": true,
+  "tiebreak": "lowest chain index",
+  "source_sha256": "0962db73d03eee6a98a9fbbbd84d1259dcc530100851bdcc362cf2fce52c3516",
+  "seeds": [
+    {
+      "seed": 0,
+      "terminal_oracle": 2040,
+      "ever_hit": 2040,
+      "fixed": {
+        "correct_by_rank": [
+          2032,
+          2016,
+          1990,
+          1967,
+          1914,
+          1818,
+          1673,
+          1427
+        ],
+        "subsets": [
+          {
+            "k": 1,
+            "count": 8,
+            "correct_sum": 14837,
+            "oracle_sum": 14837,
+            "worst_ties_sum": 14837,
+            "best_ties_sum": 14837,
+            "minimum": 1839,
+            "maximum": 1874,
+            "worst_subset_and_ties": 1839,
+            "best_subset_and_ties": 1874,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 2,
+            "count": 28,
+            "correct_sum": 55189,
+            "oracle_sum": 55331,
+            "worst_ties_sum": 55177,
+            "best_ties_sum": 55201,
+            "minimum": 1962,
+            "maximum": 1982,
+            "worst_subset_and_ties": 1962,
+            "best_subset_and_ties": 1983,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 3,
+            "count": 56,
+            "correct_sum": 112174,
+            "oracle_sum": 112530,
+            "worst_ties_sum": 112130,
+            "best_ties_sum": 112220,
+            "minimum": 1994,
+            "maximum": 2011,
+            "worst_subset_and_ties": 1993,
+            "best_subset_and_ties": 2013,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 4,
+            "count": 70,
+            "correct_sum": 141122,
+            "oracle_sum": 141611,
+            "worst_ties_sum": 141044,
+            "best_ties_sum": 141201,
+            "minimum": 2007,
+            "maximum": 2023,
+            "worst_subset_and_ties": 2007,
+            "best_subset_and_ties": 2024,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 5,
+            "count": 56,
+            "correct_sum": 113277,
+            "oracle_sum": 113691,
+            "worst_ties_sum": 113200,
+            "best_ties_sum": 113354,
+            "minimum": 2014,
+            "maximum": 2030,
+            "worst_subset_and_ties": 2014,
+            "best_subset_and_ties": 2031,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 6,
+            "count": 28,
+            "correct_sum": 56758,
+            "oracle_sum": 56973,
+            "worst_ties_sum": 56714,
+            "best_ties_sum": 56802,
+            "minimum": 2020,
+            "maximum": 2032,
+            "worst_subset_and_ties": 2019,
+            "best_subset_and_ties": 2034,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 7,
+            "count": 8,
+            "correct_sum": 16240,
+            "oracle_sum": 16303,
+            "worst_ties_sum": 16226,
+            "best_ties_sum": 16254,
+            "minimum": 2026,
+            "maximum": 2032,
+            "worst_subset_and_ties": 2024,
+            "best_subset_and_ties": 2034,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 8,
+            "count": 1,
+            "correct_sum": 2032,
+            "oracle_sum": 2040,
+            "worst_ties_sum": 2030,
+            "best_ties_sum": 2034,
+            "minimum": 2032,
+            "maximum": 2032,
+            "worst_subset_and_ties": 2030,
+            "best_subset_and_ties": 2034,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          }
+        ],
+        "full": {
+          "never_hit": 8,
+          "unavailable": 0,
+          "missed_selection": 8,
+          "selected": 2032,
+          "gain_over_terminal": 0,
+          "loss_to_terminal": 8
+        },
+        "triples": [
+          {
+            "indices": [
+              0,
+              1,
+              2
+            ],
+            "correct": 2000,
+            "worst_ties": 1999,
+            "best_ties": 2001
+          },
+          {
+            "indices": [
+              0,
+              1,
+              3
+            ],
+            "correct": 1999,
+            "worst_ties": 1998,
+            "best_ties": 2001
+          },
+          {
+            "indices": [
+              0,
+              1,
+              4
+            ],
+            "correct": 1997,
+            "worst_ties": 1996,
+            "best_ties": 1998
+          },
+          {
+            "indices": [
+              0,
+              1,
+              5
+            ],
+            "correct": 2002,
+            "worst_ties": 2001,
+            "best_ties": 2005
+          },
+          {
+            "indices": [
+              0,
+              1,
+              6
+            ],
+            "correct": 2007,
+            "worst_ties": 2005,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              0,
+              1,
+              7
+            ],
+            "correct": 2011,
+            "worst_ties": 2010,
+            "best_ties": 2013
+          },
+          {
+            "indices": [
+              0,
+              2,
+              3
+            ],
+            "correct": 2001,
+            "worst_ties": 2000,
+            "best_ties": 2002
+          },
+          {
+            "indices": [
+              0,
+              2,
+              4
+            ],
+            "correct": 1998,
+            "worst_ties": 1998,
+            "best_ties": 1998
+          },
+          {
+            "indices": [
+              0,
+              2,
+              5
+            ],
+            "correct": 1998,
+            "worst_ties": 1998,
+            "best_ties": 1998
+          },
+          {
+            "indices": [
+              0,
+              2,
+              6
+            ],
+            "correct": 2008,
+            "worst_ties": 2007,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              0,
+              2,
+              7
+            ],
+            "correct": 2005,
+            "worst_ties": 2004,
+            "best_ties": 2006
+          },
+          {
+            "indices": [
+              0,
+              3,
+              4
+            ],
+            "correct": 2000,
+            "worst_ties": 2000,
+            "best_ties": 2001
+          },
+          {
+            "indices": [
+              0,
+              3,
+              5
+            ],
+            "correct": 1998,
+            "worst_ties": 1997,
+            "best_ties": 1999
+          },
+          {
+            "indices": [
+              0,
+              3,
+              6
+            ],
+            "correct": 2008,
+            "worst_ties": 2008,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              0,
+              3,
+              7
+            ],
+            "correct": 1999,
+            "worst_ties": 1999,
+            "best_ties": 2000
+          },
+          {
+            "indices": [
+              0,
+              4,
+              5
+            ],
+            "correct": 1994,
+            "worst_ties": 1994,
+            "best_ties": 1995
+          },
+          {
+            "indices": [
+              0,
+              4,
+              6
+            ],
+            "correct": 2000,
+            "worst_ties": 2000,
+            "best_ties": 2002
+          },
+          {
+            "indices": [
+              0,
+              4,
+              7
+            ],
+            "correct": 2002,
+            "worst_ties": 2002,
+            "best_ties": 2003
+          },
+          {
+            "indices": [
+              0,
+              5,
+              6
+            ],
+            "correct": 2000,
+            "worst_ties": 1999,
+            "best_ties": 2002
+          },
+          {
+            "indices": [
+              0,
+              5,
+              7
+            ],
+            "correct": 2003,
+            "worst_ties": 2003,
+            "best_ties": 2004
+          },
+          {
+            "indices": [
+              0,
+              6,
+              7
+            ],
+            "correct": 2009,
+            "worst_ties": 2008,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              1,
+              2,
+              3
+            ],
+            "correct": 2007,
+            "worst_ties": 2006,
+            "best_ties": 2008
+          },
+          {
+            "indices": [
+              1,
+              2,
+              4
+            ],
+            "correct": 1999,
+            "worst_ties": 1999,
+            "best_ties": 2000
+          },
+          {
+            "indices": [
+              1,
+              2,
+              5
+            ],
+            "correct": 2003,
+            "worst_ties": 2001,
+            "best_ties": 2005
+          },
+          {
+            "indices": [
+              1,
+              2,
+              6
+            ],
+            "correct": 2008,
+            "worst_ties": 2008,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              1,
+              2,
+              7
+            ],
+            "correct": 2008,
+            "worst_ties": 2006,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              1,
+              3,
+              4
+            ],
+            "correct": 2002,
+            "worst_ties": 2002,
+            "best_ties": 2003
+          },
+          {
+            "indices": [
+              1,
+              3,
+              5
+            ],
+            "correct": 2006,
+            "worst_ties": 2003,
+            "best_ties": 2006
+          },
+          {
+            "indices": [
+              1,
+              3,
+              6
+            ],
+            "correct": 2001,
+            "worst_ties": 2001,
+            "best_ties": 2001
+          },
+          {
+            "indices": [
+              1,
+              3,
+              7
+            ],
+            "correct": 2008,
+            "worst_ties": 2007,
+            "best_ties": 2008
+          },
+          {
+            "indices": [
+              1,
+              4,
+              5
+            ],
+            "correct": 1999,
+            "worst_ties": 1997,
+            "best_ties": 1999
+          },
+          {
+            "indices": [
+              1,
+              4,
+              6
+            ],
+            "correct": 1999,
+            "worst_ties": 1999,
+            "best_ties": 2000
+          },
+          {
+            "indices": [
+              1,
+              4,
+              7
+            ],
+            "correct": 2006,
+            "worst_ties": 2006,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              1,
+              5,
+              6
+            ],
+            "correct": 2007,
+            "worst_ties": 2006,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              1,
+              5,
+              7
+            ],
+            "correct": 2008,
+            "worst_ties": 2007,
+            "best_ties": 2008
+          },
+          {
+            "indices": [
+              1,
+              6,
+              7
+            ],
+            "correct": 2009,
+            "worst_ties": 2008,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              2,
+              3,
+              4
+            ],
+            "correct": 2004,
+            "worst_ties": 2003,
+            "best_ties": 2004
+          },
+          {
+            "indices": [
+              2,
+              3,
+              5
+            ],
+            "correct": 2005,
+            "worst_ties": 2002,
+            "best_ties": 2005
+          },
+          {
+            "indices": [
+              2,
+              3,
+              6
+            ],
+            "correct": 2009,
+            "worst_ties": 2007,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              2,
+              3,
+              7
+            ],
+            "correct": 2005,
+            "worst_ties": 2003,
+            "best_ties": 2006
+          },
+          {
+            "indices": [
+              2,
+              4,
+              5
+            ],
+            "correct": 1994,
+            "worst_ties": 1993,
+            "best_ties": 1994
+          },
+          {
+            "indices": [
+              2,
+              4,
+              6
+            ],
+            "correct": 2002,
+            "worst_ties": 2002,
+            "best_ties": 2002
+          },
+          {
+            "indices": [
+              2,
+              4,
+              7
+            ],
+            "correct": 2004,
+            "worst_ties": 2003,
+            "best_ties": 2006
+          },
+          {
+            "indices": [
+              2,
+              5,
+              6
+            ],
+            "correct": 2002,
+            "worst_ties": 2001,
+            "best_ties": 2002
+          },
+          {
+            "indices": [
+              2,
+              5,
+              7
+            ],
+            "correct": 2002,
+            "worst_ties": 2001,
+            "best_ties": 2003
+          },
+          {
+            "indices": [
+              2,
+              6,
+              7
+            ],
+            "correct": 2005,
+            "worst_ties": 2003,
+            "best_ties": 2006
+          },
+          {
+            "indices": [
+              3,
+              4,
+              5
+            ],
+            "correct": 1997,
+            "worst_ties": 1996,
+            "best_ties": 1997
+          },
+          {
+            "indices": [
+              3,
+              4,
+              6
+            ],
+            "correct": 1999,
+            "worst_ties": 1999,
+            "best_ties": 1999
+          },
+          {
+            "indices": [
+              3,
+              4,
+              7
+            ],
+            "correct": 2001,
+            "worst_ties": 2001,
+            "best_ties": 2002
+          },
+          {
+            "indices": [
+              3,
+              5,
+              6
+            ],
+            "correct": 2007,
+            "worst_ties": 2006,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              3,
+              5,
+              7
+            ],
+            "correct": 2006,
+            "worst_ties": 2006,
+            "best_ties": 2006
+          },
+          {
+            "indices": [
+              3,
+              6,
+              7
+            ],
+            "correct": 2009,
+            "worst_ties": 2008,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              4,
+              5,
+              6
+            ],
+            "correct": 1999,
+            "worst_ties": 1999,
+            "best_ties": 1999
+          },
+          {
+            "indices": [
+              4,
+              5,
+              7
+            ],
+            "correct": 2003,
+            "worst_ties": 2003,
+            "best_ties": 2004
+          },
+          {
+            "indices": [
+              4,
+              6,
+              7
+            ],
+            "correct": 2007,
+            "worst_ties": 2007,
+            "best_ties": 2008
+          },
+          {
+            "indices": [
+              5,
+              6,
+              7
+            ],
+            "correct": 2005,
+            "worst_ties": 2005,
+            "best_ties": 2005
+          }
+        ]
+      },
+      "x2": {
+        "correct_by_rank": [
+          2031,
+          2020,
+          1990,
+          1968,
+          1918,
+          1819,
+          1669,
+          1431
+        ],
+        "subsets": [
+          {
+            "k": 1,
+            "count": 8,
+            "correct_sum": 14846,
+            "oracle_sum": 14846,
+            "worst_ties_sum": 14846,
+            "best_ties_sum": 14846,
+            "minimum": 1843,
+            "maximum": 1876,
+            "worst_subset_and_ties": 1843,
+            "best_subset_and_ties": 1876,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 2,
+            "count": 28,
+            "correct_sum": 55220,
+            "oracle_sum": 55337,
+            "worst_ties_sum": 55209,
+            "best_ties_sum": 55228,
+            "minimum": 1963,
+            "maximum": 1982,
+            "worst_subset_and_ties": 1962,
+            "best_subset_and_ties": 1983,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 3,
+            "count": 56,
+            "correct_sum": 112232,
+            "oracle_sum": 112531,
+            "worst_ties_sum": 112199,
+            "best_ties_sum": 112255,
+            "minimum": 1996,
+            "maximum": 2014,
+            "worst_subset_and_ties": 1994,
+            "best_subset_and_ties": 2015,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 4,
+            "count": 70,
+            "correct_sum": 141175,
+            "oracle_sum": 141611,
+            "worst_ties_sum": 141125,
+            "best_ties_sum": 141215,
+            "minimum": 2010,
+            "maximum": 2024,
+            "worst_subset_and_ties": 2010,
+            "best_subset_and_ties": 2025,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 5,
+            "count": 56,
+            "correct_sum": 113303,
+            "oracle_sum": 113691,
+            "worst_ties_sum": 113255,
+            "best_ties_sum": 113342,
+            "minimum": 2016,
+            "maximum": 2028,
+            "worst_subset_and_ties": 2016,
+            "best_subset_and_ties": 2029,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 6,
+            "count": 28,
+            "correct_sum": 56761,
+            "oracle_sum": 56973,
+            "worst_ties_sum": 56734,
+            "best_ties_sum": 56783,
+            "minimum": 2022,
+            "maximum": 2032,
+            "worst_subset_and_ties": 2022,
+            "best_subset_and_ties": 2033,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 7,
+            "count": 8,
+            "correct_sum": 16237,
+            "oracle_sum": 16303,
+            "worst_ties_sum": 16229,
+            "best_ties_sum": 16244,
+            "minimum": 2027,
+            "maximum": 2032,
+            "worst_subset_and_ties": 2026,
+            "best_subset_and_ties": 2033,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 8,
+            "count": 1,
+            "correct_sum": 2031,
+            "oracle_sum": 2040,
+            "worst_ties_sum": 2030,
+            "best_ties_sum": 2032,
+            "minimum": 2031,
+            "maximum": 2031,
+            "worst_subset_and_ties": 2030,
+            "best_subset_and_ties": 2032,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          }
+        ],
+        "full": {
+          "never_hit": 8,
+          "unavailable": 0,
+          "missed_selection": 9,
+          "selected": 2031,
+          "gain_over_terminal": 0,
+          "loss_to_terminal": 9
+        },
+        "triples": [
+          {
+            "indices": [
+              0,
+              1,
+              2
+            ],
+            "correct": 2000,
+            "worst_ties": 2000,
+            "best_ties": 2002
+          },
+          {
+            "indices": [
+              0,
+              1,
+              3
+            ],
+            "correct": 2002,
+            "worst_ties": 2002,
+            "best_ties": 2003
+          },
+          {
+            "indices": [
+              0,
+              1,
+              4
+            ],
+            "correct": 2000,
+            "worst_ties": 2000,
+            "best_ties": 2001
+          },
+          {
+            "indices": [
+              0,
+              1,
+              5
+            ],
+            "correct": 2005,
+            "worst_ties": 2005,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              0,
+              1,
+              6
+            ],
+            "correct": 2009,
+            "worst_ties": 2008,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              0,
+              1,
+              7
+            ],
+            "correct": 2014,
+            "worst_ties": 2013,
+            "best_ties": 2015
+          },
+          {
+            "indices": [
+              0,
+              2,
+              3
+            ],
+            "correct": 2001,
+            "worst_ties": 2001,
+            "best_ties": 2001
+          },
+          {
+            "indices": [
+              0,
+              2,
+              4
+            ],
+            "correct": 1999,
+            "worst_ties": 1999,
+            "best_ties": 1999
+          },
+          {
+            "indices": [
+              0,
+              2,
+              5
+            ],
+            "correct": 2000,
+            "worst_ties": 2000,
+            "best_ties": 2000
+          },
+          {
+            "indices": [
+              0,
+              2,
+              6
+            ],
+            "correct": 2006,
+            "worst_ties": 2005,
+            "best_ties": 2006
+          },
+          {
+            "indices": [
+              0,
+              2,
+              7
+            ],
+            "correct": 2003,
+            "worst_ties": 2003,
+            "best_ties": 2003
+          },
+          {
+            "indices": [
+              0,
+              3,
+              4
+            ],
+            "correct": 2004,
+            "worst_ties": 2004,
+            "best_ties": 2005
+          },
+          {
+            "indices": [
+              0,
+              3,
+              5
+            ],
+            "correct": 2001,
+            "worst_ties": 2001,
+            "best_ties": 2001
+          },
+          {
+            "indices": [
+              0,
+              3,
+              6
+            ],
+            "correct": 2010,
+            "worst_ties": 2009,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              0,
+              3,
+              7
+            ],
+            "correct": 2002,
+            "worst_ties": 2001,
+            "best_ties": 2002
+          },
+          {
+            "indices": [
+              0,
+              4,
+              5
+            ],
+            "correct": 1997,
+            "worst_ties": 1997,
+            "best_ties": 1997
+          },
+          {
+            "indices": [
+              0,
+              4,
+              6
+            ],
+            "correct": 2003,
+            "worst_ties": 2001,
+            "best_ties": 2003
+          },
+          {
+            "indices": [
+              0,
+              4,
+              7
+            ],
+            "correct": 2006,
+            "worst_ties": 2004,
+            "best_ties": 2006
+          },
+          {
+            "indices": [
+              0,
+              5,
+              6
+            ],
+            "correct": 2003,
+            "worst_ties": 2003,
+            "best_ties": 2003
+          },
+          {
+            "indices": [
+              0,
+              5,
+              7
+            ],
+            "correct": 2007,
+            "worst_ties": 2006,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              0,
+              6,
+              7
+            ],
+            "correct": 2009,
+            "worst_ties": 2008,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              1,
+              2,
+              3
+            ],
+            "correct": 2006,
+            "worst_ties": 2006,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              1,
+              2,
+              4
+            ],
+            "correct": 1998,
+            "worst_ties": 1998,
+            "best_ties": 1998
+          },
+          {
+            "indices": [
+              1,
+              2,
+              5
+            ],
+            "correct": 2004,
+            "worst_ties": 2004,
+            "best_ties": 2005
+          },
+          {
+            "indices": [
+              1,
+              2,
+              6
+            ],
+            "correct": 2006,
+            "worst_ties": 2006,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              1,
+              2,
+              7
+            ],
+            "correct": 2006,
+            "worst_ties": 2005,
+            "best_ties": 2006
+          },
+          {
+            "indices": [
+              1,
+              3,
+              4
+            ],
+            "correct": 2005,
+            "worst_ties": 2005,
+            "best_ties": 2006
+          },
+          {
+            "indices": [
+              1,
+              3,
+              5
+            ],
+            "correct": 2006,
+            "worst_ties": 2006,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              1,
+              3,
+              6
+            ],
+            "correct": 2000,
+            "worst_ties": 2000,
+            "best_ties": 2000
+          },
+          {
+            "indices": [
+              1,
+              3,
+              7
+            ],
+            "correct": 2010,
+            "worst_ties": 2009,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              1,
+              4,
+              5
+            ],
+            "correct": 2000,
+            "worst_ties": 2000,
+            "best_ties": 2000
+          },
+          {
+            "indices": [
+              1,
+              4,
+              6
+            ],
+            "correct": 2000,
+            "worst_ties": 2000,
+            "best_ties": 2000
+          },
+          {
+            "indices": [
+              1,
+              4,
+              7
+            ],
+            "correct": 2008,
+            "worst_ties": 2006,
+            "best_ties": 2008
+          },
+          {
+            "indices": [
+              1,
+              5,
+              6
+            ],
+            "correct": 2009,
+            "worst_ties": 2009,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              1,
+              5,
+              7
+            ],
+            "correct": 2010,
+            "worst_ties": 2009,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              1,
+              6,
+              7
+            ],
+            "correct": 2009,
+            "worst_ties": 2008,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              2,
+              3,
+              4
+            ],
+            "correct": 2003,
+            "worst_ties": 2003,
+            "best_ties": 2004
+          },
+          {
+            "indices": [
+              2,
+              3,
+              5
+            ],
+            "correct": 2005,
+            "worst_ties": 2004,
+            "best_ties": 2005
+          },
+          {
+            "indices": [
+              2,
+              3,
+              6
+            ],
+            "correct": 2004,
+            "worst_ties": 2004,
+            "best_ties": 2004
+          },
+          {
+            "indices": [
+              2,
+              3,
+              7
+            ],
+            "correct": 2005,
+            "worst_ties": 2004,
+            "best_ties": 2005
+          },
+          {
+            "indices": [
+              2,
+              4,
+              5
+            ],
+            "correct": 1996,
+            "worst_ties": 1994,
+            "best_ties": 1996
+          },
+          {
+            "indices": [
+              2,
+              4,
+              6
+            ],
+            "correct": 1999,
+            "worst_ties": 1999,
+            "best_ties": 1999
+          },
+          {
+            "indices": [
+              2,
+              4,
+              7
+            ],
+            "correct": 2003,
+            "worst_ties": 2002,
+            "best_ties": 2003
+          },
+          {
+            "indices": [
+              2,
+              5,
+              6
+            ],
+            "correct": 2003,
+            "worst_ties": 2003,
+            "best_ties": 2003
+          },
+          {
+            "indices": [
+              2,
+              5,
+              7
+            ],
+            "correct": 2004,
+            "worst_ties": 2001,
+            "best_ties": 2004
+          },
+          {
+            "indices": [
+              2,
+              6,
+              7
+            ],
+            "correct": 2005,
+            "worst_ties": 2004,
+            "best_ties": 2006
+          },
+          {
+            "indices": [
+              3,
+              4,
+              5
+            ],
+            "correct": 1999,
+            "worst_ties": 1998,
+            "best_ties": 1999
+          },
+          {
+            "indices": [
+              3,
+              4,
+              6
+            ],
+            "correct": 1999,
+            "worst_ties": 1999,
+            "best_ties": 2000
+          },
+          {
+            "indices": [
+              3,
+              4,
+              7
+            ],
+            "correct": 2003,
+            "worst_ties": 2002,
+            "best_ties": 2004
+          },
+          {
+            "indices": [
+              3,
+              5,
+              6
+            ],
+            "correct": 2008,
+            "worst_ties": 2008,
+            "best_ties": 2008
+          },
+          {
+            "indices": [
+              3,
+              5,
+              7
+            ],
+            "correct": 2009,
+            "worst_ties": 2008,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              3,
+              6,
+              7
+            ],
+            "correct": 2008,
+            "worst_ties": 2007,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              4,
+              5,
+              6
+            ],
+            "correct": 2002,
+            "worst_ties": 2002,
+            "best_ties": 2002
+          },
+          {
+            "indices": [
+              4,
+              5,
+              7
+            ],
+            "correct": 2005,
+            "worst_ties": 2004,
+            "best_ties": 2005
+          },
+          {
+            "indices": [
+              4,
+              6,
+              7
+            ],
+            "correct": 2006,
+            "worst_ties": 2005,
+            "best_ties": 2008
+          },
+          {
+            "indices": [
+              5,
+              6,
+              7
+            ],
+            "correct": 2008,
+            "worst_ties": 2007,
+            "best_ties": 2008
+          }
+        ]
+      },
+      "changed_to_correct": 5,
+      "changed_to_wrong": 6,
+      "controls": {
+        "fixed_by_step": [
+          {
+            "selected": 291,
+            "worst_ties": 291,
+            "best_ties": 291,
+            "any_correct": 351
+          },
+          {
+            "selected": 1600,
+            "worst_ties": 1599,
+            "best_ties": 1600,
+            "any_correct": 1610
+          },
+          {
+            "selected": 1862,
+            "worst_ties": 1862,
+            "best_ties": 1862,
+            "any_correct": 1869
+          },
+          {
+            "selected": 1944,
+            "worst_ties": 1944,
+            "best_ties": 1944,
+            "any_correct": 1946
+          },
+          {
+            "selected": 1979,
+            "worst_ties": 1979,
+            "best_ties": 1980,
+            "any_correct": 1981
+          },
+          {
+            "selected": 1997,
+            "worst_ties": 1995,
+            "best_ties": 1997,
+            "any_correct": 2003
+          },
+          {
+            "selected": 2011,
+            "worst_ties": 2011,
+            "best_ties": 2011,
+            "any_correct": 2015
+          },
+          {
+            "selected": 2019,
+            "worst_ties": 2019,
+            "best_ties": 2019,
+            "any_correct": 2022
+          },
+          {
+            "selected": 2018,
+            "worst_ties": 2018,
+            "best_ties": 2019,
+            "any_correct": 2026
+          },
+          {
+            "selected": 2022,
+            "worst_ties": 2022,
+            "best_ties": 2023,
+            "any_correct": 2029
+          },
+          {
+            "selected": 2026,
+            "worst_ties": 2025,
+            "best_ties": 2028,
+            "any_correct": 2032
+          },
+          {
+            "selected": 2030,
+            "worst_ties": 2029,
+            "best_ties": 2031,
+            "any_correct": 2035
+          },
+          {
+            "selected": 2031,
+            "worst_ties": 2029,
+            "best_ties": 2031,
+            "any_correct": 2036
+          },
+          {
+            "selected": 2030,
+            "worst_ties": 2030,
+            "best_ties": 2034,
+            "any_correct": 2036
+          },
+          {
+            "selected": 2027,
+            "worst_ties": 2027,
+            "best_ties": 2029,
+            "any_correct": 2036
+          },
+          {
+            "selected": 2032,
+            "worst_ties": 2030,
+            "best_ties": 2034,
+            "any_correct": 2040
+          }
+        ],
+        "peak": {
+          "selected": 2036,
+          "worst_ties": 2035,
+          "best_ties": 2036,
+          "any_correct": 2040
+        },
+        "x1": {
+          "selected": 2036,
+          "worst_ties": 2035,
+          "best_ties": 2036,
+          "any_correct": 2040
+        },
+        "shared1": {
+          "selected": 1937,
+          "worst_ties": 1937,
+          "best_ties": 1937,
+          "any_correct": 1966
+        },
+        "paired1": {
+          "individual_only": 101,
+          "shared_only": 2
+        },
+        "x2": {
+          "selected": 2031,
+          "worst_ties": 2030,
+          "best_ties": 2032,
+          "any_correct": 2040
+        },
+        "shared2": {
+          "selected": 2033,
+          "worst_ties": 2032,
+          "best_ties": 2033,
+          "any_correct": 2039
+        },
+        "paired2": {
+          "individual_only": 4,
+          "shared_only": 6
+        },
+        "x3": {
+          "selected": 2032,
+          "worst_ties": 2032,
+          "best_ties": 2034,
+          "any_correct": 2040
+        },
+        "shared3": {
+          "selected": 2036,
+          "worst_ties": 2036,
+          "best_ties": 2036,
+          "any_correct": 2039
+        },
+        "paired3": {
+          "individual_only": 2,
+          "shared_only": 6
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "terminal_oracle": 2036,
+      "ever_hit": 2036,
+      "fixed": {
+        "correct_by_rank": [
+          2021,
+          1999,
+          1976,
+          1940,
+          1880,
+          1808,
+          1678,
+          1429
+        ],
+        "subsets": [
+          {
+            "k": 1,
+            "count": 8,
+            "correct_sum": 14731,
+            "oracle_sum": 14731,
+            "worst_ties_sum": 14731,
+            "best_ties_sum": 14731,
+            "minimum": 1823,
+            "maximum": 1855,
+            "worst_subset_and_ties": 1823,
+            "best_subset_and_ties": 1855,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 2,
+            "count": 28,
+            "correct_sum": 54715,
+            "oracle_sum": 55089,
+            "worst_ties_sum": 54712,
+            "best_ties_sum": 54722,
+            "minimum": 1940,
+            "maximum": 1964,
+            "worst_subset_and_ties": 1939,
+            "best_subset_and_ties": 1964,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 3,
+            "count": 56,
+            "correct_sum": 111274,
+            "oracle_sum": 112113,
+            "worst_ties_sum": 111270,
+            "best_ties_sum": 111296,
+            "minimum": 1977,
+            "maximum": 1995,
+            "worst_subset_and_ties": 1977,
+            "best_subset_and_ties": 1995,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 4,
+            "count": 70,
+            "correct_sum": 140115,
+            "oracle_sum": 141194,
+            "worst_ties_sum": 140109,
+            "best_ties_sum": 140147,
+            "minimum": 1992,
+            "maximum": 2011,
+            "worst_subset_and_ties": 1992,
+            "best_subset_and_ties": 2011,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 5,
+            "count": 56,
+            "correct_sum": 112540,
+            "oracle_sum": 113404,
+            "worst_ties_sum": 112536,
+            "best_ties_sum": 112566,
+            "minimum": 2002,
+            "maximum": 2018,
+            "worst_subset_and_ties": 2002,
+            "best_subset_and_ties": 2018,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 6,
+            "count": 28,
+            "correct_sum": 56411,
+            "oracle_sum": 56839,
+            "worst_ties_sum": 56410,
+            "best_ties_sum": 56422,
+            "minimum": 2010,
+            "maximum": 2021,
+            "worst_subset_and_ties": 2010,
+            "best_subset_and_ties": 2021,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 7,
+            "count": 8,
+            "correct_sum": 16146,
+            "oracle_sum": 16267,
+            "worst_ties_sum": 16146,
+            "best_ties_sum": 16148,
+            "minimum": 2015,
+            "maximum": 2021,
+            "worst_subset_and_ties": 2015,
+            "best_subset_and_ties": 2021,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 8,
+            "count": 1,
+            "correct_sum": 2021,
+            "oracle_sum": 2036,
+            "worst_ties_sum": 2021,
+            "best_ties_sum": 2021,
+            "minimum": 2021,
+            "maximum": 2021,
+            "worst_subset_and_ties": 2021,
+            "best_subset_and_ties": 2021,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          }
+        ],
+        "full": {
+          "never_hit": 12,
+          "unavailable": 0,
+          "missed_selection": 15,
+          "selected": 2021,
+          "gain_over_terminal": 0,
+          "loss_to_terminal": 15
+        },
+        "triples": [
+          {
+            "indices": [
+              0,
+              1,
+              2
+            ],
+            "correct": 1977,
+            "worst_ties": 1977,
+            "best_ties": 1977
+          },
+          {
+            "indices": [
+              0,
+              1,
+              3
+            ],
+            "correct": 1995,
+            "worst_ties": 1995,
+            "best_ties": 1995
+          },
+          {
+            "indices": [
+              0,
+              1,
+              4
+            ],
+            "correct": 1980,
+            "worst_ties": 1980,
+            "best_ties": 1980
+          },
+          {
+            "indices": [
+              0,
+              1,
+              5
+            ],
+            "correct": 1993,
+            "worst_ties": 1993,
+            "best_ties": 1993
+          },
+          {
+            "indices": [
+              0,
+              1,
+              6
+            ],
+            "correct": 1987,
+            "worst_ties": 1987,
+            "best_ties": 1987
+          },
+          {
+            "indices": [
+              0,
+              1,
+              7
+            ],
+            "correct": 1983,
+            "worst_ties": 1983,
+            "best_ties": 1983
+          },
+          {
+            "indices": [
+              0,
+              2,
+              3
+            ],
+            "correct": 1989,
+            "worst_ties": 1989,
+            "best_ties": 1989
+          },
+          {
+            "indices": [
+              0,
+              2,
+              4
+            ],
+            "correct": 1981,
+            "worst_ties": 1981,
+            "best_ties": 1981
+          },
+          {
+            "indices": [
+              0,
+              2,
+              5
+            ],
+            "correct": 1981,
+            "worst_ties": 1981,
+            "best_ties": 1981
+          },
+          {
+            "indices": [
+              0,
+              2,
+              6
+            ],
+            "correct": 1984,
+            "worst_ties": 1984,
+            "best_ties": 1984
+          },
+          {
+            "indices": [
+              0,
+              2,
+              7
+            ],
+            "correct": 1977,
+            "worst_ties": 1977,
+            "best_ties": 1977
+          },
+          {
+            "indices": [
+              0,
+              3,
+              4
+            ],
+            "correct": 1985,
+            "worst_ties": 1985,
+            "best_ties": 1985
+          },
+          {
+            "indices": [
+              0,
+              3,
+              5
+            ],
+            "correct": 1991,
+            "worst_ties": 1991,
+            "best_ties": 1992
+          },
+          {
+            "indices": [
+              0,
+              3,
+              6
+            ],
+            "correct": 1995,
+            "worst_ties": 1995,
+            "best_ties": 1995
+          },
+          {
+            "indices": [
+              0,
+              3,
+              7
+            ],
+            "correct": 1987,
+            "worst_ties": 1986,
+            "best_ties": 1987
+          },
+          {
+            "indices": [
+              0,
+              4,
+              5
+            ],
+            "correct": 1990,
+            "worst_ties": 1990,
+            "best_ties": 1990
+          },
+          {
+            "indices": [
+              0,
+              4,
+              6
+            ],
+            "correct": 1984,
+            "worst_ties": 1984,
+            "best_ties": 1984
+          },
+          {
+            "indices": [
+              0,
+              4,
+              7
+            ],
+            "correct": 1985,
+            "worst_ties": 1984,
+            "best_ties": 1985
+          },
+          {
+            "indices": [
+              0,
+              5,
+              6
+            ],
+            "correct": 1981,
+            "worst_ties": 1981,
+            "best_ties": 1981
+          },
+          {
+            "indices": [
+              0,
+              5,
+              7
+            ],
+            "correct": 1986,
+            "worst_ties": 1985,
+            "best_ties": 1987
+          },
+          {
+            "indices": [
+              0,
+              6,
+              7
+            ],
+            "correct": 1987,
+            "worst_ties": 1986,
+            "best_ties": 1988
+          },
+          {
+            "indices": [
+              1,
+              2,
+              3
+            ],
+            "correct": 1979,
+            "worst_ties": 1979,
+            "best_ties": 1979
+          },
+          {
+            "indices": [
+              1,
+              2,
+              4
+            ],
+            "correct": 1980,
+            "worst_ties": 1980,
+            "best_ties": 1980
+          },
+          {
+            "indices": [
+              1,
+              2,
+              5
+            ],
+            "correct": 1979,
+            "worst_ties": 1979,
+            "best_ties": 1979
+          },
+          {
+            "indices": [
+              1,
+              2,
+              6
+            ],
+            "correct": 1983,
+            "worst_ties": 1983,
+            "best_ties": 1983
+          },
+          {
+            "indices": [
+              1,
+              2,
+              7
+            ],
+            "correct": 1981,
+            "worst_ties": 1981,
+            "best_ties": 1982
+          },
+          {
+            "indices": [
+              1,
+              3,
+              4
+            ],
+            "correct": 1990,
+            "worst_ties": 1990,
+            "best_ties": 1991
+          },
+          {
+            "indices": [
+              1,
+              3,
+              5
+            ],
+            "correct": 1991,
+            "worst_ties": 1991,
+            "best_ties": 1991
+          },
+          {
+            "indices": [
+              1,
+              3,
+              6
+            ],
+            "correct": 1990,
+            "worst_ties": 1990,
+            "best_ties": 1990
+          },
+          {
+            "indices": [
+              1,
+              3,
+              7
+            ],
+            "correct": 1992,
+            "worst_ties": 1992,
+            "best_ties": 1992
+          },
+          {
+            "indices": [
+              1,
+              4,
+              5
+            ],
+            "correct": 1993,
+            "worst_ties": 1993,
+            "best_ties": 1993
+          },
+          {
+            "indices": [
+              1,
+              4,
+              6
+            ],
+            "correct": 1991,
+            "worst_ties": 1991,
+            "best_ties": 1991
+          },
+          {
+            "indices": [
+              1,
+              4,
+              7
+            ],
+            "correct": 1991,
+            "worst_ties": 1991,
+            "best_ties": 1991
+          },
+          {
+            "indices": [
+              1,
+              5,
+              6
+            ],
+            "correct": 1987,
+            "worst_ties": 1987,
+            "best_ties": 1987
+          },
+          {
+            "indices": [
+              1,
+              5,
+              7
+            ],
+            "correct": 1990,
+            "worst_ties": 1990,
+            "best_ties": 1991
+          },
+          {
+            "indices": [
+              1,
+              6,
+              7
+            ],
+            "correct": 1989,
+            "worst_ties": 1989,
+            "best_ties": 1989
+          },
+          {
+            "indices": [
+              2,
+              3,
+              4
+            ],
+            "correct": 1984,
+            "worst_ties": 1984,
+            "best_ties": 1986
+          },
+          {
+            "indices": [
+              2,
+              3,
+              5
+            ],
+            "correct": 1983,
+            "worst_ties": 1983,
+            "best_ties": 1983
+          },
+          {
+            "indices": [
+              2,
+              3,
+              6
+            ],
+            "correct": 1986,
+            "worst_ties": 1986,
+            "best_ties": 1986
+          },
+          {
+            "indices": [
+              2,
+              3,
+              7
+            ],
+            "correct": 1991,
+            "worst_ties": 1991,
+            "best_ties": 1992
+          },
+          {
+            "indices": [
+              2,
+              4,
+              5
+            ],
+            "correct": 1988,
+            "worst_ties": 1988,
+            "best_ties": 1988
+          },
+          {
+            "indices": [
+              2,
+              4,
+              6
+            ],
+            "correct": 1988,
+            "worst_ties": 1988,
+            "best_ties": 1988
+          },
+          {
+            "indices": [
+              2,
+              4,
+              7
+            ],
+            "correct": 1983,
+            "worst_ties": 1983,
+            "best_ties": 1984
+          },
+          {
+            "indices": [
+              2,
+              5,
+              6
+            ],
+            "correct": 1982,
+            "worst_ties": 1982,
+            "best_ties": 1982
+          },
+          {
+            "indices": [
+              2,
+              5,
+              7
+            ],
+            "correct": 1987,
+            "worst_ties": 1987,
+            "best_ties": 1989
+          },
+          {
+            "indices": [
+              2,
+              6,
+              7
+            ],
+            "correct": 1991,
+            "worst_ties": 1991,
+            "best_ties": 1993
+          },
+          {
+            "indices": [
+              3,
+              4,
+              5
+            ],
+            "correct": 1993,
+            "worst_ties": 1993,
+            "best_ties": 1995
+          },
+          {
+            "indices": [
+              3,
+              4,
+              6
+            ],
+            "correct": 1990,
+            "worst_ties": 1990,
+            "best_ties": 1991
+          },
+          {
+            "indices": [
+              3,
+              4,
+              7
+            ],
+            "correct": 1991,
+            "worst_ties": 1991,
+            "best_ties": 1991
+          },
+          {
+            "indices": [
+              3,
+              5,
+              6
+            ],
+            "correct": 1984,
+            "worst_ties": 1984,
+            "best_ties": 1985
+          },
+          {
+            "indices": [
+              3,
+              5,
+              7
+            ],
+            "correct": 1993,
+            "worst_ties": 1993,
+            "best_ties": 1993
+          },
+          {
+            "indices": [
+              3,
+              6,
+              7
+            ],
+            "correct": 1991,
+            "worst_ties": 1991,
+            "best_ties": 1992
+          },
+          {
+            "indices": [
+              4,
+              5,
+              6
+            ],
+            "correct": 1987,
+            "worst_ties": 1987,
+            "best_ties": 1987
+          },
+          {
+            "indices": [
+              4,
+              5,
+              7
+            ],
+            "correct": 1994,
+            "worst_ties": 1994,
+            "best_ties": 1994
+          },
+          {
+            "indices": [
+              4,
+              6,
+              7
+            ],
+            "correct": 1994,
+            "worst_ties": 1994,
+            "best_ties": 1995
+          },
+          {
+            "indices": [
+              5,
+              6,
+              7
+            ],
+            "correct": 1990,
+            "worst_ties": 1990,
+            "best_ties": 1992
+          }
+        ]
+      },
+      "x2": {
+        "correct_by_rank": [
+          2018,
+          1997,
+          1983,
+          1942,
+          1885,
+          1806,
+          1682,
+          1415
+        ],
+        "subsets": [
+          {
+            "k": 1,
+            "count": 8,
+            "correct_sum": 14728,
+            "oracle_sum": 14728,
+            "worst_ties_sum": 14728,
+            "best_ties_sum": 14728,
+            "minimum": 1823,
+            "maximum": 1854,
+            "worst_subset_and_ties": 1823,
+            "best_subset_and_ties": 1854,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 2,
+            "count": 28,
+            "correct_sum": 54740,
+            "oracle_sum": 55088,
+            "worst_ties_sum": 54738,
+            "best_ties_sum": 54743,
+            "minimum": 1940,
+            "maximum": 1968,
+            "worst_subset_and_ties": 1939,
+            "best_subset_and_ties": 1968,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 3,
+            "count": 56,
+            "correct_sum": 111276,
+            "oracle_sum": 112113,
+            "worst_ties_sum": 111271,
+            "best_ties_sum": 111288,
+            "minimum": 1976,
+            "maximum": 1996,
+            "worst_subset_and_ties": 1976,
+            "best_subset_and_ties": 1996,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 4,
+            "count": 70,
+            "correct_sum": 140053,
+            "oracle_sum": 141194,
+            "worst_ties_sum": 140049,
+            "best_ties_sum": 140078,
+            "minimum": 1993,
+            "maximum": 2008,
+            "worst_subset_and_ties": 1993,
+            "best_subset_and_ties": 2009,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 5,
+            "count": 56,
+            "correct_sum": 112442,
+            "oracle_sum": 113404,
+            "worst_ties_sum": 112441,
+            "best_ties_sum": 112472,
+            "minimum": 2001,
+            "maximum": 2015,
+            "worst_subset_and_ties": 2001,
+            "best_subset_and_ties": 2016,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 6,
+            "count": 28,
+            "correct_sum": 56343,
+            "oracle_sum": 56839,
+            "worst_ties_sum": 56343,
+            "best_ties_sum": 56363,
+            "minimum": 2007,
+            "maximum": 2018,
+            "worst_subset_and_ties": 2007,
+            "best_subset_and_ties": 2019,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 7,
+            "count": 8,
+            "correct_sum": 16123,
+            "oracle_sum": 16267,
+            "worst_ties_sum": 16123,
+            "best_ties_sum": 16130,
+            "minimum": 2012,
+            "maximum": 2020,
+            "worst_subset_and_ties": 2012,
+            "best_subset_and_ties": 2021,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 8,
+            "count": 1,
+            "correct_sum": 2018,
+            "oracle_sum": 2036,
+            "worst_ties_sum": 2018,
+            "best_ties_sum": 2019,
+            "minimum": 2018,
+            "maximum": 2018,
+            "worst_subset_and_ties": 2018,
+            "best_subset_and_ties": 2019,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          }
+        ],
+        "full": {
+          "never_hit": 12,
+          "unavailable": 0,
+          "missed_selection": 18,
+          "selected": 2018,
+          "gain_over_terminal": 0,
+          "loss_to_terminal": 18
+        },
+        "triples": [
+          {
+            "indices": [
+              0,
+              1,
+              2
+            ],
+            "correct": 1981,
+            "worst_ties": 1981,
+            "best_ties": 1981
+          },
+          {
+            "indices": [
+              0,
+              1,
+              3
+            ],
+            "correct": 1985,
+            "worst_ties": 1985,
+            "best_ties": 1985
+          },
+          {
+            "indices": [
+              0,
+              1,
+              4
+            ],
+            "correct": 1982,
+            "worst_ties": 1982,
+            "best_ties": 1982
+          },
+          {
+            "indices": [
+              0,
+              1,
+              5
+            ],
+            "correct": 1987,
+            "worst_ties": 1987,
+            "best_ties": 1987
+          },
+          {
+            "indices": [
+              0,
+              1,
+              6
+            ],
+            "correct": 1987,
+            "worst_ties": 1987,
+            "best_ties": 1987
+          },
+          {
+            "indices": [
+              0,
+              1,
+              7
+            ],
+            "correct": 1980,
+            "worst_ties": 1980,
+            "best_ties": 1980
+          },
+          {
+            "indices": [
+              0,
+              2,
+              3
+            ],
+            "correct": 1984,
+            "worst_ties": 1984,
+            "best_ties": 1984
+          },
+          {
+            "indices": [
+              0,
+              2,
+              4
+            ],
+            "correct": 1984,
+            "worst_ties": 1984,
+            "best_ties": 1984
+          },
+          {
+            "indices": [
+              0,
+              2,
+              5
+            ],
+            "correct": 1981,
+            "worst_ties": 1981,
+            "best_ties": 1981
+          },
+          {
+            "indices": [
+              0,
+              2,
+              6
+            ],
+            "correct": 1986,
+            "worst_ties": 1986,
+            "best_ties": 1986
+          },
+          {
+            "indices": [
+              0,
+              2,
+              7
+            ],
+            "correct": 1976,
+            "worst_ties": 1976,
+            "best_ties": 1976
+          },
+          {
+            "indices": [
+              0,
+              3,
+              4
+            ],
+            "correct": 1978,
+            "worst_ties": 1978,
+            "best_ties": 1978
+          },
+          {
+            "indices": [
+              0,
+              3,
+              5
+            ],
+            "correct": 1983,
+            "worst_ties": 1983,
+            "best_ties": 1983
+          },
+          {
+            "indices": [
+              0,
+              3,
+              6
+            ],
+            "correct": 1986,
+            "worst_ties": 1986,
+            "best_ties": 1986
+          },
+          {
+            "indices": [
+              0,
+              3,
+              7
+            ],
+            "correct": 1980,
+            "worst_ties": 1980,
+            "best_ties": 1980
+          },
+          {
+            "indices": [
+              0,
+              4,
+              5
+            ],
+            "correct": 1985,
+            "worst_ties": 1985,
+            "best_ties": 1985
+          },
+          {
+            "indices": [
+              0,
+              4,
+              6
+            ],
+            "correct": 1980,
+            "worst_ties": 1980,
+            "best_ties": 1980
+          },
+          {
+            "indices": [
+              0,
+              4,
+              7
+            ],
+            "correct": 1984,
+            "worst_ties": 1983,
+            "best_ties": 1985
+          },
+          {
+            "indices": [
+              0,
+              5,
+              6
+            ],
+            "correct": 1981,
+            "worst_ties": 1981,
+            "best_ties": 1982
+          },
+          {
+            "indices": [
+              0,
+              5,
+              7
+            ],
+            "correct": 1982,
+            "worst_ties": 1981,
+            "best_ties": 1982
+          },
+          {
+            "indices": [
+              0,
+              6,
+              7
+            ],
+            "correct": 1987,
+            "worst_ties": 1987,
+            "best_ties": 1987
+          },
+          {
+            "indices": [
+              1,
+              2,
+              3
+            ],
+            "correct": 1985,
+            "worst_ties": 1985,
+            "best_ties": 1985
+          },
+          {
+            "indices": [
+              1,
+              2,
+              4
+            ],
+            "correct": 1987,
+            "worst_ties": 1987,
+            "best_ties": 1987
+          },
+          {
+            "indices": [
+              1,
+              2,
+              5
+            ],
+            "correct": 1987,
+            "worst_ties": 1987,
+            "best_ties": 1987
+          },
+          {
+            "indices": [
+              1,
+              2,
+              6
+            ],
+            "correct": 1991,
+            "worst_ties": 1991,
+            "best_ties": 1991
+          },
+          {
+            "indices": [
+              1,
+              2,
+              7
+            ],
+            "correct": 1984,
+            "worst_ties": 1984,
+            "best_ties": 1984
+          },
+          {
+            "indices": [
+              1,
+              3,
+              4
+            ],
+            "correct": 1988,
+            "worst_ties": 1988,
+            "best_ties": 1988
+          },
+          {
+            "indices": [
+              1,
+              3,
+              5
+            ],
+            "correct": 1987,
+            "worst_ties": 1987,
+            "best_ties": 1987
+          },
+          {
+            "indices": [
+              1,
+              3,
+              6
+            ],
+            "correct": 1989,
+            "worst_ties": 1989,
+            "best_ties": 1989
+          },
+          {
+            "indices": [
+              1,
+              3,
+              7
+            ],
+            "correct": 1988,
+            "worst_ties": 1988,
+            "best_ties": 1988
+          },
+          {
+            "indices": [
+              1,
+              4,
+              5
+            ],
+            "correct": 1994,
+            "worst_ties": 1994,
+            "best_ties": 1994
+          },
+          {
+            "indices": [
+              1,
+              4,
+              6
+            ],
+            "correct": 1994,
+            "worst_ties": 1994,
+            "best_ties": 1994
+          },
+          {
+            "indices": [
+              1,
+              4,
+              7
+            ],
+            "correct": 1993,
+            "worst_ties": 1993,
+            "best_ties": 1994
+          },
+          {
+            "indices": [
+              1,
+              5,
+              6
+            ],
+            "correct": 1988,
+            "worst_ties": 1988,
+            "best_ties": 1989
+          },
+          {
+            "indices": [
+              1,
+              5,
+              7
+            ],
+            "correct": 1988,
+            "worst_ties": 1988,
+            "best_ties": 1988
+          },
+          {
+            "indices": [
+              1,
+              6,
+              7
+            ],
+            "correct": 1992,
+            "worst_ties": 1992,
+            "best_ties": 1992
+          },
+          {
+            "indices": [
+              2,
+              3,
+              4
+            ],
+            "correct": 1988,
+            "worst_ties": 1988,
+            "best_ties": 1988
+          },
+          {
+            "indices": [
+              2,
+              3,
+              5
+            ],
+            "correct": 1987,
+            "worst_ties": 1987,
+            "best_ties": 1987
+          },
+          {
+            "indices": [
+              2,
+              3,
+              6
+            ],
+            "correct": 1989,
+            "worst_ties": 1989,
+            "best_ties": 1989
+          },
+          {
+            "indices": [
+              2,
+              3,
+              7
+            ],
+            "correct": 1993,
+            "worst_ties": 1993,
+            "best_ties": 1993
+          },
+          {
+            "indices": [
+              2,
+              4,
+              5
+            ],
+            "correct": 1993,
+            "worst_ties": 1993,
+            "best_ties": 1994
+          },
+          {
+            "indices": [
+              2,
+              4,
+              6
+            ],
+            "correct": 1991,
+            "worst_ties": 1991,
+            "best_ties": 1991
+          },
+          {
+            "indices": [
+              2,
+              4,
+              7
+            ],
+            "correct": 1987,
+            "worst_ties": 1987,
+            "best_ties": 1988
+          },
+          {
+            "indices": [
+              2,
+              5,
+              6
+            ],
+            "correct": 1989,
+            "worst_ties": 1988,
+            "best_ties": 1990
+          },
+          {
+            "indices": [
+              2,
+              5,
+              7
+            ],
+            "correct": 1991,
+            "worst_ties": 1991,
+            "best_ties": 1991
+          },
+          {
+            "indices": [
+              2,
+              6,
+              7
+            ],
+            "correct": 1996,
+            "worst_ties": 1996,
+            "best_ties": 1996
+          },
+          {
+            "indices": [
+              3,
+              4,
+              5
+            ],
+            "correct": 1991,
+            "worst_ties": 1991,
+            "best_ties": 1991
+          },
+          {
+            "indices": [
+              3,
+              4,
+              6
+            ],
+            "correct": 1988,
+            "worst_ties": 1988,
+            "best_ties": 1988
+          },
+          {
+            "indices": [
+              3,
+              4,
+              7
+            ],
+            "correct": 1989,
+            "worst_ties": 1989,
+            "best_ties": 1990
+          },
+          {
+            "indices": [
+              3,
+              5,
+              6
+            ],
+            "correct": 1987,
+            "worst_ties": 1986,
+            "best_ties": 1988
+          },
+          {
+            "indices": [
+              3,
+              5,
+              7
+            ],
+            "correct": 1992,
+            "worst_ties": 1992,
+            "best_ties": 1992
+          },
+          {
+            "indices": [
+              3,
+              6,
+              7
+            ],
+            "correct": 1990,
+            "worst_ties": 1990,
+            "best_ties": 1990
+          },
+          {
+            "indices": [
+              4,
+              5,
+              6
+            ],
+            "correct": 1986,
+            "worst_ties": 1986,
+            "best_ties": 1987
+          },
+          {
+            "indices": [
+              4,
+              5,
+              7
+            ],
+            "correct": 1990,
+            "worst_ties": 1990,
+            "best_ties": 1991
+          },
+          {
+            "indices": [
+              4,
+              6,
+              7
+            ],
+            "correct": 1993,
+            "worst_ties": 1993,
+            "best_ties": 1993
+          },
+          {
+            "indices": [
+              5,
+              6,
+              7
+            ],
+            "correct": 1992,
+            "worst_ties": 1991,
+            "best_ties": 1993
+          }
+        ]
+      },
+      "changed_to_correct": 14,
+      "changed_to_wrong": 17,
+      "controls": {
+        "fixed_by_step": [
+          {
+            "selected": 294,
+            "worst_ties": 294,
+            "best_ties": 294,
+            "any_correct": 348
+          },
+          {
+            "selected": 1576,
+            "worst_ties": 1576,
+            "best_ties": 1576,
+            "any_correct": 1603
+          },
+          {
+            "selected": 1835,
+            "worst_ties": 1835,
+            "best_ties": 1835,
+            "any_correct": 1855
+          },
+          {
+            "selected": 1924,
+            "worst_ties": 1924,
+            "best_ties": 1924,
+            "any_correct": 1940
+          },
+          {
+            "selected": 1958,
+            "worst_ties": 1958,
+            "best_ties": 1959,
+            "any_correct": 1977
+          },
+          {
+            "selected": 1978,
+            "worst_ties": 1977,
+            "best_ties": 1979,
+            "any_correct": 1998
+          },
+          {
+            "selected": 1993,
+            "worst_ties": 1992,
+            "best_ties": 1994,
+            "any_correct": 2010
+          },
+          {
+            "selected": 1994,
+            "worst_ties": 1993,
+            "best_ties": 1995,
+            "any_correct": 2014
+          },
+          {
+            "selected": 1996,
+            "worst_ties": 1996,
+            "best_ties": 1997,
+            "any_correct": 2021
+          },
+          {
+            "selected": 2008,
+            "worst_ties": 2007,
+            "best_ties": 2008,
+            "any_correct": 2024
+          },
+          {
+            "selected": 2008,
+            "worst_ties": 2007,
+            "best_ties": 2009,
+            "any_correct": 2026
+          },
+          {
+            "selected": 2012,
+            "worst_ties": 2012,
+            "best_ties": 2012,
+            "any_correct": 2032
+          },
+          {
+            "selected": 2013,
+            "worst_ties": 2013,
+            "best_ties": 2013,
+            "any_correct": 2032
+          },
+          {
+            "selected": 2008,
+            "worst_ties": 2008,
+            "best_ties": 2008,
+            "any_correct": 2035
+          },
+          {
+            "selected": 2022,
+            "worst_ties": 2021,
+            "best_ties": 2022,
+            "any_correct": 2035
+          },
+          {
+            "selected": 2021,
+            "worst_ties": 2021,
+            "best_ties": 2021,
+            "any_correct": 2036
+          }
+        ],
+        "peak": {
+          "selected": 2024,
+          "worst_ties": 2024,
+          "best_ties": 2024,
+          "any_correct": 2036
+        },
+        "x1": {
+          "selected": 2022,
+          "worst_ties": 2022,
+          "best_ties": 2022,
+          "any_correct": 2036
+        },
+        "shared1": {
+          "selected": 1828,
+          "worst_ties": 1828,
+          "best_ties": 1828,
+          "any_correct": 1879
+        },
+        "paired1": {
+          "individual_only": 197,
+          "shared_only": 3
+        },
+        "x2": {
+          "selected": 2018,
+          "worst_ties": 2018,
+          "best_ties": 2019,
+          "any_correct": 2036
+        },
+        "shared2": {
+          "selected": 2011,
+          "worst_ties": 2011,
+          "best_ties": 2011,
+          "any_correct": 2028
+        },
+        "paired2": {
+          "individual_only": 18,
+          "shared_only": 11
+        },
+        "x3": {
+          "selected": 2021,
+          "worst_ties": 2021,
+          "best_ties": 2021,
+          "any_correct": 2036
+        },
+        "shared3": {
+          "selected": 2016,
+          "worst_ties": 2016,
+          "best_ties": 2016,
+          "any_correct": 2030
+        },
+        "paired3": {
+          "individual_only": 18,
+          "shared_only": 13
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "terminal_oracle": 2041,
+      "ever_hit": 2041,
+      "fixed": {
+        "correct_by_rank": [
+          2035,
+          2029,
+          2010,
+          1965,
+          1919,
+          1798,
+          1606,
+          1313
+        ],
+        "subsets": [
+          {
+            "k": 1,
+            "count": 8,
+            "correct_sum": 14675,
+            "oracle_sum": 14675,
+            "worst_ties_sum": 14675,
+            "best_ties_sum": 14675,
+            "minimum": 1818,
+            "maximum": 1854,
+            "worst_subset_and_ties": 1818,
+            "best_subset_and_ties": 1854,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 2,
+            "count": 28,
+            "correct_sum": 55288,
+            "oracle_sum": 55339,
+            "worst_ties_sum": 55288,
+            "best_ties_sum": 55290,
+            "minimum": 1960,
+            "maximum": 1981,
+            "worst_subset_and_ties": 1960,
+            "best_subset_and_ties": 1982,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 3,
+            "count": 56,
+            "correct_sum": 112615,
+            "oracle_sum": 112756,
+            "worst_ties_sum": 112615,
+            "best_ties_sum": 112627,
+            "minimum": 2003,
+            "maximum": 2018,
+            "worst_subset_and_ties": 2003,
+            "best_subset_and_ties": 2019,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 4,
+            "count": 70,
+            "correct_sum": 141684,
+            "oracle_sum": 141905,
+            "worst_ties_sum": 141684,
+            "best_ties_sum": 141714,
+            "minimum": 2017,
+            "maximum": 2031,
+            "worst_subset_and_ties": 2017,
+            "best_subset_and_ties": 2031,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 5,
+            "count": 56,
+            "correct_sum": 113675,
+            "oracle_sum": 113888,
+            "worst_ties_sum": 113675,
+            "best_ties_sum": 113715,
+            "minimum": 2023,
+            "maximum": 2036,
+            "worst_subset_and_ties": 2023,
+            "best_subset_and_ties": 2037,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 6,
+            "count": 28,
+            "correct_sum": 56919,
+            "oracle_sum": 57045,
+            "worst_ties_sum": 56919,
+            "best_ties_sum": 56949,
+            "minimum": 2027,
+            "maximum": 2037,
+            "worst_subset_and_ties": 2027,
+            "best_subset_and_ties": 2038,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 7,
+            "count": 8,
+            "correct_sum": 16274,
+            "oracle_sum": 16316,
+            "worst_ties_sum": 16274,
+            "best_ties_sum": 16286,
+            "minimum": 2032,
+            "maximum": 2036,
+            "worst_subset_and_ties": 2032,
+            "best_subset_and_ties": 2037,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 8,
+            "count": 1,
+            "correct_sum": 2035,
+            "oracle_sum": 2041,
+            "worst_ties_sum": 2035,
+            "best_ties_sum": 2037,
+            "minimum": 2035,
+            "maximum": 2035,
+            "worst_subset_and_ties": 2035,
+            "best_subset_and_ties": 2037,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          }
+        ],
+        "full": {
+          "never_hit": 7,
+          "unavailable": 0,
+          "missed_selection": 6,
+          "selected": 2035,
+          "gain_over_terminal": 0,
+          "loss_to_terminal": 6
+        },
+        "triples": [
+          {
+            "indices": [
+              0,
+              1,
+              2
+            ],
+            "correct": 2006,
+            "worst_ties": 2006,
+            "best_ties": 2006
+          },
+          {
+            "indices": [
+              0,
+              1,
+              3
+            ],
+            "correct": 2009,
+            "worst_ties": 2009,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              0,
+              1,
+              4
+            ],
+            "correct": 2012,
+            "worst_ties": 2012,
+            "best_ties": 2012
+          },
+          {
+            "indices": [
+              0,
+              1,
+              5
+            ],
+            "correct": 2009,
+            "worst_ties": 2009,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              0,
+              1,
+              6
+            ],
+            "correct": 2006,
+            "worst_ties": 2006,
+            "best_ties": 2006
+          },
+          {
+            "indices": [
+              0,
+              1,
+              7
+            ],
+            "correct": 2010,
+            "worst_ties": 2010,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              0,
+              2,
+              3
+            ],
+            "correct": 2007,
+            "worst_ties": 2007,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              0,
+              2,
+              4
+            ],
+            "correct": 2010,
+            "worst_ties": 2010,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              0,
+              2,
+              5
+            ],
+            "correct": 2011,
+            "worst_ties": 2011,
+            "best_ties": 2011
+          },
+          {
+            "indices": [
+              0,
+              2,
+              6
+            ],
+            "correct": 2007,
+            "worst_ties": 2007,
+            "best_ties": 2008
+          },
+          {
+            "indices": [
+              0,
+              2,
+              7
+            ],
+            "correct": 2011,
+            "worst_ties": 2011,
+            "best_ties": 2011
+          },
+          {
+            "indices": [
+              0,
+              3,
+              4
+            ],
+            "correct": 2012,
+            "worst_ties": 2012,
+            "best_ties": 2012
+          },
+          {
+            "indices": [
+              0,
+              3,
+              5
+            ],
+            "correct": 2008,
+            "worst_ties": 2008,
+            "best_ties": 2008
+          },
+          {
+            "indices": [
+              0,
+              3,
+              6
+            ],
+            "correct": 2007,
+            "worst_ties": 2007,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              0,
+              3,
+              7
+            ],
+            "correct": 2007,
+            "worst_ties": 2007,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              0,
+              4,
+              5
+            ],
+            "correct": 2010,
+            "worst_ties": 2010,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              0,
+              4,
+              6
+            ],
+            "correct": 2009,
+            "worst_ties": 2009,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              0,
+              4,
+              7
+            ],
+            "correct": 2018,
+            "worst_ties": 2018,
+            "best_ties": 2018
+          },
+          {
+            "indices": [
+              0,
+              5,
+              6
+            ],
+            "correct": 2008,
+            "worst_ties": 2008,
+            "best_ties": 2008
+          },
+          {
+            "indices": [
+              0,
+              5,
+              7
+            ],
+            "correct": 2013,
+            "worst_ties": 2013,
+            "best_ties": 2014
+          },
+          {
+            "indices": [
+              0,
+              6,
+              7
+            ],
+            "correct": 2012,
+            "worst_ties": 2012,
+            "best_ties": 2012
+          },
+          {
+            "indices": [
+              1,
+              2,
+              3
+            ],
+            "correct": 2008,
+            "worst_ties": 2008,
+            "best_ties": 2008
+          },
+          {
+            "indices": [
+              1,
+              2,
+              4
+            ],
+            "correct": 2016,
+            "worst_ties": 2016,
+            "best_ties": 2016
+          },
+          {
+            "indices": [
+              1,
+              2,
+              5
+            ],
+            "correct": 2015,
+            "worst_ties": 2015,
+            "best_ties": 2015
+          },
+          {
+            "indices": [
+              1,
+              2,
+              6
+            ],
+            "correct": 2007,
+            "worst_ties": 2007,
+            "best_ties": 2008
+          },
+          {
+            "indices": [
+              1,
+              2,
+              7
+            ],
+            "correct": 2012,
+            "worst_ties": 2012,
+            "best_ties": 2012
+          },
+          {
+            "indices": [
+              1,
+              3,
+              4
+            ],
+            "correct": 2018,
+            "worst_ties": 2018,
+            "best_ties": 2018
+          },
+          {
+            "indices": [
+              1,
+              3,
+              5
+            ],
+            "correct": 2013,
+            "worst_ties": 2013,
+            "best_ties": 2013
+          },
+          {
+            "indices": [
+              1,
+              3,
+              6
+            ],
+            "correct": 2007,
+            "worst_ties": 2007,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              1,
+              3,
+              7
+            ],
+            "correct": 2015,
+            "worst_ties": 2015,
+            "best_ties": 2015
+          },
+          {
+            "indices": [
+              1,
+              4,
+              5
+            ],
+            "correct": 2016,
+            "worst_ties": 2016,
+            "best_ties": 2016
+          },
+          {
+            "indices": [
+              1,
+              4,
+              6
+            ],
+            "correct": 2010,
+            "worst_ties": 2010,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              1,
+              4,
+              7
+            ],
+            "correct": 2013,
+            "worst_ties": 2013,
+            "best_ties": 2013
+          },
+          {
+            "indices": [
+              1,
+              5,
+              6
+            ],
+            "correct": 2004,
+            "worst_ties": 2004,
+            "best_ties": 2004
+          },
+          {
+            "indices": [
+              1,
+              5,
+              7
+            ],
+            "correct": 2010,
+            "worst_ties": 2010,
+            "best_ties": 2011
+          },
+          {
+            "indices": [
+              1,
+              6,
+              7
+            ],
+            "correct": 2011,
+            "worst_ties": 2011,
+            "best_ties": 2011
+          },
+          {
+            "indices": [
+              2,
+              3,
+              4
+            ],
+            "correct": 2014,
+            "worst_ties": 2014,
+            "best_ties": 2014
+          },
+          {
+            "indices": [
+              2,
+              3,
+              5
+            ],
+            "correct": 2012,
+            "worst_ties": 2012,
+            "best_ties": 2012
+          },
+          {
+            "indices": [
+              2,
+              3,
+              6
+            ],
+            "correct": 2009,
+            "worst_ties": 2009,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              2,
+              3,
+              7
+            ],
+            "correct": 2015,
+            "worst_ties": 2015,
+            "best_ties": 2015
+          },
+          {
+            "indices": [
+              2,
+              4,
+              5
+            ],
+            "correct": 2016,
+            "worst_ties": 2016,
+            "best_ties": 2016
+          },
+          {
+            "indices": [
+              2,
+              4,
+              6
+            ],
+            "correct": 2012,
+            "worst_ties": 2012,
+            "best_ties": 2013
+          },
+          {
+            "indices": [
+              2,
+              4,
+              7
+            ],
+            "correct": 2015,
+            "worst_ties": 2015,
+            "best_ties": 2015
+          },
+          {
+            "indices": [
+              2,
+              5,
+              6
+            ],
+            "correct": 2008,
+            "worst_ties": 2008,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              2,
+              5,
+              7
+            ],
+            "correct": 2018,
+            "worst_ties": 2018,
+            "best_ties": 2019
+          },
+          {
+            "indices": [
+              2,
+              6,
+              7
+            ],
+            "correct": 2010,
+            "worst_ties": 2010,
+            "best_ties": 2011
+          },
+          {
+            "indices": [
+              3,
+              4,
+              5
+            ],
+            "correct": 2016,
+            "worst_ties": 2016,
+            "best_ties": 2016
+          },
+          {
+            "indices": [
+              3,
+              4,
+              6
+            ],
+            "correct": 2012,
+            "worst_ties": 2012,
+            "best_ties": 2012
+          },
+          {
+            "indices": [
+              3,
+              4,
+              7
+            ],
+            "correct": 2016,
+            "worst_ties": 2016,
+            "best_ties": 2016
+          },
+          {
+            "indices": [
+              3,
+              5,
+              6
+            ],
+            "correct": 2004,
+            "worst_ties": 2004,
+            "best_ties": 2004
+          },
+          {
+            "indices": [
+              3,
+              5,
+              7
+            ],
+            "correct": 2016,
+            "worst_ties": 2016,
+            "best_ties": 2017
+          },
+          {
+            "indices": [
+              3,
+              6,
+              7
+            ],
+            "correct": 2013,
+            "worst_ties": 2013,
+            "best_ties": 2013
+          },
+          {
+            "indices": [
+              4,
+              5,
+              6
+            ],
+            "correct": 2003,
+            "worst_ties": 2003,
+            "best_ties": 2003
+          },
+          {
+            "indices": [
+              4,
+              5,
+              7
+            ],
+            "correct": 2012,
+            "worst_ties": 2012,
+            "best_ties": 2013
+          },
+          {
+            "indices": [
+              4,
+              6,
+              7
+            ],
+            "correct": 2007,
+            "worst_ties": 2007,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              5,
+              6,
+              7
+            ],
+            "correct": 2010,
+            "worst_ties": 2010,
+            "best_ties": 2011
+          }
+        ]
+      },
+      "x2": {
+        "correct_by_rank": [
+          2037,
+          2027,
+          2011,
+          1966,
+          1919,
+          1797,
+          1605,
+          1313
+        ],
+        "subsets": [
+          {
+            "k": 1,
+            "count": 8,
+            "correct_sum": 14675,
+            "oracle_sum": 14675,
+            "worst_ties_sum": 14675,
+            "best_ties_sum": 14675,
+            "minimum": 1818,
+            "maximum": 1854,
+            "worst_subset_and_ties": 1818,
+            "best_subset_and_ties": 1854,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 2,
+            "count": 28,
+            "correct_sum": 55296,
+            "oracle_sum": 55339,
+            "worst_ties_sum": 55296,
+            "best_ties_sum": 55296,
+            "minimum": 1960,
+            "maximum": 1983,
+            "worst_subset_and_ties": 1960,
+            "best_subset_and_ties": 1983,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 3,
+            "count": 56,
+            "correct_sum": 112642,
+            "oracle_sum": 112756,
+            "worst_ties_sum": 112642,
+            "best_ties_sum": 112642,
+            "minimum": 2003,
+            "maximum": 2020,
+            "worst_subset_and_ties": 2003,
+            "best_subset_and_ties": 2020,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 4,
+            "count": 70,
+            "correct_sum": 141728,
+            "oracle_sum": 141905,
+            "worst_ties_sum": 141728,
+            "best_ties_sum": 141728,
+            "minimum": 2017,
+            "maximum": 2031,
+            "worst_subset_and_ties": 2017,
+            "best_subset_and_ties": 2031,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 5,
+            "count": 56,
+            "correct_sum": 113721,
+            "oracle_sum": 113888,
+            "worst_ties_sum": 113721,
+            "best_ties_sum": 113721,
+            "minimum": 2024,
+            "maximum": 2037,
+            "worst_subset_and_ties": 2024,
+            "best_subset_and_ties": 2037,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 6,
+            "count": 28,
+            "correct_sum": 56950,
+            "oracle_sum": 57045,
+            "worst_ties_sum": 56950,
+            "best_ties_sum": 56950,
+            "minimum": 2028,
+            "maximum": 2039,
+            "worst_subset_and_ties": 2028,
+            "best_subset_and_ties": 2039,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 7,
+            "count": 8,
+            "correct_sum": 16286,
+            "oracle_sum": 16316,
+            "worst_ties_sum": 16286,
+            "best_ties_sum": 16286,
+            "minimum": 2034,
+            "maximum": 2038,
+            "worst_subset_and_ties": 2034,
+            "best_subset_and_ties": 2038,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 8,
+            "count": 1,
+            "correct_sum": 2037,
+            "oracle_sum": 2041,
+            "worst_ties_sum": 2037,
+            "best_ties_sum": 2037,
+            "minimum": 2037,
+            "maximum": 2037,
+            "worst_subset_and_ties": 2037,
+            "best_subset_and_ties": 2037,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          }
+        ],
+        "full": {
+          "never_hit": 7,
+          "unavailable": 0,
+          "missed_selection": 4,
+          "selected": 2037,
+          "gain_over_terminal": 0,
+          "loss_to_terminal": 4
+        },
+        "triples": [
+          {
+            "indices": [
+              0,
+              1,
+              2
+            ],
+            "correct": 2006,
+            "worst_ties": 2006,
+            "best_ties": 2006
+          },
+          {
+            "indices": [
+              0,
+              1,
+              3
+            ],
+            "correct": 2010,
+            "worst_ties": 2010,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              0,
+              1,
+              4
+            ],
+            "correct": 2013,
+            "worst_ties": 2013,
+            "best_ties": 2013
+          },
+          {
+            "indices": [
+              0,
+              1,
+              5
+            ],
+            "correct": 2009,
+            "worst_ties": 2009,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              0,
+              1,
+              6
+            ],
+            "correct": 2005,
+            "worst_ties": 2005,
+            "best_ties": 2005
+          },
+          {
+            "indices": [
+              0,
+              1,
+              7
+            ],
+            "correct": 2011,
+            "worst_ties": 2011,
+            "best_ties": 2011
+          },
+          {
+            "indices": [
+              0,
+              2,
+              3
+            ],
+            "correct": 2007,
+            "worst_ties": 2007,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              0,
+              2,
+              4
+            ],
+            "correct": 2009,
+            "worst_ties": 2009,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              0,
+              2,
+              5
+            ],
+            "correct": 2012,
+            "worst_ties": 2012,
+            "best_ties": 2012
+          },
+          {
+            "indices": [
+              0,
+              2,
+              6
+            ],
+            "correct": 2006,
+            "worst_ties": 2006,
+            "best_ties": 2006
+          },
+          {
+            "indices": [
+              0,
+              2,
+              7
+            ],
+            "correct": 2012,
+            "worst_ties": 2012,
+            "best_ties": 2012
+          },
+          {
+            "indices": [
+              0,
+              3,
+              4
+            ],
+            "correct": 2012,
+            "worst_ties": 2012,
+            "best_ties": 2012
+          },
+          {
+            "indices": [
+              0,
+              3,
+              5
+            ],
+            "correct": 2009,
+            "worst_ties": 2009,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              0,
+              3,
+              6
+            ],
+            "correct": 2006,
+            "worst_ties": 2006,
+            "best_ties": 2006
+          },
+          {
+            "indices": [
+              0,
+              3,
+              7
+            ],
+            "correct": 2007,
+            "worst_ties": 2007,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              0,
+              4,
+              5
+            ],
+            "correct": 2011,
+            "worst_ties": 2011,
+            "best_ties": 2011
+          },
+          {
+            "indices": [
+              0,
+              4,
+              6
+            ],
+            "correct": 2009,
+            "worst_ties": 2009,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              0,
+              4,
+              7
+            ],
+            "correct": 2020,
+            "worst_ties": 2020,
+            "best_ties": 2020
+          },
+          {
+            "indices": [
+              0,
+              5,
+              6
+            ],
+            "correct": 2008,
+            "worst_ties": 2008,
+            "best_ties": 2008
+          },
+          {
+            "indices": [
+              0,
+              5,
+              7
+            ],
+            "correct": 2014,
+            "worst_ties": 2014,
+            "best_ties": 2014
+          },
+          {
+            "indices": [
+              0,
+              6,
+              7
+            ],
+            "correct": 2012,
+            "worst_ties": 2012,
+            "best_ties": 2012
+          },
+          {
+            "indices": [
+              1,
+              2,
+              3
+            ],
+            "correct": 2008,
+            "worst_ties": 2008,
+            "best_ties": 2008
+          },
+          {
+            "indices": [
+              1,
+              2,
+              4
+            ],
+            "correct": 2015,
+            "worst_ties": 2015,
+            "best_ties": 2015
+          },
+          {
+            "indices": [
+              1,
+              2,
+              5
+            ],
+            "correct": 2017,
+            "worst_ties": 2017,
+            "best_ties": 2017
+          },
+          {
+            "indices": [
+              1,
+              2,
+              6
+            ],
+            "correct": 2007,
+            "worst_ties": 2007,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              1,
+              2,
+              7
+            ],
+            "correct": 2013,
+            "worst_ties": 2013,
+            "best_ties": 2013
+          },
+          {
+            "indices": [
+              1,
+              3,
+              4
+            ],
+            "correct": 2019,
+            "worst_ties": 2019,
+            "best_ties": 2019
+          },
+          {
+            "indices": [
+              1,
+              3,
+              5
+            ],
+            "correct": 2013,
+            "worst_ties": 2013,
+            "best_ties": 2013
+          },
+          {
+            "indices": [
+              1,
+              3,
+              6
+            ],
+            "correct": 2007,
+            "worst_ties": 2007,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              1,
+              3,
+              7
+            ],
+            "correct": 2016,
+            "worst_ties": 2016,
+            "best_ties": 2016
+          },
+          {
+            "indices": [
+              1,
+              4,
+              5
+            ],
+            "correct": 2016,
+            "worst_ties": 2016,
+            "best_ties": 2016
+          },
+          {
+            "indices": [
+              1,
+              4,
+              6
+            ],
+            "correct": 2010,
+            "worst_ties": 2010,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              1,
+              4,
+              7
+            ],
+            "correct": 2015,
+            "worst_ties": 2015,
+            "best_ties": 2015
+          },
+          {
+            "indices": [
+              1,
+              5,
+              6
+            ],
+            "correct": 2003,
+            "worst_ties": 2003,
+            "best_ties": 2003
+          },
+          {
+            "indices": [
+              1,
+              5,
+              7
+            ],
+            "correct": 2010,
+            "worst_ties": 2010,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              1,
+              6,
+              7
+            ],
+            "correct": 2012,
+            "worst_ties": 2012,
+            "best_ties": 2012
+          },
+          {
+            "indices": [
+              2,
+              3,
+              4
+            ],
+            "correct": 2014,
+            "worst_ties": 2014,
+            "best_ties": 2014
+          },
+          {
+            "indices": [
+              2,
+              3,
+              5
+            ],
+            "correct": 2013,
+            "worst_ties": 2013,
+            "best_ties": 2013
+          },
+          {
+            "indices": [
+              2,
+              3,
+              6
+            ],
+            "correct": 2009,
+            "worst_ties": 2009,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              2,
+              3,
+              7
+            ],
+            "correct": 2016,
+            "worst_ties": 2016,
+            "best_ties": 2016
+          },
+          {
+            "indices": [
+              2,
+              4,
+              5
+            ],
+            "correct": 2016,
+            "worst_ties": 2016,
+            "best_ties": 2016
+          },
+          {
+            "indices": [
+              2,
+              4,
+              6
+            ],
+            "correct": 2012,
+            "worst_ties": 2012,
+            "best_ties": 2012
+          },
+          {
+            "indices": [
+              2,
+              4,
+              7
+            ],
+            "correct": 2016,
+            "worst_ties": 2016,
+            "best_ties": 2016
+          },
+          {
+            "indices": [
+              2,
+              5,
+              6
+            ],
+            "correct": 2010,
+            "worst_ties": 2010,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              2,
+              5,
+              7
+            ],
+            "correct": 2020,
+            "worst_ties": 2020,
+            "best_ties": 2020
+          },
+          {
+            "indices": [
+              2,
+              6,
+              7
+            ],
+            "correct": 2011,
+            "worst_ties": 2011,
+            "best_ties": 2011
+          },
+          {
+            "indices": [
+              3,
+              4,
+              5
+            ],
+            "correct": 2016,
+            "worst_ties": 2016,
+            "best_ties": 2016
+          },
+          {
+            "indices": [
+              3,
+              4,
+              6
+            ],
+            "correct": 2012,
+            "worst_ties": 2012,
+            "best_ties": 2012
+          },
+          {
+            "indices": [
+              3,
+              4,
+              7
+            ],
+            "correct": 2017,
+            "worst_ties": 2017,
+            "best_ties": 2017
+          },
+          {
+            "indices": [
+              3,
+              5,
+              6
+            ],
+            "correct": 2004,
+            "worst_ties": 2004,
+            "best_ties": 2004
+          },
+          {
+            "indices": [
+              3,
+              5,
+              7
+            ],
+            "correct": 2016,
+            "worst_ties": 2016,
+            "best_ties": 2016
+          },
+          {
+            "indices": [
+              3,
+              6,
+              7
+            ],
+            "correct": 2014,
+            "worst_ties": 2014,
+            "best_ties": 2014
+          },
+          {
+            "indices": [
+              4,
+              5,
+              6
+            ],
+            "correct": 2003,
+            "worst_ties": 2003,
+            "best_ties": 2003
+          },
+          {
+            "indices": [
+              4,
+              5,
+              7
+            ],
+            "correct": 2014,
+            "worst_ties": 2014,
+            "best_ties": 2014
+          },
+          {
+            "indices": [
+              4,
+              6,
+              7
+            ],
+            "correct": 2009,
+            "worst_ties": 2009,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              5,
+              6,
+              7
+            ],
+            "correct": 2011,
+            "worst_ties": 2011,
+            "best_ties": 2011
+          }
+        ]
+      },
+      "changed_to_correct": 2,
+      "changed_to_wrong": 0,
+      "controls": {
+        "fixed_by_step": [
+          {
+            "selected": 189,
+            "worst_ties": 189,
+            "best_ties": 189,
+            "any_correct": 237
+          },
+          {
+            "selected": 1478,
+            "worst_ties": 1478,
+            "best_ties": 1478,
+            "any_correct": 1490
+          },
+          {
+            "selected": 1837,
+            "worst_ties": 1837,
+            "best_ties": 1837,
+            "any_correct": 1842
+          },
+          {
+            "selected": 1950,
+            "worst_ties": 1950,
+            "best_ties": 1950,
+            "any_correct": 1952
+          },
+          {
+            "selected": 1986,
+            "worst_ties": 1985,
+            "best_ties": 1986,
+            "any_correct": 1989
+          },
+          {
+            "selected": 2012,
+            "worst_ties": 2012,
+            "best_ties": 2012,
+            "any_correct": 2013
+          },
+          {
+            "selected": 2023,
+            "worst_ties": 2023,
+            "best_ties": 2023,
+            "any_correct": 2026
+          },
+          {
+            "selected": 2031,
+            "worst_ties": 2030,
+            "best_ties": 2031,
+            "any_correct": 2033
+          },
+          {
+            "selected": 2031,
+            "worst_ties": 2031,
+            "best_ties": 2031,
+            "any_correct": 2033
+          },
+          {
+            "selected": 2032,
+            "worst_ties": 2032,
+            "best_ties": 2033,
+            "any_correct": 2035
+          },
+          {
+            "selected": 2034,
+            "worst_ties": 2034,
+            "best_ties": 2034,
+            "any_correct": 2036
+          },
+          {
+            "selected": 2035,
+            "worst_ties": 2035,
+            "best_ties": 2035,
+            "any_correct": 2037
+          },
+          {
+            "selected": 2037,
+            "worst_ties": 2037,
+            "best_ties": 2037,
+            "any_correct": 2038
+          },
+          {
+            "selected": 2035,
+            "worst_ties": 2035,
+            "best_ties": 2035,
+            "any_correct": 2038
+          },
+          {
+            "selected": 2036,
+            "worst_ties": 2035,
+            "best_ties": 2036,
+            "any_correct": 2038
+          },
+          {
+            "selected": 2035,
+            "worst_ties": 2035,
+            "best_ties": 2037,
+            "any_correct": 2041
+          }
+        ],
+        "peak": {
+          "selected": 2040,
+          "worst_ties": 2040,
+          "best_ties": 2040,
+          "any_correct": 2040
+        },
+        "x1": {
+          "selected": 2040,
+          "worst_ties": 2040,
+          "best_ties": 2040,
+          "any_correct": 2041
+        },
+        "shared1": {
+          "selected": 1922,
+          "worst_ties": 1922,
+          "best_ties": 1922,
+          "any_correct": 1953
+        },
+        "paired1": {
+          "individual_only": 118,
+          "shared_only": 0
+        },
+        "x2": {
+          "selected": 2037,
+          "worst_ties": 2037,
+          "best_ties": 2037,
+          "any_correct": 2041
+        },
+        "shared2": {
+          "selected": 2038,
+          "worst_ties": 2038,
+          "best_ties": 2038,
+          "any_correct": 2040
+        },
+        "paired2": {
+          "individual_only": 1,
+          "shared_only": 2
+        },
+        "x3": {
+          "selected": 2038,
+          "worst_ties": 2038,
+          "best_ties": 2038,
+          "any_correct": 2041
+        },
+        "shared3": {
+          "selected": 2038,
+          "worst_ties": 2038,
+          "best_ties": 2038,
+          "any_correct": 2041
+        },
+        "paired3": {
+          "individual_only": 2,
+          "shared_only": 2
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "terminal_oracle": 1983,
+      "ever_hit": 2038,
+      "fixed": {
+        "correct_by_rank": [
+          1472,
+          1431,
+          1411,
+          1270,
+          1101,
+          782,
+          451,
+          176
+        ],
+        "subsets": [
+          {
+            "k": 1,
+            "count": 8,
+            "correct_sum": 8094,
+            "oracle_sum": 8094,
+            "worst_ties_sum": 8094,
+            "best_ties_sum": 8094,
+            "minimum": 988,
+            "maximum": 1036,
+            "worst_subset_and_ties": 988,
+            "best_subset_and_ties": 1036,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 2,
+            "count": 28,
+            "correct_sum": 36343,
+            "oracle_sum": 41166,
+            "worst_ties_sum": 36323,
+            "best_ties_sum": 36372,
+            "minimum": 1250,
+            "maximum": 1339,
+            "worst_subset_and_ties": 1250,
+            "best_subset_and_ties": 1342,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 3,
+            "count": 56,
+            "correct_sum": 78192,
+            "oracle_sum": 95310,
+            "worst_ties_sum": 78119,
+            "best_ties_sum": 78298,
+            "minimum": 1359,
+            "maximum": 1434,
+            "worst_subset_and_ties": 1359,
+            "best_subset_and_ties": 1439,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 4,
+            "count": 70,
+            "correct_sum": 100431,
+            "oracle_sum": 127942,
+            "worst_ties_sum": 100317,
+            "best_ties_sum": 100594,
+            "minimum": 1394,
+            "maximum": 1472,
+            "worst_subset_and_ties": 1394,
+            "best_subset_and_ties": 1477,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 5,
+            "count": 56,
+            "correct_sum": 81310,
+            "oracle_sum": 106371,
+            "worst_ties_sum": 81209,
+            "best_ties_sum": 81445,
+            "minimum": 1421,
+            "maximum": 1484,
+            "worst_subset_and_ties": 1420,
+            "best_subset_and_ties": 1488,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 6,
+            "count": 28,
+            "correct_sum": 40909,
+            "oracle_sum": 54371,
+            "worst_ties_sum": 40853,
+            "best_ties_sum": 40971,
+            "minimum": 1431,
+            "maximum": 1487,
+            "worst_subset_and_ties": 1431,
+            "best_subset_and_ties": 1490,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 7,
+            "count": 8,
+            "correct_sum": 11735,
+            "oracle_sum": 15739,
+            "worst_ties_sum": 11716,
+            "best_ties_sum": 11749,
+            "minimum": 1452,
+            "maximum": 1483,
+            "worst_subset_and_ties": 1451,
+            "best_subset_and_ties": 1485,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 8,
+            "count": 1,
+            "correct_sum": 1472,
+            "oracle_sum": 1983,
+            "worst_ties_sum": 1469,
+            "best_ties_sum": 1473,
+            "minimum": 1472,
+            "maximum": 1472,
+            "worst_subset_and_ties": 1469,
+            "best_subset_and_ties": 1473,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          }
+        ],
+        "full": {
+          "never_hit": 10,
+          "unavailable": 55,
+          "missed_selection": 511,
+          "selected": 1472,
+          "gain_over_terminal": 0,
+          "loss_to_terminal": 511
+        },
+        "triples": [
+          {
+            "indices": [
+              0,
+              1,
+              2
+            ],
+            "correct": 1359,
+            "worst_ties": 1359,
+            "best_ties": 1359
+          },
+          {
+            "indices": [
+              0,
+              1,
+              3
+            ],
+            "correct": 1413,
+            "worst_ties": 1412,
+            "best_ties": 1414
+          },
+          {
+            "indices": [
+              0,
+              1,
+              4
+            ],
+            "correct": 1377,
+            "worst_ties": 1376,
+            "best_ties": 1377
+          },
+          {
+            "indices": [
+              0,
+              1,
+              5
+            ],
+            "correct": 1382,
+            "worst_ties": 1380,
+            "best_ties": 1382
+          },
+          {
+            "indices": [
+              0,
+              1,
+              6
+            ],
+            "correct": 1407,
+            "worst_ties": 1407,
+            "best_ties": 1410
+          },
+          {
+            "indices": [
+              0,
+              1,
+              7
+            ],
+            "correct": 1363,
+            "worst_ties": 1363,
+            "best_ties": 1364
+          },
+          {
+            "indices": [
+              0,
+              2,
+              3
+            ],
+            "correct": 1383,
+            "worst_ties": 1383,
+            "best_ties": 1386
+          },
+          {
+            "indices": [
+              0,
+              2,
+              4
+            ],
+            "correct": 1389,
+            "worst_ties": 1388,
+            "best_ties": 1389
+          },
+          {
+            "indices": [
+              0,
+              2,
+              5
+            ],
+            "correct": 1365,
+            "worst_ties": 1364,
+            "best_ties": 1368
+          },
+          {
+            "indices": [
+              0,
+              2,
+              6
+            ],
+            "correct": 1376,
+            "worst_ties": 1376,
+            "best_ties": 1378
+          },
+          {
+            "indices": [
+              0,
+              2,
+              7
+            ],
+            "correct": 1362,
+            "worst_ties": 1362,
+            "best_ties": 1363
+          },
+          {
+            "indices": [
+              0,
+              3,
+              4
+            ],
+            "correct": 1407,
+            "worst_ties": 1406,
+            "best_ties": 1408
+          },
+          {
+            "indices": [
+              0,
+              3,
+              5
+            ],
+            "correct": 1389,
+            "worst_ties": 1386,
+            "best_ties": 1390
+          },
+          {
+            "indices": [
+              0,
+              3,
+              6
+            ],
+            "correct": 1405,
+            "worst_ties": 1404,
+            "best_ties": 1406
+          },
+          {
+            "indices": [
+              0,
+              3,
+              7
+            ],
+            "correct": 1369,
+            "worst_ties": 1368,
+            "best_ties": 1370
+          },
+          {
+            "indices": [
+              0,
+              4,
+              5
+            ],
+            "correct": 1362,
+            "worst_ties": 1360,
+            "best_ties": 1363
+          },
+          {
+            "indices": [
+              0,
+              4,
+              6
+            ],
+            "correct": 1397,
+            "worst_ties": 1397,
+            "best_ties": 1400
+          },
+          {
+            "indices": [
+              0,
+              4,
+              7
+            ],
+            "correct": 1389,
+            "worst_ties": 1389,
+            "best_ties": 1389
+          },
+          {
+            "indices": [
+              0,
+              5,
+              6
+            ],
+            "correct": 1388,
+            "worst_ties": 1387,
+            "best_ties": 1391
+          },
+          {
+            "indices": [
+              0,
+              5,
+              7
+            ],
+            "correct": 1387,
+            "worst_ties": 1386,
+            "best_ties": 1388
+          },
+          {
+            "indices": [
+              0,
+              6,
+              7
+            ],
+            "correct": 1386,
+            "worst_ties": 1385,
+            "best_ties": 1389
+          },
+          {
+            "indices": [
+              1,
+              2,
+              3
+            ],
+            "correct": 1374,
+            "worst_ties": 1372,
+            "best_ties": 1378
+          },
+          {
+            "indices": [
+              1,
+              2,
+              4
+            ],
+            "correct": 1418,
+            "worst_ties": 1417,
+            "best_ties": 1418
+          },
+          {
+            "indices": [
+              1,
+              2,
+              5
+            ],
+            "correct": 1372,
+            "worst_ties": 1371,
+            "best_ties": 1373
+          },
+          {
+            "indices": [
+              1,
+              2,
+              6
+            ],
+            "correct": 1400,
+            "worst_ties": 1399,
+            "best_ties": 1401
+          },
+          {
+            "indices": [
+              1,
+              2,
+              7
+            ],
+            "correct": 1380,
+            "worst_ties": 1376,
+            "best_ties": 1383
+          },
+          {
+            "indices": [
+              1,
+              3,
+              4
+            ],
+            "correct": 1407,
+            "worst_ties": 1405,
+            "best_ties": 1409
+          },
+          {
+            "indices": [
+              1,
+              3,
+              5
+            ],
+            "correct": 1396,
+            "worst_ties": 1395,
+            "best_ties": 1399
+          },
+          {
+            "indices": [
+              1,
+              3,
+              6
+            ],
+            "correct": 1389,
+            "worst_ties": 1388,
+            "best_ties": 1392
+          },
+          {
+            "indices": [
+              1,
+              3,
+              7
+            ],
+            "correct": 1390,
+            "worst_ties": 1387,
+            "best_ties": 1392
+          },
+          {
+            "indices": [
+              1,
+              4,
+              5
+            ],
+            "correct": 1397,
+            "worst_ties": 1395,
+            "best_ties": 1397
+          },
+          {
+            "indices": [
+              1,
+              4,
+              6
+            ],
+            "correct": 1406,
+            "worst_ties": 1406,
+            "best_ties": 1408
+          },
+          {
+            "indices": [
+              1,
+              4,
+              7
+            ],
+            "correct": 1407,
+            "worst_ties": 1406,
+            "best_ties": 1409
+          },
+          {
+            "indices": [
+              1,
+              5,
+              6
+            ],
+            "correct": 1403,
+            "worst_ties": 1401,
+            "best_ties": 1406
+          },
+          {
+            "indices": [
+              1,
+              5,
+              7
+            ],
+            "correct": 1400,
+            "worst_ties": 1400,
+            "best_ties": 1402
+          },
+          {
+            "indices": [
+              1,
+              6,
+              7
+            ],
+            "correct": 1398,
+            "worst_ties": 1396,
+            "best_ties": 1403
+          },
+          {
+            "indices": [
+              2,
+              3,
+              4
+            ],
+            "correct": 1434,
+            "worst_ties": 1432,
+            "best_ties": 1439
+          },
+          {
+            "indices": [
+              2,
+              3,
+              5
+            ],
+            "correct": 1375,
+            "worst_ties": 1375,
+            "best_ties": 1378
+          },
+          {
+            "indices": [
+              2,
+              3,
+              6
+            ],
+            "correct": 1394,
+            "worst_ties": 1393,
+            "best_ties": 1397
+          },
+          {
+            "indices": [
+              2,
+              3,
+              7
+            ],
+            "correct": 1386,
+            "worst_ties": 1384,
+            "best_ties": 1388
+          },
+          {
+            "indices": [
+              2,
+              4,
+              5
+            ],
+            "correct": 1420,
+            "worst_ties": 1419,
+            "best_ties": 1420
+          },
+          {
+            "indices": [
+              2,
+              4,
+              6
+            ],
+            "correct": 1428,
+            "worst_ties": 1426,
+            "best_ties": 1429
+          },
+          {
+            "indices": [
+              2,
+              4,
+              7
+            ],
+            "correct": 1423,
+            "worst_ties": 1421,
+            "best_ties": 1424
+          },
+          {
+            "indices": [
+              2,
+              5,
+              6
+            ],
+            "correct": 1395,
+            "worst_ties": 1394,
+            "best_ties": 1397
+          },
+          {
+            "indices": [
+              2,
+              5,
+              7
+            ],
+            "correct": 1404,
+            "worst_ties": 1404,
+            "best_ties": 1408
+          },
+          {
+            "indices": [
+              2,
+              6,
+              7
+            ],
+            "correct": 1395,
+            "worst_ties": 1393,
+            "best_ties": 1396
+          },
+          {
+            "indices": [
+              3,
+              4,
+              5
+            ],
+            "correct": 1411,
+            "worst_ties": 1410,
+            "best_ties": 1412
+          },
+          {
+            "indices": [
+              3,
+              4,
+              6
+            ],
+            "correct": 1426,
+            "worst_ties": 1425,
+            "best_ties": 1428
+          },
+          {
+            "indices": [
+              3,
+              4,
+              7
+            ],
+            "correct": 1428,
+            "worst_ties": 1427,
+            "best_ties": 1429
+          },
+          {
+            "indices": [
+              3,
+              5,
+              6
+            ],
+            "correct": 1389,
+            "worst_ties": 1386,
+            "best_ties": 1390
+          },
+          {
+            "indices": [
+              3,
+              5,
+              7
+            ],
+            "correct": 1418,
+            "worst_ties": 1415,
+            "best_ties": 1422
+          },
+          {
+            "indices": [
+              3,
+              6,
+              7
+            ],
+            "correct": 1387,
+            "worst_ties": 1385,
+            "best_ties": 1388
+          },
+          {
+            "indices": [
+              4,
+              5,
+              6
+            ],
+            "correct": 1410,
+            "worst_ties": 1406,
+            "best_ties": 1411
+          },
+          {
+            "indices": [
+              4,
+              5,
+              7
+            ],
+            "correct": 1434,
+            "worst_ties": 1433,
+            "best_ties": 1436
+          },
+          {
+            "indices": [
+              4,
+              6,
+              7
+            ],
+            "correct": 1426,
+            "worst_ties": 1425,
+            "best_ties": 1428
+          },
+          {
+            "indices": [
+              5,
+              6,
+              7
+            ],
+            "correct": 1417,
+            "worst_ties": 1414,
+            "best_ties": 1424
+          }
+        ]
+      },
+      "x2": {
+        "correct_by_rank": [
+          2029,
+          2013,
+          1991,
+          1964,
+          1908,
+          1822,
+          1710,
+          1507
+        ],
+        "subsets": [
+          {
+            "k": 1,
+            "count": 8,
+            "correct_sum": 14944,
+            "oracle_sum": 14944,
+            "worst_ties_sum": 14944,
+            "best_ties_sum": 14944,
+            "minimum": 1863,
+            "maximum": 1876,
+            "worst_subset_and_ties": 1863,
+            "best_subset_and_ties": 1876,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 2,
+            "count": 28,
+            "correct_sum": 55170,
+            "oracle_sum": 55325,
+            "worst_ties_sum": 55166,
+            "best_ties_sum": 55172,
+            "minimum": 1959,
+            "maximum": 1982,
+            "worst_subset_and_ties": 1959,
+            "best_subset_and_ties": 1982,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 3,
+            "count": 56,
+            "correct_sum": 112044,
+            "oracle_sum": 112423,
+            "worst_ties_sum": 112028,
+            "best_ties_sum": 112050,
+            "minimum": 1990,
+            "maximum": 2013,
+            "worst_subset_and_ties": 1990,
+            "best_subset_and_ties": 2013,
+            "best_tie_wins": 56,
+            "beating_full_terminal_oracle": 56,
+            "robust_wins": 56
+          },
+          {
+            "k": 4,
+            "count": 70,
+            "correct_sum": 140949,
+            "oracle_sum": 141470,
+            "worst_ties_sum": 140920,
+            "best_ties_sum": 140956,
+            "minimum": 2004,
+            "maximum": 2024,
+            "worst_subset_and_ties": 2004,
+            "best_subset_and_ties": 2024,
+            "best_tie_wins": 70,
+            "beating_full_terminal_oracle": 70,
+            "robust_wins": 70
+          },
+          {
+            "k": 5,
+            "count": 56,
+            "correct_sum": 113129,
+            "oracle_sum": 113572,
+            "worst_ties_sum": 113098,
+            "best_ties_sum": 113133,
+            "minimum": 2012,
+            "maximum": 2028,
+            "worst_subset_and_ties": 2011,
+            "best_subset_and_ties": 2028,
+            "best_tie_wins": 56,
+            "beating_full_terminal_oracle": 56,
+            "robust_wins": 56
+          },
+          {
+            "k": 6,
+            "count": 28,
+            "correct_sum": 56678,
+            "oracle_sum": 56910,
+            "worst_ties_sum": 56658,
+            "best_ties_sum": 56679,
+            "minimum": 2018,
+            "maximum": 2030,
+            "worst_subset_and_ties": 2017,
+            "best_subset_and_ties": 2030,
+            "best_tie_wins": 28,
+            "beating_full_terminal_oracle": 28,
+            "robust_wins": 28
+          },
+          {
+            "k": 7,
+            "count": 8,
+            "correct_sum": 16216,
+            "oracle_sum": 16285,
+            "worst_ties_sum": 16209,
+            "best_ties_sum": 16216,
+            "minimum": 2025,
+            "maximum": 2030,
+            "worst_subset_and_ties": 2024,
+            "best_subset_and_ties": 2030,
+            "best_tie_wins": 8,
+            "beating_full_terminal_oracle": 8,
+            "robust_wins": 8
+          },
+          {
+            "k": 8,
+            "count": 1,
+            "correct_sum": 2029,
+            "oracle_sum": 2038,
+            "worst_ties_sum": 2028,
+            "best_ties_sum": 2029,
+            "minimum": 2029,
+            "maximum": 2029,
+            "worst_subset_and_ties": 2028,
+            "best_subset_and_ties": 2029,
+            "best_tie_wins": 1,
+            "beating_full_terminal_oracle": 1,
+            "robust_wins": 1
+          }
+        ],
+        "full": {
+          "never_hit": 10,
+          "unavailable": 0,
+          "missed_selection": 9,
+          "selected": 2029,
+          "gain_over_terminal": 53,
+          "loss_to_terminal": 7
+        },
+        "triples": [
+          {
+            "indices": [
+              0,
+              1,
+              2
+            ],
+            "correct": 1999,
+            "worst_ties": 1999,
+            "best_ties": 1999
+          },
+          {
+            "indices": [
+              0,
+              1,
+              3
+            ],
+            "correct": 2011,
+            "worst_ties": 2011,
+            "best_ties": 2011
+          },
+          {
+            "indices": [
+              0,
+              1,
+              4
+            ],
+            "correct": 1995,
+            "worst_ties": 1995,
+            "best_ties": 1995
+          },
+          {
+            "indices": [
+              0,
+              1,
+              5
+            ],
+            "correct": 1996,
+            "worst_ties": 1995,
+            "best_ties": 1996
+          },
+          {
+            "indices": [
+              0,
+              1,
+              6
+            ],
+            "correct": 2003,
+            "worst_ties": 2003,
+            "best_ties": 2003
+          },
+          {
+            "indices": [
+              0,
+              1,
+              7
+            ],
+            "correct": 1994,
+            "worst_ties": 1994,
+            "best_ties": 1994
+          },
+          {
+            "indices": [
+              0,
+              2,
+              3
+            ],
+            "correct": 1998,
+            "worst_ties": 1998,
+            "best_ties": 1998
+          },
+          {
+            "indices": [
+              0,
+              2,
+              4
+            ],
+            "correct": 1991,
+            "worst_ties": 1990,
+            "best_ties": 1991
+          },
+          {
+            "indices": [
+              0,
+              2,
+              5
+            ],
+            "correct": 1995,
+            "worst_ties": 1995,
+            "best_ties": 1996
+          },
+          {
+            "indices": [
+              0,
+              2,
+              6
+            ],
+            "correct": 1995,
+            "worst_ties": 1995,
+            "best_ties": 1996
+          },
+          {
+            "indices": [
+              0,
+              2,
+              7
+            ],
+            "correct": 1990,
+            "worst_ties": 1990,
+            "best_ties": 1990
+          },
+          {
+            "indices": [
+              0,
+              3,
+              4
+            ],
+            "correct": 2003,
+            "worst_ties": 2003,
+            "best_ties": 2003
+          },
+          {
+            "indices": [
+              0,
+              3,
+              5
+            ],
+            "correct": 2003,
+            "worst_ties": 2003,
+            "best_ties": 2003
+          },
+          {
+            "indices": [
+              0,
+              3,
+              6
+            ],
+            "correct": 2013,
+            "worst_ties": 2013,
+            "best_ties": 2013
+          },
+          {
+            "indices": [
+              0,
+              3,
+              7
+            ],
+            "correct": 2003,
+            "worst_ties": 2003,
+            "best_ties": 2003
+          },
+          {
+            "indices": [
+              0,
+              4,
+              5
+            ],
+            "correct": 1993,
+            "worst_ties": 1993,
+            "best_ties": 1993
+          },
+          {
+            "indices": [
+              0,
+              4,
+              6
+            ],
+            "correct": 1994,
+            "worst_ties": 1994,
+            "best_ties": 1994
+          },
+          {
+            "indices": [
+              0,
+              4,
+              7
+            ],
+            "correct": 1995,
+            "worst_ties": 1995,
+            "best_ties": 1995
+          },
+          {
+            "indices": [
+              0,
+              5,
+              6
+            ],
+            "correct": 1998,
+            "worst_ties": 1997,
+            "best_ties": 1998
+          },
+          {
+            "indices": [
+              0,
+              5,
+              7
+            ],
+            "correct": 1991,
+            "worst_ties": 1991,
+            "best_ties": 1991
+          },
+          {
+            "indices": [
+              0,
+              6,
+              7
+            ],
+            "correct": 1995,
+            "worst_ties": 1995,
+            "best_ties": 1995
+          },
+          {
+            "indices": [
+              1,
+              2,
+              3
+            ],
+            "correct": 2004,
+            "worst_ties": 2004,
+            "best_ties": 2004
+          },
+          {
+            "indices": [
+              1,
+              2,
+              4
+            ],
+            "correct": 2005,
+            "worst_ties": 2003,
+            "best_ties": 2005
+          },
+          {
+            "indices": [
+              1,
+              2,
+              5
+            ],
+            "correct": 2002,
+            "worst_ties": 2002,
+            "best_ties": 2003
+          },
+          {
+            "indices": [
+              1,
+              2,
+              6
+            ],
+            "correct": 2001,
+            "worst_ties": 2001,
+            "best_ties": 2002
+          },
+          {
+            "indices": [
+              1,
+              2,
+              7
+            ],
+            "correct": 1996,
+            "worst_ties": 1996,
+            "best_ties": 1996
+          },
+          {
+            "indices": [
+              1,
+              3,
+              4
+            ],
+            "correct": 2010,
+            "worst_ties": 2009,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              1,
+              3,
+              5
+            ],
+            "correct": 2003,
+            "worst_ties": 2003,
+            "best_ties": 2003
+          },
+          {
+            "indices": [
+              1,
+              3,
+              6
+            ],
+            "correct": 2010,
+            "worst_ties": 2010,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              1,
+              3,
+              7
+            ],
+            "correct": 2007,
+            "worst_ties": 2007,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              1,
+              4,
+              5
+            ],
+            "correct": 1998,
+            "worst_ties": 1998,
+            "best_ties": 1998
+          },
+          {
+            "indices": [
+              1,
+              4,
+              6
+            ],
+            "correct": 2002,
+            "worst_ties": 2002,
+            "best_ties": 2002
+          },
+          {
+            "indices": [
+              1,
+              4,
+              7
+            ],
+            "correct": 2006,
+            "worst_ties": 2005,
+            "best_ties": 2006
+          },
+          {
+            "indices": [
+              1,
+              5,
+              6
+            ],
+            "correct": 2001,
+            "worst_ties": 2000,
+            "best_ties": 2001
+          },
+          {
+            "indices": [
+              1,
+              5,
+              7
+            ],
+            "correct": 1998,
+            "worst_ties": 1997,
+            "best_ties": 1998
+          },
+          {
+            "indices": [
+              1,
+              6,
+              7
+            ],
+            "correct": 2003,
+            "worst_ties": 2003,
+            "best_ties": 2003
+          },
+          {
+            "indices": [
+              2,
+              3,
+              4
+            ],
+            "correct": 2004,
+            "worst_ties": 2003,
+            "best_ties": 2004
+          },
+          {
+            "indices": [
+              2,
+              3,
+              5
+            ],
+            "correct": 2000,
+            "worst_ties": 2000,
+            "best_ties": 2000
+          },
+          {
+            "indices": [
+              2,
+              3,
+              6
+            ],
+            "correct": 2004,
+            "worst_ties": 2004,
+            "best_ties": 2004
+          },
+          {
+            "indices": [
+              2,
+              3,
+              7
+            ],
+            "correct": 1998,
+            "worst_ties": 1998,
+            "best_ties": 1998
+          },
+          {
+            "indices": [
+              2,
+              4,
+              5
+            ],
+            "correct": 2001,
+            "worst_ties": 2000,
+            "best_ties": 2001
+          },
+          {
+            "indices": [
+              2,
+              4,
+              6
+            ],
+            "correct": 1999,
+            "worst_ties": 1999,
+            "best_ties": 2000
+          },
+          {
+            "indices": [
+              2,
+              4,
+              7
+            ],
+            "correct": 1998,
+            "worst_ties": 1997,
+            "best_ties": 1998
+          },
+          {
+            "indices": [
+              2,
+              5,
+              6
+            ],
+            "correct": 1998,
+            "worst_ties": 1997,
+            "best_ties": 1998
+          },
+          {
+            "indices": [
+              2,
+              5,
+              7
+            ],
+            "correct": 1998,
+            "worst_ties": 1998,
+            "best_ties": 1998
+          },
+          {
+            "indices": [
+              2,
+              6,
+              7
+            ],
+            "correct": 1994,
+            "worst_ties": 1994,
+            "best_ties": 1995
+          },
+          {
+            "indices": [
+              3,
+              4,
+              5
+            ],
+            "correct": 2010,
+            "worst_ties": 2010,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              3,
+              4,
+              6
+            ],
+            "correct": 2005,
+            "worst_ties": 2005,
+            "best_ties": 2005
+          },
+          {
+            "indices": [
+              3,
+              4,
+              7
+            ],
+            "correct": 2009,
+            "worst_ties": 2009,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              3,
+              5,
+              6
+            ],
+            "correct": 2007,
+            "worst_ties": 2006,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              3,
+              5,
+              7
+            ],
+            "correct": 2006,
+            "worst_ties": 2006,
+            "best_ties": 2006
+          },
+          {
+            "indices": [
+              3,
+              6,
+              7
+            ],
+            "correct": 2007,
+            "worst_ties": 2007,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              4,
+              5,
+              6
+            ],
+            "correct": 1999,
+            "worst_ties": 1998,
+            "best_ties": 1999
+          },
+          {
+            "indices": [
+              4,
+              5,
+              7
+            ],
+            "correct": 2004,
+            "worst_ties": 2004,
+            "best_ties": 2004
+          },
+          {
+            "indices": [
+              4,
+              6,
+              7
+            ],
+            "correct": 2002,
+            "worst_ties": 2002,
+            "best_ties": 2002
+          },
+          {
+            "indices": [
+              5,
+              6,
+              7
+            ],
+            "correct": 2000,
+            "worst_ties": 1999,
+            "best_ties": 2000
+          }
+        ]
+      },
+      "changed_to_correct": 560,
+      "changed_to_wrong": 3,
+      "controls": {
+        "fixed_by_step": [
+          {
+            "selected": 258,
+            "worst_ties": 257,
+            "best_ties": 258,
+            "any_correct": 349
+          },
+          {
+            "selected": 1613,
+            "worst_ties": 1613,
+            "best_ties": 1613,
+            "any_correct": 1622
+          },
+          {
+            "selected": 1844,
+            "worst_ties": 1844,
+            "best_ties": 1844,
+            "any_correct": 1854
+          },
+          {
+            "selected": 1923,
+            "worst_ties": 1923,
+            "best_ties": 1923,
+            "any_correct": 1932
+          },
+          {
+            "selected": 1957,
+            "worst_ties": 1957,
+            "best_ties": 1957,
+            "any_correct": 1970
+          },
+          {
+            "selected": 1946,
+            "worst_ties": 1946,
+            "best_ties": 1947,
+            "any_correct": 1991
+          },
+          {
+            "selected": 1871,
+            "worst_ties": 1871,
+            "best_ties": 1872,
+            "any_correct": 2000
+          },
+          {
+            "selected": 1729,
+            "worst_ties": 1728,
+            "best_ties": 1729,
+            "any_correct": 1994
+          },
+          {
+            "selected": 1627,
+            "worst_ties": 1625,
+            "best_ties": 1631,
+            "any_correct": 1994
+          },
+          {
+            "selected": 1558,
+            "worst_ties": 1557,
+            "best_ties": 1560,
+            "any_correct": 1993
+          },
+          {
+            "selected": 1514,
+            "worst_ties": 1509,
+            "best_ties": 1514,
+            "any_correct": 1996
+          },
+          {
+            "selected": 1510,
+            "worst_ties": 1504,
+            "best_ties": 1515,
+            "any_correct": 1995
+          },
+          {
+            "selected": 1467,
+            "worst_ties": 1465,
+            "best_ties": 1471,
+            "any_correct": 1997
+          },
+          {
+            "selected": 1474,
+            "worst_ties": 1472,
+            "best_ties": 1480,
+            "any_correct": 1995
+          },
+          {
+            "selected": 1483,
+            "worst_ties": 1480,
+            "best_ties": 1487,
+            "any_correct": 1982
+          },
+          {
+            "selected": 1472,
+            "worst_ties": 1469,
+            "best_ties": 1473,
+            "any_correct": 1983
+          }
+        ],
+        "peak": {
+          "selected": 1799,
+          "worst_ties": 1790,
+          "best_ties": 1803,
+          "any_correct": 2038
+        },
+        "x1": {
+          "selected": 2034,
+          "worst_ties": 2034,
+          "best_ties": 2035,
+          "any_correct": 2038
+        },
+        "shared1": {
+          "selected": 1918,
+          "worst_ties": 1918,
+          "best_ties": 1918,
+          "any_correct": 1951
+        },
+        "paired1": {
+          "individual_only": 118,
+          "shared_only": 2
+        },
+        "x2": {
+          "selected": 2029,
+          "worst_ties": 2028,
+          "best_ties": 2029,
+          "any_correct": 2038
+        },
+        "shared2": {
+          "selected": 2028,
+          "worst_ties": 2028,
+          "best_ties": 2028,
+          "any_correct": 2036
+        },
+        "paired2": {
+          "individual_only": 7,
+          "shared_only": 6
+        },
+        "x3": {
+          "selected": 2024,
+          "worst_ties": 2024,
+          "best_ties": 2024,
+          "any_correct": 2038
+        },
+        "shared3": {
+          "selected": 2032,
+          "worst_ties": 2032,
+          "best_ties": 2032,
+          "any_correct": 2038
+        },
+        "paired3": {
+          "individual_only": 5,
+          "shared_only": 13
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "terminal_oracle": 2037,
+      "ever_hit": 2037,
+      "fixed": {
+        "correct_by_rank": [
+          2025,
+          2011,
+          2004,
+          1963,
+          1897,
+          1796,
+          1610,
+          1340
+        ],
+        "subsets": [
+          {
+            "k": 1,
+            "count": 8,
+            "correct_sum": 14646,
+            "oracle_sum": 14646,
+            "worst_ties_sum": 14646,
+            "best_ties_sum": 14646,
+            "minimum": 1808,
+            "maximum": 1841,
+            "worst_subset_and_ties": 1808,
+            "best_subset_and_ties": 1841,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 2,
+            "count": 28,
+            "correct_sum": 55006,
+            "oracle_sum": 55214,
+            "worst_ties_sum": 55003,
+            "best_ties_sum": 55010,
+            "minimum": 1944,
+            "maximum": 1982,
+            "worst_subset_and_ties": 1944,
+            "best_subset_and_ties": 1982,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 3,
+            "count": 56,
+            "correct_sum": 111995,
+            "oracle_sum": 112500,
+            "worst_ties_sum": 111980,
+            "best_ties_sum": 112008,
+            "minimum": 1988,
+            "maximum": 2013,
+            "worst_subset_and_ties": 1988,
+            "best_subset_and_ties": 2013,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 4,
+            "count": 70,
+            "correct_sum": 140884,
+            "oracle_sum": 141594,
+            "worst_ties_sum": 140853,
+            "best_ties_sum": 140901,
+            "minimum": 2003,
+            "maximum": 2024,
+            "worst_subset_and_ties": 2003,
+            "best_subset_and_ties": 2024,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 5,
+            "count": 56,
+            "correct_sum": 113023,
+            "oracle_sum": 113633,
+            "worst_ties_sum": 112989,
+            "best_ties_sum": 113035,
+            "minimum": 2011,
+            "maximum": 2026,
+            "worst_subset_and_ties": 2010,
+            "best_subset_and_ties": 2026,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 6,
+            "count": 28,
+            "correct_sum": 56595,
+            "oracle_sum": 56914,
+            "worst_ties_sum": 56574,
+            "best_ties_sum": 56600,
+            "minimum": 2015,
+            "maximum": 2027,
+            "worst_subset_and_ties": 2014,
+            "best_subset_and_ties": 2027,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 7,
+            "count": 8,
+            "correct_sum": 16186,
+            "oracle_sum": 16280,
+            "worst_ties_sum": 16179,
+            "best_ties_sum": 16187,
+            "minimum": 2020,
+            "maximum": 2027,
+            "worst_subset_and_ties": 2019,
+            "best_subset_and_ties": 2027,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 8,
+            "count": 1,
+            "correct_sum": 2025,
+            "oracle_sum": 2037,
+            "worst_ties_sum": 2024,
+            "best_ties_sum": 2025,
+            "minimum": 2025,
+            "maximum": 2025,
+            "worst_subset_and_ties": 2024,
+            "best_subset_and_ties": 2025,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          }
+        ],
+        "full": {
+          "never_hit": 11,
+          "unavailable": 0,
+          "missed_selection": 12,
+          "selected": 2025,
+          "gain_over_terminal": 0,
+          "loss_to_terminal": 12
+        },
+        "triples": [
+          {
+            "indices": [
+              0,
+              1,
+              2
+            ],
+            "correct": 1996,
+            "worst_ties": 1996,
+            "best_ties": 1996
+          },
+          {
+            "indices": [
+              0,
+              1,
+              3
+            ],
+            "correct": 1999,
+            "worst_ties": 1999,
+            "best_ties": 1999
+          },
+          {
+            "indices": [
+              0,
+              1,
+              4
+            ],
+            "correct": 2006,
+            "worst_ties": 2006,
+            "best_ties": 2006
+          },
+          {
+            "indices": [
+              0,
+              1,
+              5
+            ],
+            "correct": 1998,
+            "worst_ties": 1998,
+            "best_ties": 1998
+          },
+          {
+            "indices": [
+              0,
+              1,
+              6
+            ],
+            "correct": 2000,
+            "worst_ties": 2000,
+            "best_ties": 2000
+          },
+          {
+            "indices": [
+              0,
+              1,
+              7
+            ],
+            "correct": 1998,
+            "worst_ties": 1998,
+            "best_ties": 1998
+          },
+          {
+            "indices": [
+              0,
+              2,
+              3
+            ],
+            "correct": 1992,
+            "worst_ties": 1992,
+            "best_ties": 1993
+          },
+          {
+            "indices": [
+              0,
+              2,
+              4
+            ],
+            "correct": 2000,
+            "worst_ties": 2000,
+            "best_ties": 2000
+          },
+          {
+            "indices": [
+              0,
+              2,
+              5
+            ],
+            "correct": 1992,
+            "worst_ties": 1992,
+            "best_ties": 1992
+          },
+          {
+            "indices": [
+              0,
+              2,
+              6
+            ],
+            "correct": 1998,
+            "worst_ties": 1997,
+            "best_ties": 1998
+          },
+          {
+            "indices": [
+              0,
+              2,
+              7
+            ],
+            "correct": 1994,
+            "worst_ties": 1994,
+            "best_ties": 1994
+          },
+          {
+            "indices": [
+              0,
+              3,
+              4
+            ],
+            "correct": 2005,
+            "worst_ties": 2005,
+            "best_ties": 2006
+          },
+          {
+            "indices": [
+              0,
+              3,
+              5
+            ],
+            "correct": 1988,
+            "worst_ties": 1988,
+            "best_ties": 1989
+          },
+          {
+            "indices": [
+              0,
+              3,
+              6
+            ],
+            "correct": 1991,
+            "worst_ties": 1991,
+            "best_ties": 1993
+          },
+          {
+            "indices": [
+              0,
+              3,
+              7
+            ],
+            "correct": 2002,
+            "worst_ties": 2002,
+            "best_ties": 2003
+          },
+          {
+            "indices": [
+              0,
+              4,
+              5
+            ],
+            "correct": 1997,
+            "worst_ties": 1997,
+            "best_ties": 1997
+          },
+          {
+            "indices": [
+              0,
+              4,
+              6
+            ],
+            "correct": 2008,
+            "worst_ties": 2008,
+            "best_ties": 2008
+          },
+          {
+            "indices": [
+              0,
+              4,
+              7
+            ],
+            "correct": 2007,
+            "worst_ties": 2007,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              0,
+              5,
+              6
+            ],
+            "correct": 1994,
+            "worst_ties": 1993,
+            "best_ties": 1994
+          },
+          {
+            "indices": [
+              0,
+              5,
+              7
+            ],
+            "correct": 1995,
+            "worst_ties": 1995,
+            "best_ties": 1995
+          },
+          {
+            "indices": [
+              0,
+              6,
+              7
+            ],
+            "correct": 2000,
+            "worst_ties": 2000,
+            "best_ties": 2000
+          },
+          {
+            "indices": [
+              1,
+              2,
+              3
+            ],
+            "correct": 1999,
+            "worst_ties": 1999,
+            "best_ties": 1999
+          },
+          {
+            "indices": [
+              1,
+              2,
+              4
+            ],
+            "correct": 2007,
+            "worst_ties": 2007,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              1,
+              2,
+              5
+            ],
+            "correct": 1992,
+            "worst_ties": 1992,
+            "best_ties": 1992
+          },
+          {
+            "indices": [
+              1,
+              2,
+              6
+            ],
+            "correct": 2007,
+            "worst_ties": 2006,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              1,
+              2,
+              7
+            ],
+            "correct": 2005,
+            "worst_ties": 2004,
+            "best_ties": 2005
+          },
+          {
+            "indices": [
+              1,
+              3,
+              4
+            ],
+            "correct": 2008,
+            "worst_ties": 2008,
+            "best_ties": 2008
+          },
+          {
+            "indices": [
+              1,
+              3,
+              5
+            ],
+            "correct": 1998,
+            "worst_ties": 1998,
+            "best_ties": 1998
+          },
+          {
+            "indices": [
+              1,
+              3,
+              6
+            ],
+            "correct": 2000,
+            "worst_ties": 2000,
+            "best_ties": 2001
+          },
+          {
+            "indices": [
+              1,
+              3,
+              7
+            ],
+            "correct": 2009,
+            "worst_ties": 2009,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              1,
+              4,
+              5
+            ],
+            "correct": 1998,
+            "worst_ties": 1998,
+            "best_ties": 1998
+          },
+          {
+            "indices": [
+              1,
+              4,
+              6
+            ],
+            "correct": 2013,
+            "worst_ties": 2013,
+            "best_ties": 2013
+          },
+          {
+            "indices": [
+              1,
+              4,
+              7
+            ],
+            "correct": 2011,
+            "worst_ties": 2011,
+            "best_ties": 2011
+          },
+          {
+            "indices": [
+              1,
+              5,
+              6
+            ],
+            "correct": 2005,
+            "worst_ties": 2004,
+            "best_ties": 2005
+          },
+          {
+            "indices": [
+              1,
+              5,
+              7
+            ],
+            "correct": 1995,
+            "worst_ties": 1995,
+            "best_ties": 1996
+          },
+          {
+            "indices": [
+              1,
+              6,
+              7
+            ],
+            "correct": 2009,
+            "worst_ties": 2009,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              2,
+              3,
+              4
+            ],
+            "correct": 2008,
+            "worst_ties": 2008,
+            "best_ties": 2008
+          },
+          {
+            "indices": [
+              2,
+              3,
+              5
+            ],
+            "correct": 1991,
+            "worst_ties": 1991,
+            "best_ties": 1991
+          },
+          {
+            "indices": [
+              2,
+              3,
+              6
+            ],
+            "correct": 1997,
+            "worst_ties": 1996,
+            "best_ties": 1997
+          },
+          {
+            "indices": [
+              2,
+              3,
+              7
+            ],
+            "correct": 2000,
+            "worst_ties": 2000,
+            "best_ties": 2000
+          },
+          {
+            "indices": [
+              2,
+              4,
+              5
+            ],
+            "correct": 1992,
+            "worst_ties": 1992,
+            "best_ties": 1992
+          },
+          {
+            "indices": [
+              2,
+              4,
+              6
+            ],
+            "correct": 2000,
+            "worst_ties": 1999,
+            "best_ties": 2000
+          },
+          {
+            "indices": [
+              2,
+              4,
+              7
+            ],
+            "correct": 2003,
+            "worst_ties": 2002,
+            "best_ties": 2003
+          },
+          {
+            "indices": [
+              2,
+              5,
+              6
+            ],
+            "correct": 1993,
+            "worst_ties": 1992,
+            "best_ties": 1993
+          },
+          {
+            "indices": [
+              2,
+              5,
+              7
+            ],
+            "correct": 1989,
+            "worst_ties": 1988,
+            "best_ties": 1990
+          },
+          {
+            "indices": [
+              2,
+              6,
+              7
+            ],
+            "correct": 1999,
+            "worst_ties": 1997,
+            "best_ties": 1999
+          },
+          {
+            "indices": [
+              3,
+              4,
+              5
+            ],
+            "correct": 1999,
+            "worst_ties": 1999,
+            "best_ties": 1999
+          },
+          {
+            "indices": [
+              3,
+              4,
+              6
+            ],
+            "correct": 2003,
+            "worst_ties": 2003,
+            "best_ties": 2004
+          },
+          {
+            "indices": [
+              3,
+              4,
+              7
+            ],
+            "correct": 2009,
+            "worst_ties": 2009,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              3,
+              5,
+              6
+            ],
+            "correct": 1992,
+            "worst_ties": 1991,
+            "best_ties": 1992
+          },
+          {
+            "indices": [
+              3,
+              5,
+              7
+            ],
+            "correct": 1999,
+            "worst_ties": 1999,
+            "best_ties": 1999
+          },
+          {
+            "indices": [
+              3,
+              6,
+              7
+            ],
+            "correct": 2001,
+            "worst_ties": 2001,
+            "best_ties": 2002
+          },
+          {
+            "indices": [
+              4,
+              5,
+              6
+            ],
+            "correct": 1995,
+            "worst_ties": 1994,
+            "best_ties": 1995
+          },
+          {
+            "indices": [
+              4,
+              5,
+              7
+            ],
+            "correct": 2001,
+            "worst_ties": 2001,
+            "best_ties": 2002
+          },
+          {
+            "indices": [
+              4,
+              6,
+              7
+            ],
+            "correct": 2007,
+            "worst_ties": 2007,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              5,
+              6,
+              7
+            ],
+            "correct": 2001,
+            "worst_ties": 2000,
+            "best_ties": 2001
+          }
+        ]
+      },
+      "x2": {
+        "correct_by_rank": [
+          2024,
+          2018,
+          2007,
+          1961,
+          1903,
+          1808,
+          1626,
+          1357
+        ],
+        "subsets": [
+          {
+            "k": 1,
+            "count": 8,
+            "correct_sum": 14704,
+            "oracle_sum": 14704,
+            "worst_ties_sum": 14704,
+            "best_ties_sum": 14704,
+            "minimum": 1816,
+            "maximum": 1848,
+            "worst_subset_and_ties": 1816,
+            "best_subset_and_ties": 1848,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 2,
+            "count": 28,
+            "correct_sum": 55106,
+            "oracle_sum": 55283,
+            "worst_ties_sum": 55098,
+            "best_ties_sum": 55110,
+            "minimum": 1948,
+            "maximum": 1984,
+            "worst_subset_and_ties": 1948,
+            "best_subset_and_ties": 1984,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 3,
+            "count": 56,
+            "correct_sum": 112127,
+            "oracle_sum": 112546,
+            "worst_ties_sum": 112100,
+            "best_ties_sum": 112137,
+            "minimum": 1989,
+            "maximum": 2016,
+            "worst_subset_and_ties": 1989,
+            "best_subset_and_ties": 2016,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 4,
+            "count": 70,
+            "correct_sum": 141017,
+            "oracle_sum": 141610,
+            "worst_ties_sum": 140981,
+            "best_ties_sum": 141029,
+            "minimum": 2005,
+            "maximum": 2027,
+            "worst_subset_and_ties": 2005,
+            "best_subset_and_ties": 2027,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 5,
+            "count": 56,
+            "correct_sum": 113106,
+            "oracle_sum": 113635,
+            "worst_ties_sum": 113082,
+            "best_ties_sum": 113112,
+            "minimum": 2012,
+            "maximum": 2029,
+            "worst_subset_and_ties": 2012,
+            "best_subset_and_ties": 2029,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 6,
+            "count": 28,
+            "correct_sum": 56619,
+            "oracle_sum": 56914,
+            "worst_ties_sum": 56611,
+            "best_ties_sum": 56620,
+            "minimum": 2018,
+            "maximum": 2029,
+            "worst_subset_and_ties": 2017,
+            "best_subset_and_ties": 2029,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 7,
+            "count": 8,
+            "correct_sum": 16186,
+            "oracle_sum": 16280,
+            "worst_ties_sum": 16185,
+            "best_ties_sum": 16186,
+            "minimum": 2020,
+            "maximum": 2028,
+            "worst_subset_and_ties": 2020,
+            "best_subset_and_ties": 2028,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          },
+          {
+            "k": 8,
+            "count": 1,
+            "correct_sum": 2024,
+            "oracle_sum": 2037,
+            "worst_ties_sum": 2024,
+            "best_ties_sum": 2024,
+            "minimum": 2024,
+            "maximum": 2024,
+            "worst_subset_and_ties": 2024,
+            "best_subset_and_ties": 2024,
+            "best_tie_wins": 0,
+            "beating_full_terminal_oracle": 0,
+            "robust_wins": 0
+          }
+        ],
+        "full": {
+          "never_hit": 11,
+          "unavailable": 0,
+          "missed_selection": 13,
+          "selected": 2024,
+          "gain_over_terminal": 0,
+          "loss_to_terminal": 13
+        },
+        "triples": [
+          {
+            "indices": [
+              0,
+              1,
+              2
+            ],
+            "correct": 2000,
+            "worst_ties": 1999,
+            "best_ties": 2000
+          },
+          {
+            "indices": [
+              0,
+              1,
+              3
+            ],
+            "correct": 2001,
+            "worst_ties": 2000,
+            "best_ties": 2001
+          },
+          {
+            "indices": [
+              0,
+              1,
+              4
+            ],
+            "correct": 2010,
+            "worst_ties": 2009,
+            "best_ties": 2011
+          },
+          {
+            "indices": [
+              0,
+              1,
+              5
+            ],
+            "correct": 1998,
+            "worst_ties": 1997,
+            "best_ties": 1999
+          },
+          {
+            "indices": [
+              0,
+              1,
+              6
+            ],
+            "correct": 1999,
+            "worst_ties": 1998,
+            "best_ties": 1999
+          },
+          {
+            "indices": [
+              0,
+              1,
+              7
+            ],
+            "correct": 1999,
+            "worst_ties": 1998,
+            "best_ties": 2000
+          },
+          {
+            "indices": [
+              0,
+              2,
+              3
+            ],
+            "correct": 1995,
+            "worst_ties": 1995,
+            "best_ties": 1995
+          },
+          {
+            "indices": [
+              0,
+              2,
+              4
+            ],
+            "correct": 2004,
+            "worst_ties": 2004,
+            "best_ties": 2004
+          },
+          {
+            "indices": [
+              0,
+              2,
+              5
+            ],
+            "correct": 1995,
+            "worst_ties": 1995,
+            "best_ties": 1995
+          },
+          {
+            "indices": [
+              0,
+              2,
+              6
+            ],
+            "correct": 2003,
+            "worst_ties": 2000,
+            "best_ties": 2004
+          },
+          {
+            "indices": [
+              0,
+              2,
+              7
+            ],
+            "correct": 1996,
+            "worst_ties": 1996,
+            "best_ties": 1996
+          },
+          {
+            "indices": [
+              0,
+              3,
+              4
+            ],
+            "correct": 2008,
+            "worst_ties": 2008,
+            "best_ties": 2008
+          },
+          {
+            "indices": [
+              0,
+              3,
+              5
+            ],
+            "correct": 1989,
+            "worst_ties": 1989,
+            "best_ties": 1989
+          },
+          {
+            "indices": [
+              0,
+              3,
+              6
+            ],
+            "correct": 1993,
+            "worst_ties": 1993,
+            "best_ties": 1994
+          },
+          {
+            "indices": [
+              0,
+              3,
+              7
+            ],
+            "correct": 2004,
+            "worst_ties": 2004,
+            "best_ties": 2005
+          },
+          {
+            "indices": [
+              0,
+              4,
+              5
+            ],
+            "correct": 1999,
+            "worst_ties": 1999,
+            "best_ties": 1999
+          },
+          {
+            "indices": [
+              0,
+              4,
+              6
+            ],
+            "correct": 2015,
+            "worst_ties": 2014,
+            "best_ties": 2015
+          },
+          {
+            "indices": [
+              0,
+              4,
+              7
+            ],
+            "correct": 2010,
+            "worst_ties": 2009,
+            "best_ties": 2010
+          },
+          {
+            "indices": [
+              0,
+              5,
+              6
+            ],
+            "correct": 1996,
+            "worst_ties": 1995,
+            "best_ties": 1997
+          },
+          {
+            "indices": [
+              0,
+              5,
+              7
+            ],
+            "correct": 1996,
+            "worst_ties": 1995,
+            "best_ties": 1996
+          },
+          {
+            "indices": [
+              0,
+              6,
+              7
+            ],
+            "correct": 2002,
+            "worst_ties": 2000,
+            "best_ties": 2002
+          },
+          {
+            "indices": [
+              1,
+              2,
+              3
+            ],
+            "correct": 2002,
+            "worst_ties": 2002,
+            "best_ties": 2002
+          },
+          {
+            "indices": [
+              1,
+              2,
+              4
+            ],
+            "correct": 2009,
+            "worst_ties": 2009,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              1,
+              2,
+              5
+            ],
+            "correct": 1993,
+            "worst_ties": 1993,
+            "best_ties": 1993
+          },
+          {
+            "indices": [
+              1,
+              2,
+              6
+            ],
+            "correct": 2007,
+            "worst_ties": 2006,
+            "best_ties": 2007
+          },
+          {
+            "indices": [
+              1,
+              2,
+              7
+            ],
+            "correct": 2005,
+            "worst_ties": 2004,
+            "best_ties": 2005
+          },
+          {
+            "indices": [
+              1,
+              3,
+              4
+            ],
+            "correct": 2011,
+            "worst_ties": 2011,
+            "best_ties": 2011
+          },
+          {
+            "indices": [
+              1,
+              3,
+              5
+            ],
+            "correct": 1997,
+            "worst_ties": 1997,
+            "best_ties": 1997
+          },
+          {
+            "indices": [
+              1,
+              3,
+              6
+            ],
+            "correct": 2002,
+            "worst_ties": 2002,
+            "best_ties": 2002
+          },
+          {
+            "indices": [
+              1,
+              3,
+              7
+            ],
+            "correct": 2010,
+            "worst_ties": 2009,
+            "best_ties": 2011
+          },
+          {
+            "indices": [
+              1,
+              4,
+              5
+            ],
+            "correct": 1999,
+            "worst_ties": 1999,
+            "best_ties": 1999
+          },
+          {
+            "indices": [
+              1,
+              4,
+              6
+            ],
+            "correct": 2016,
+            "worst_ties": 2016,
+            "best_ties": 2016
+          },
+          {
+            "indices": [
+              1,
+              4,
+              7
+            ],
+            "correct": 2013,
+            "worst_ties": 2013,
+            "best_ties": 2013
+          },
+          {
+            "indices": [
+              1,
+              5,
+              6
+            ],
+            "correct": 2005,
+            "worst_ties": 2005,
+            "best_ties": 2005
+          },
+          {
+            "indices": [
+              1,
+              5,
+              7
+            ],
+            "correct": 1995,
+            "worst_ties": 1995,
+            "best_ties": 1995
+          },
+          {
+            "indices": [
+              1,
+              6,
+              7
+            ],
+            "correct": 2009,
+            "worst_ties": 2009,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              2,
+              3,
+              4
+            ],
+            "correct": 2009,
+            "worst_ties": 2009,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              2,
+              3,
+              5
+            ],
+            "correct": 1996,
+            "worst_ties": 1996,
+            "best_ties": 1996
+          },
+          {
+            "indices": [
+              2,
+              3,
+              6
+            ],
+            "correct": 2002,
+            "worst_ties": 2001,
+            "best_ties": 2002
+          },
+          {
+            "indices": [
+              2,
+              3,
+              7
+            ],
+            "correct": 2000,
+            "worst_ties": 1999,
+            "best_ties": 2000
+          },
+          {
+            "indices": [
+              2,
+              4,
+              5
+            ],
+            "correct": 1995,
+            "worst_ties": 1995,
+            "best_ties": 1995
+          },
+          {
+            "indices": [
+              2,
+              4,
+              6
+            ],
+            "correct": 2005,
+            "worst_ties": 2005,
+            "best_ties": 2005
+          },
+          {
+            "indices": [
+              2,
+              4,
+              7
+            ],
+            "correct": 2005,
+            "worst_ties": 2005,
+            "best_ties": 2005
+          },
+          {
+            "indices": [
+              2,
+              5,
+              6
+            ],
+            "correct": 1998,
+            "worst_ties": 1998,
+            "best_ties": 1998
+          },
+          {
+            "indices": [
+              2,
+              5,
+              7
+            ],
+            "correct": 1993,
+            "worst_ties": 1992,
+            "best_ties": 1993
+          },
+          {
+            "indices": [
+              2,
+              6,
+              7
+            ],
+            "correct": 2005,
+            "worst_ties": 2002,
+            "best_ties": 2005
+          },
+          {
+            "indices": [
+              3,
+              4,
+              5
+            ],
+            "correct": 1999,
+            "worst_ties": 1999,
+            "best_ties": 1999
+          },
+          {
+            "indices": [
+              3,
+              4,
+              6
+            ],
+            "correct": 2009,
+            "worst_ties": 2009,
+            "best_ties": 2009
+          },
+          {
+            "indices": [
+              3,
+              4,
+              7
+            ],
+            "correct": 2012,
+            "worst_ties": 2012,
+            "best_ties": 2013
+          },
+          {
+            "indices": [
+              3,
+              5,
+              6
+            ],
+            "correct": 1993,
+            "worst_ties": 1993,
+            "best_ties": 1993
+          },
+          {
+            "indices": [
+              3,
+              5,
+              7
+            ],
+            "correct": 1997,
+            "worst_ties": 1996,
+            "best_ties": 1998
+          },
+          {
+            "indices": [
+              3,
+              6,
+              7
+            ],
+            "correct": 2006,
+            "worst_ties": 2005,
+            "best_ties": 2006
+          },
+          {
+            "indices": [
+              4,
+              5,
+              6
+            ],
+            "correct": 1998,
+            "worst_ties": 1998,
+            "best_ties": 1998
+          },
+          {
+            "indices": [
+              4,
+              5,
+              7
+            ],
+            "correct": 2003,
+            "worst_ties": 2003,
+            "best_ties": 2003
+          },
+          {
+            "indices": [
+              4,
+              6,
+              7
+            ],
+            "correct": 2013,
+            "worst_ties": 2013,
+            "best_ties": 2013
+          },
+          {
+            "indices": [
+              5,
+              6,
+              7
+            ],
+            "correct": 2004,
+            "worst_ties": 2003,
+            "best_ties": 2004
+          }
+        ]
+      },
+      "changed_to_correct": 8,
+      "changed_to_wrong": 9,
+      "controls": {
+        "fixed_by_step": [
+          {
+            "selected": 198,
+            "worst_ties": 198,
+            "best_ties": 198,
+            "any_correct": 238
+          },
+          {
+            "selected": 1510,
+            "worst_ties": 1510,
+            "best_ties": 1510,
+            "any_correct": 1531
+          },
+          {
+            "selected": 1828,
+            "worst_ties": 1828,
+            "best_ties": 1828,
+            "any_correct": 1841
+          },
+          {
+            "selected": 1928,
+            "worst_ties": 1927,
+            "best_ties": 1928,
+            "any_correct": 1940
+          },
+          {
+            "selected": 1969,
+            "worst_ties": 1968,
+            "best_ties": 1969,
+            "any_correct": 1981
+          },
+          {
+            "selected": 1982,
+            "worst_ties": 1980,
+            "best_ties": 1983,
+            "any_correct": 1995
+          },
+          {
+            "selected": 1993,
+            "worst_ties": 1992,
+            "best_ties": 1994,
+            "any_correct": 2008
+          },
+          {
+            "selected": 2009,
+            "worst_ties": 2009,
+            "best_ties": 2011,
+            "any_correct": 2020
+          },
+          {
+            "selected": 2013,
+            "worst_ties": 2013,
+            "best_ties": 2014,
+            "any_correct": 2028
+          },
+          {
+            "selected": 2020,
+            "worst_ties": 2020,
+            "best_ties": 2021,
+            "any_correct": 2030
+          },
+          {
+            "selected": 2016,
+            "worst_ties": 2016,
+            "best_ties": 2016,
+            "any_correct": 2030
+          },
+          {
+            "selected": 2018,
+            "worst_ties": 2016,
+            "best_ties": 2018,
+            "any_correct": 2032
+          },
+          {
+            "selected": 2017,
+            "worst_ties": 2014,
+            "best_ties": 2018,
+            "any_correct": 2032
+          },
+          {
+            "selected": 2024,
+            "worst_ties": 2024,
+            "best_ties": 2026,
+            "any_correct": 2036
+          },
+          {
+            "selected": 2018,
+            "worst_ties": 2018,
+            "best_ties": 2018,
+            "any_correct": 2036
+          },
+          {
+            "selected": 2025,
+            "worst_ties": 2024,
+            "best_ties": 2025,
+            "any_correct": 2037
+          }
+        ],
+        "peak": {
+          "selected": 2030,
+          "worst_ties": 2028,
+          "best_ties": 2031,
+          "any_correct": 2037
+        },
+        "x1": {
+          "selected": 2030,
+          "worst_ties": 2030,
+          "best_ties": 2030,
+          "any_correct": 2037
+        },
+        "shared1": {
+          "selected": 1825,
+          "worst_ties": 1825,
+          "best_ties": 1825,
+          "any_correct": 1864
+        },
+        "paired1": {
+          "individual_only": 206,
+          "shared_only": 1
+        },
+        "x2": {
+          "selected": 2024,
+          "worst_ties": 2024,
+          "best_ties": 2024,
+          "any_correct": 2037
+        },
+        "shared2": {
+          "selected": 2019,
+          "worst_ties": 2019,
+          "best_ties": 2019,
+          "any_correct": 2034
+        },
+        "paired2": {
+          "individual_only": 9,
+          "shared_only": 4
+        },
+        "x3": {
+          "selected": 2022,
+          "worst_ties": 2021,
+          "best_ties": 2024,
+          "any_correct": 2037
+        },
+        "shared3": {
+          "selected": 2023,
+          "worst_ties": 2022,
+          "best_ties": 2023,
+          "any_correct": 2035
+        },
+        "paired3": {
+          "individual_only": 6,
+          "shared_only": 7
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+\documentclass[tikz,border=3bp]{standalone}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\usepackage{mathptmx}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{11283E}
+\definecolor{blue}{HTML}{10477D}
+\definecolor{ok}{HTML}{087B5C}
+\definecolor{miss}{HTML}{CD5718}
+\definecolor{line}{HTML}{ABC3D7}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=-1bp,text=ink,font=\fontsize{9}{10}\selectfont,
+    >=Stealth, every node/.style={inner sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (476,78);
+\node[anchor=west,font=\bfseries\small] at (1,6) {Identical paths};
+\node[anchor=west,font=\bfseries\small] at (199,6) {Read step};
+\node[anchor=west,font=\bfseries\small] at (318,6) {Accuracy};
+\draw[line] (0,15)--(180,15) (198,15)--(296,15) (317,15)--(476,15);
+\node at (91,6) {Step 1};
+\node at (155,6) {Step 2};
+\foreach \i/\y in {1/32,2/62}{
+  \node[anchor=west] at (2,\y) {Chain \i};
+  \draw[->,line,line width=.8bp] (103,\y)--(142,\y);
+  \fill[ok] (91,\y) circle[radius=7bp];
+  \node[text=white] at (91,\y) {\bfseries 1};
+  \draw[miss,line width=1.1bp] (149,\y-6) rectangle (161,\y+6);
+  \node[text=miss] at (155,\y) {\bfseries 0};
+  \node[anchor=west] at (199,\y) {$\rho_{\i}=\i$};
+}
+\draw[blue,line width=1.2bp] (91,32) circle[radius=10bp] (155,62) circle[radius=11bp];
+\node[anchor=west,text=ok] at (243,32) {Correct};
+\node[anchor=west,text=miss] at (243,62) {Wrong};
+\node[anchor=west] at (318,32) {First chain};
+\node[anchor=west] at (318,62) {Pool mean};
+\node[anchor=east,text=blue] at (473,32) {$1$};
+\node[anchor=east,text=blue] at (473,62) {$(1+0)/2=1/2$};
+\end{tikzpicture}
+\end{document}

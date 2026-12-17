@@ -25,7 +25,11 @@ def build():
         raise RuntimeError("Unresolved references. See build/main.log.")
     aux = (out / "main.aux").read_text(encoding="latin1")
     end = re.search(r"\\newlabel\{end:main\}\{\{[^}]*\}\{(\d+)\}", aux)
-    print("Last main page:", end.group(1) if end else "check manually")
+    if not end:
+        raise RuntimeError("Missing end of main text")
+    # Deferred floats may occupy an additional page after the end of the text.
+    floats = re.findall(r"\\newlabel\{(?:fig|tab):[^}]+\}\{\{[^}]*\}\{(\d+)\}", aux.split(r"\bibstyle")[0])
+    print("Last main page including floats:", max(map(int, [end.group(1), *floats])))
     shutil.copyfile(out / "main.pdf", ROOT / "CoRe.pdf")
     print("Wrote", ROOT / "CoRe.pdf")
 

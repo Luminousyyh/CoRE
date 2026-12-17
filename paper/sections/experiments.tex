@@ -1,7 +1,7 @@
 \section{Experiments}
 \label{sec:experiments}
 
-We test competition, training occupancy, and readout on Sudoku-Extreme, with Maze-Unique and Game-of-24 extensions. Each Sudoku run evaluates $2{,}048$ test puzzles with final-update exponential-moving-average weights and $16$ steps. K1 is the accuracy of a separately sampled single chain. In a pool of eight chains, chain-0 accuracy reads a prescribed chain, Q@8 selects the chain with the highest correctness score, and Any@8 uses labels to measure coverage; these are distinct measurements. Means weight runs equally; $\pm$ denotes sample SD. Experiments with different training configurations are reported separately and never pooled. Appendix~\ref{app:empirical} gives per-run values and protocols.
+We test competition, training occupancy, and readout on Sudoku-Extreme, with Maze-Unique and Game-of-24 extensions. The primary Sudoku protocol evaluates $2{,}048$ test puzzles with final-update exponential-moving-average weights and $16$ steps. K1 is the accuracy of a separately sampled single chain. In a pool of eight chains, chain-0 accuracy reads a prescribed chain, Q@8 selects the chain with the highest correctness score, and Any@8 uses labels to measure coverage; these are distinct measurements. Means weight runs equally; $\pm$ denotes sample SD. Experiments with different training configurations are reported separately and never pooled. Appendix~\ref{app:empirical} gives per-run values and protocols.
 
 \paragraph{Main results.} Table~\ref{tab:main} lists published single-trajectory values together with our own runs of TRM and CoRe on three tasks. Our two models are compared on the same test puzzles for a given Sudoku-Extreme seed and on the same $1{,}000$ mazes. With one chain, CoRe reaches $\BaseRefillRepeat\pm\BaseRefillRepeatSD\%$ on Sudoku-Extreme against $\oldTRMFirstKOne\pm\oldTRMFirstKOneSD\%$ for TRM, and $\MazeRefillMean\%$ against $\MazeTrmMean\%$ on Maze-Unique; selecting from eight chains raises CoRe to $\BaseRefillRepeatQEight\%$ and $\MazeQEightMean\%$. On Game-of-24 all accuracies are low, and the label-free verifier raises CoRe from $\GameCompactFirstOne\%$ to $\GameCompactVerifierEight\%$. Each Game-of-24 seed draws its own test split, so only run~0 of CoRe and the single TRM run share a test set: $\GameSeedZeroCoreFirst\%$ against $\GameSeedZeroTrmFirst\%$. The Sudoku-Extreme row comes from five runs, none of which degraded. Two other batches of the same configuration each contain one run whose accuracy fell late in training, and they reach $\BaseRefillPrelim\%$ (five preliminary runs) and $\MOneBWtaMean\%$ (three from-scratch competition runs); Table~\ref{tab:all-runs} lists all three.
 
@@ -39,12 +39,37 @@ The continuation control keeps solved slots running with probability $0.5$. Both
 \subsection{Reading a transient correct answer}
 \label{sec:readout-evidence}
 
+\paragraph{Which errors can timing repair?}
+On the preliminary validation traces, the best step shared by all puzzles loses $D=38$ puzzles on seed~3 and zero elsewhere (Figure~\ref{fig:terminal-oracle}). At step~16 the seed~3 loss rises to 55. With all eight chains, commit-x2 retains a solution on every puzzle ever solved and chooses incorrectly on nine of these. It solves 2,029 puzzles, recovering 53 and sacrificing seven relative to the terminal oracle. Even the worst three-chain subset solves 1,990. Four suffice to beat the best common step under every tie choice.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{When should the pool read?} On the same eight validation trajectories per puzzle, each chain can read at its own trigger or all can read when the first chain triggers. Counts show puzzles solved exclusively by one strategy. Both use the same score selector with index ties.}
+\label{tab:own}
+\small
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+&\multicolumn{2}{c}{First positive (x1)} &\multicolumn{2}{c}{Two positives (x2)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Seed & Own only & Shared only & Own only & Shared only \\
+\midrule
+0 & 101 & 2 & 4 & 6\\
+1 & 197 & 3 & 18 & 11\\
+2 & 118 & 0 & 1 & 2\\
+3 & 118 & 2 & 7 & 6\\
+4 & 206 & 1 & 9 & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The simpler first-positive rule (x1) beats x2 on each of the five runs when each chain keeps its own board. If all chains instead read when the first chain triggers, x2 beats x1 on all five. Allowing each chain its own time gains 99--205 puzzles for x1 but changes the count by only $-2$ to $+7$ for x2 (Table~\ref{tab:own}). Appendix~\ref{app:timing} reports all post-hoc comparisons. The validation traces motivated the rules and also serve to evaluate them.
+
 In a degraded preliminary run (seed~3), $96.50\%$ of chains reach a correct board within $32$ steps on $2{,}048$ validation puzzles with eight chains each. Over steps eight through sixteen, correct chains escape at $12.7\%$ per step versus at most $0.12\%$ in healthy runs. This post-hoc single-run diagnosis separates arrival from retention. The example in Figure~\ref{fig:readout-dynamics}, chosen by a rule fixed before plotting, commits while correct and then leaves. The five repeat runs with the same configuration did not degrade; implementation and computing environment changed together, leaving the cause unresolved.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_readout_dynamics.pdf}
-\caption{\textbf{Readout preserves a transient answer.} Degraded preliminary run (seed~3), validation puzzle~0. (a)~$32$ chains projected on two principal components that explain $43.3\%$ of the state variance; chain~0 is highlighted, with green circles for correct and orange squares for wrong steps. (b)~Boards of chain~0 at steps $1,3,7,16$; orange cells are wrong, gray cells are clues. (c)~Its correctness logit and (d)~share of wrong cells over the same steps; shading marks the correct steps $2$--$6$. Chain~0 commits at step~3 and first exits at step~7.}
+\caption{\textbf{Readout preserves a transient answer.} Degraded preliminary run (seed~3), validation puzzle~0. (a)~$32$ chains projected on two principal components that explain $43.3\%$ of the state variance; chain~0 is highlighted, with green circles for correct and orange squares for wrong steps. (b)~Boards of chain~0 at steps $1,3,7,16$; orange cells are wrong and gray cells are clues. The green board marks the retained solution. (c)~Its correctness logit and (d)~share of wrong cells over the same steps; shading marks the correct steps $2$--$6$. Chain~0 commits at step~3 and first exits at step~7.}
 \label{fig:readout-dynamics}
 \end{figure*}
 
@@ -55,11 +80,11 @@ In a degraded preliminary run (seed~3), $96.50\%$ of chains reach a correct boar
 \label{fig:cross-task}
 \end{figure*}
 
-The from-scratch winner-replay readouts show commit-x2 minus their own fixed chain~0 accuracy of $0.00$, $+5.37$, and $+34.28$ points (mean $+13.22\pm18.44$). Run~2 changes from $54.05\%$ to $88.33\%$ within its readout, not from its primary K1 value of $51.32\%$. Its primary Q@8 and Any@8 are $94.87\%$ and $97.17\%$: weak first-chain accuracy coexists with high coverage. The readouts lack per-puzzle joint records, so rescues and harms cannot be separated. All $16$ steps were computed; winner replay's $6.84\pm0.05$ mean read step is a depth proxy, not a speedup.
+The from-scratch winner-replay readouts show commit-x2 minus their own fixed chain~0 accuracy of $0.00$, $+5.37$, and $+34.28$ points (mean $+13.22\pm18.44$). Run~2 changes from $54.05\%$ to $88.33\%$ within its readout, not from its primary K1 value of $51.32\%$. Its primary Q@8 and Any@8 are $94.87\%$ and $97.17\%$: weak first-chain accuracy coexists with high coverage. These three later readouts lack per-puzzle joint records, so rescues and harms cannot be separated. All $16$ steps were computed; winner replay's $6.84\pm0.05$ mean read step is a depth proxy, not a speedup.
 
 \subsection{Maze and symbolic arithmetic}
 \label{sec:cross-task}
 
 Three Maze-Unique CoRe runs reach $62.53\pm10.00\%$ K1 versus $22.90\pm17.02\%$ for three TRM runs ($1{,}000$ mazes each); the models were trained in different computing environments. Q-selected accuracy is $\MazeQEightMean\%$ at $K=8$, where any-correct coverage is $\MazeAnyEightMean\%$; at $K=32$ the two are $\MazeQThirtyTwoMean\%$ and $\MazeAnyThirtyTwoMean\%$ (Figure~\ref{fig:cross-task}a). In these three runs, selection rather than coverage limits the pool. CoRe's same-rollout commitment gains are $+7.70$, $+1.10$, and $+0.20$ points.
 
-On Game-of-24, four episodic $K=16$ runs reach $9.47\pm2.33\%$ K1 first-candidate accuracy and $40.40\pm1.76\%$ Verifier@32. Checkpoints are validation-selected ($95$ puzzles) before testing ($409$ puzzles). The symbolic verifier needs no answer labels, unlike Sudoku Any@$K$. The single-run refill configuration is lower than its episodic counterpart at K1 ($6.36$ versus $11.98\%$) and Verifier@32 ($40.59$ versus $43.03\%$), giving no refill benefit in that comparison (Figure~\ref{fig:cross-task}).
+On Game-of-24, four episodic $K=16$ runs reach $9.47\pm2.33\%$ K1 first-candidate accuracy and $40.40\pm1.76\%$ Verifier@32. Checkpoints are validation-selected ($95$ puzzles) before testing ($409$ puzzles). The symbolic verifier needs no answer labels, unlike Sudoku Any@$K$. The single-run refill configuration is lower than its episodic counterpart at K1 ($6.36$ versus $11.98\%$) and Verifier@32 ($40.59$ versus $43.03\%$) (Figure~\ref{fig:cross-task}).

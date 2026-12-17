@@ -1,0 +1,116 @@
+% Generated table commands; input once, invoke where required.
+\newcommand{\AllRunsTable}{
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{\textbf{All Sudoku-Extreme runs under the test protocol of Table~\ref{tab:main} (\%).} Mean $\pm$ sample SD over runs. All CoRe rows train with winner replay; from-scratch runs train for $65{,}104$ updates, and fine-tuning adds $8{,}192$ refill updates without halt exploration to the episodic 8-chain runs. The three refill batches share one configuration and are not pooled; the repeat batch is the CoRe row of Table~\ref{tab:main}.}
+\label{tab:all-runs}
+\begin{tabular}{llcrrrr}
+\toprule
+Model & Training & Runs & $K=1$ & \multicolumn{2}{c}{Selected from pool} & Any correct \\
+\cmidrule(lr){5-6}\cmidrule(lr){7-7}
+ & & & & $K=8$ & $K=32$ & $K=32$ \\
+\midrule
+TRM (re-run) & Authors' recipe, $B{=}768$ & 5 & 67.72 $\pm$ 4.78 & --- & --- & --- \\
+CoRe & Episodic, 1 chain, $B{=}480$ & 5 & 74.03 $\pm$ 1.67 & 83.58 $\pm$ 2.29 & 88.19 $\pm$ 2.06 & 88.20 $\pm$ 2.07 \\
+CoRe & Episodic, 8 chains & 5 & 60.91 $\pm$ 9.03 & 91.52 $\pm$ 2.29 & 95.71 $\pm$ 1.64 & 98.65 $\pm$ 0.86 \\
+CoRe & Refill, 8 chains (preliminary) & 5 & 80.92 $\pm$ 17.13 & 94.10 $\pm$ 11.31 & 94.44 $\pm$ 10.69 & 99.94 $\pm$ 0.04 \\
+CoRe & Refill, 8 chains (repeat) & 5 & 88.54 $\pm$ 1.25 & 98.69 $\pm$ 0.66 & 98.34 $\pm$ 1.21 & 99.92 $\pm$ 0.07 \\
+CoRe & Refill, 8 chains (competition) & 3 & 74.66 $\pm$ 20.37 & 97.69 $\pm$ 2.48 & 98.68 $\pm$ 1.21 & 99.87 $\pm$ 0.11 \\
+CoRe & Episodic, then refill fine-tuning & 5 & 81.08 $\pm$ 5.62 & 98.58 $\pm$ 0.91 & 99.09 $\pm$ 0.66 & 99.90 $\pm$ 0.08 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+}
+\newcommand{\MainBaselineTable}{
+\begin{table*}[t]
+\centering
+\small
+\definecolor{CoReRow}{HTML}{E8F1F8}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{\textbf{Test accuracy on three reasoning tasks (\%).} Mean with sample SD over runs. Single reads one chain ($K=1$); Pool of 8 selects one of eight chains by the correctness score on Sudoku-Extreme and Maze-Unique and by a label-free symbolic verifier on Game-of-24. Rows with citations give published values; the Maze-Unique values of HRM and URM were obtained by \citet{huang2026eqr}. The other rows are our runs, described in Appendix~\ref{app:baselines}.}
+\label{tab:main}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Sudoku-Extreme} & \multicolumn{2}{c}{Maze-Unique} & \multicolumn{2}{c}{Game-of-24} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Model & Single & Pool of 8 & Single & Pool of 8 & Single & Pool of 8 \\
+\midrule
+HRM~\citep{wang2025hrm} & 55.0 & --- & 0.3 & --- & --- & --- \\
+URM~\citep{gao2025urm} & 77.6 & --- & 51.4 & --- & --- & --- \\
+EqR~\citep{huang2026eqr} & 86.4 & --- & \textbf{82.2} & --- & --- & --- \\
+GRAM~\citep{baek2026gram} & 86.6 & --- & --- & --- & --- & --- \\
+\midrule
+TRM & 67.72{\,\scriptsize\color{black!55}$\pm$4.78} & --- & 22.90{\,\scriptsize\color{black!55}$\pm$17.02} & --- & 5.87 & --- \\
+\rowcolor{CoReRow}
+CoRe (ours) & \textbf{88.54}{\,\scriptsize\color{black!55}$\pm$1.25} & \textbf{98.69}{\,\scriptsize\color{black!55}$\pm$0.66} & 62.53{\,\scriptsize\color{black!55}$\pm$10.00} & \textbf{69.30}{\,\scriptsize\color{black!55}$\pm$5.46} & \textbf{9.47}{\,\scriptsize\color{black!55}$\pm$2.33} & \textbf{27.51}{\,\scriptsize\color{black!55}$\pm$2.28} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+}
+\newcommand{\CompetitionTable}{
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Training-rule competition on Sudoku-Extreme: single-chain test accuracy ($K=1$, \%). Mean $\pm$ sample SD over runs. Fine-tuning continues five matched parent checkpoints; from-scratch training uses three independent runs per rule. The two experiments are not pooled.}
+\label{tab:competition}
+\begin{tabular}{llcr}
+\toprule
+Experiment & Training rule & $n$ & Accuracy \\
+\midrule
+Fine-tuning & Winner replay & 5 & 81.08 $\pm$ 5.62 \\
+Fine-tuning & Random chain & 5 & 45.44 $\pm$ 12.13 \\
+Fine-tuning & Mean loss & 5 & 63.10 $\pm$ 5.87 \\
+From scratch & Winner replay & 3 & 74.66 $\pm$ 20.37 \\
+From scratch & Random chain & 3 & 70.12 $\pm$ 2.00 \\
+From scratch & Mean loss & 3 & 69.29 $\pm$ 6.14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+}
+\newcommand{\MechanismControlsTable}{
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Sudoku occupancy controls (points; mean $\pm$ sample SD). Batching and loss reweighting continue five matched parents and compare independent $K=1$ test accuracy; reweighting multiplies the task and correctness losses by $n_t/B$. For 1-chain training the continuation row reports final minus best validation accuracy, with the prespecified criterion that each run stays above $-5$; for 8-chain training it reports test accuracy minus that of the uncontinued run, with the criterion that each run stays above $-1$. Both criteria fail. Baselines and treatments differ in implementation and computing environment, and exposure is not matched.}
+\label{tab:mechanism-controls}
+\begin{tabular}{lcr}
+\toprule
+Control & $n$ & Effect (points) \\
+\midrule
+Batching: refill vs.\ episodic & 5 & 18.48 $\pm$ 1.50 \\
+Loss reweighting by $n_t/B$ & 5 & 3.86 $\pm$ 2.30 \\
+Continuation, 1-chain training & 2 & $-$20.45 $\pm$ 4.58 \\
+Continuation, 8-chain training & 2 & $-$1.88 $\pm$ 0.52 \\
+\bottomrule
+\end{tabular}
+\end{table}
+}
+\newcommand{\ReadoutScratchTable}{
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Commitment readout of the from-scratch runs: chain-0 test accuracy (\%) read at step $16$ (fixed) or by commit-x2, the difference in points, and the mean read step. Both readings come from one evaluation pass; the primary $K=1$ and $K=8$ results come from other passes and are never subtracted from these values.}
+\label{tab:readout-scratch}
+\begin{tabular}{lcrrrr}
+\toprule
+Rule & Run & Fixed & Commit-x2 & $\Delta$ & Read step \\
+\midrule
+Winner replay & 0 & 87.89 & 87.89 & +0.00 & 6.81 \\
+Winner replay & 1 & 83.69 & 89.06 & +5.37 & 6.81 \\
+Winner replay & 2 & 54.05 & 88.33 & +34.28 & 6.90 \\
+Random chain & 0 & 67.97 & 67.87 & $-$0.10 & 8.07 \\
+Random chain & 1 & 71.83 & 71.83 & +0.00 & 7.45 \\
+Random chain & 2 & 69.19 & 69.04 & $-$0.15 & 7.67 \\
+Mean loss & 0 & 65.28 & 63.09 & $-$2.20 & 7.41 \\
+Mean loss & 1 & 76.81 & 76.81 & +0.00 & 6.88 \\
+Mean loss & 2 & 67.24 & 66.60 & $-$0.63 & 7.55 \\
+\bottomrule
+\end{tabular}
+\end{table}
+}

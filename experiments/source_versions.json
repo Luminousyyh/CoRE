@@ -1,0 +1,61 @@
+{
+  "crrm_lab/backbone.py": {
+    "sha256": "fbf86948009f3db1a4c1a651e9a34e593b22a5a4331a1af958ce93305990d8b4",
+    "matches_v6_manifest": true
+  },
+  "crrm_lab/models.py": {
+    "sha256": "f694e91ff46b6bd30d8584fc73373acd14dccd1e5bd1b9fd36ec9bd3ca8162e6",
+    "matches_v6_manifest": true
+  },
+  "crrm_lab/refill.py": {
+    "sha256": "2d9ea72fdfbf180f63c5ec427719bae21f43a7ae873df6787f7bfb4510c383fb",
+    "matches_v6_manifest": true
+  },
+  "crrm_lab/readout.py": {
+    "sha256": "4a60ae0c5f910cb570b590ae84643d3375b8a175115418348446aadedbe7187a",
+    "matches_v6_manifest": true
+  },
+  "crrm_lab/scoring.py": {
+    "sha256": "32369857e2b0e6965ee7550c59eb3971320687dade84eaabb7aee60be6b544f5",
+    "matches_v6_manifest": true
+  },
+  "crrm_lab/specs.py": {
+    "sha256": "6eeb6bd21593d76ad3c7caf57d1447836404ad1eb882b63120744a7ae61b02dd",
+    "matches_v6_manifest": true
+  },
+  "crrm_lab/trm_ckpt.py": {
+    "sha256": "a2c47adb13b6a4d850381401531990db1c2b0701b012223798022fe0b5a974fc",
+    "matches_v6_manifest": true
+  },
+  "third_party/TinyRecursiveModels/LICENSE": {
+    "sha256": "a17df02e2c90fbbb4b2fc0f0262ae429ef9c628c45ee434499fd9aeb987735a4"
+  },
+  "third_party/TinyRecursiveModels/models/common.py": {
+    "sha256": "6aaff2b0cee33073739586e4b416b030d338ab4b9ffb5261b2db14414dc3112b"
+  },
+  "third_party/TinyRecursiveModels/models/layers.py": {
+    "sha256": "3d3c635eae200854982bd13fd6998a28fa7a7a9987084f3e47586e73add98099"
+  },
+  "third_party/TinyRecursiveModels/models/sparse_embedding.py": {
+    "sha256": "54aec93a6f4a296b6081314a62522ca9e8e3e4ba4e83c168bf64b22befd4949f"
+  },
+  "third_party/TinyRecursiveModels/models/recursive_reasoning/trm.py": {
+    "sha256": "05d37524062ac6b7d958dbd7a173f3f7c99eaaa0b60cf78c57638a82ad185b46"
+  },
+  "historical/train.py": {
+    "v6": "c78db6b1c24ca2b51a4970b78088eb943c562d637bd28b53a41f9ae3a057af6d",
+    "earlier_checkout": "5df1474b2bb6b2ee66d2a9f39f1fe955d83f4e61ffc9467ff8d2a808247f728a"
+  },
+  "historical/models.py": {
+    "v6": "f694e91ff46b6bd30d8584fc73373acd14dccd1e5bd1b9fd36ec9bd3ca8162e6",
+    "earlier_checkout": "f9fd26e428d565b38bd6c1f5bf99c67443240965c3c527878eed3c53abb56a0b"
+  },
+  "historical/refill.py": {
+    "v6": "2d9ea72fdfbf180f63c5ec427719bae21f43a7ae873df6787f7bfb4510c383fb",
+    "earlier_checkout": "b21058b9955744bfde07913f4f4adbcec79020f638b28af8058fecf4169819b5"
+  },
+  "historical/evaluate.py": {
+    "v6": "1ecd18a7d873297d9059a6d1dad354496e5b94c93b71a556db4528ee80baa771",
+    "earlier_checkout": "1ecd18a7d873297d9059a6d1dad354496e5b94c93b71a556db4528ee80baa771"
+  }
+}

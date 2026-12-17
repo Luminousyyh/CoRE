@@ -1,0 +1,290 @@
+\section{Full Theoretical Statements}\label{app:full-theory}
+The following statements give the complete mathematics; only headings, cross-references and occasional wording are adapted. The two mechanism hypotheses and the empirical numbers quoted alongside them refer to the preliminary runs described in Appendix~\ref{app:empirical}; they do not replace the competition results in the main text.
+
+\label{full:sec:theory}
+
+Evaluation runs a pool of chains for a fixed horizon (Eq.~\eqref{eq:metrics}). Training differs in two ways: the parameters change after every step, and a halting rule decides how long each example is trained. We ask what a pool is as a dynamical object (\S\ref{full:sec:th-rds}), what winner-take-all optimizes (\S\ref{full:sec:th-wta}), which rows and steps an update sees (\S\ref{full:sec:th-occ}), how halting couples the data to the model (\S\ref{full:sec:th-halt}), and how coverage, depth and breadth trade off (\S\ref{full:sec:th-cover}). Statements about training concern the \emph{composition} of the rows an update averages over and the raw gradient before the optimizer; none is a convergence claim, and two hypotheses are labelled as unproved. Proofs and supplementary statements are in Appendix~\ref{full:app:proofs}; Appendix~\ref{app:checks} gives synthetic numerical checks, which do not establish the assumptions for a trained network.
+
+\begin{assumption}[Frozen parameters]\label{full:as:frozen}
+Parameters $\theta$ are fixed throughout each process considered, including the infinite stream used for occupation limits. Fresh examples are i.i.d.; initial states and Gaussian noises are parameter-free independent draws, and different rows evolve independently. Within a row, halting may depend on the entire pool history. The veto coin and minimum step are redrawn independently at each step and are independent of the base halt decision. Each residency is a stopping time $1\le T\le\Tmax$. Per-residency sums of the statistics used below are integrable. Locally differentiated losses have an integrable Lipschitz envelope and are almost surely differentiable, with unique winners almost surely. Differentiation holds all sampled carries, detached prefixes, labels and sampling laws fixed.
+\end{assumption}
+
+\subsection{Chains are a random dynamical system}
+\label{full:sec:th-rds}
+
+Fix a labelled input $(x,y)$ and parameters $\theta$, suppressing $y$ in the notation. A chain is the recursion $s_t=\Phi_\theta(s_{t-1},x,\xi_t)$ driven by i.i.d.\ Gaussian noise, a random dynamical system \citep{arnold1998rds}; a pool is $K$ independent copies. Let $m_x(s)$ be the decoding margin (the smallest gap between the logit of the true token and the best other logit over the valid positions). Write $C_t$ for exact decoded correctness and $p_x(t)=\Pr(C_t=1\mid x)$. For margin-based statements we assume no decoding ties at sampled states, so $C_t=\mathbf 1\{m_x(s_t)>0\}$.
+
+\begin{proposition}[Trapping and flux]\label{full:prop:rds}
+(i)~If $\epsilon>0$ and the block $f_\theta$ is continuous, there is a compact set $\mathcal K_x$, independent of the noise matrices $W$ with all other parameters fixed, with $\Phi_\theta(s,x,\xi)\in\mathcal K_x$ for all $s,\xi$. The kernel is Feller and has an invariant law $\pi_x$.
+(ii)~Let $u_t$ ($d_t$) indicate that a chain turns correct (wrong) between steps $t$ and $t+1$, and $E_T=\mathbf 1\{\exists t\le T:C_t=1\}$. Then $C_T-C_1=\sum_{t<T}(u_t-d_t)$ and $0\le E_T-C_T\le\sum_{t<T}d_t$.
+\end{proposition}
+
+Part~(i) uses only the RMS normalization of Eq.~\eqref{eq:noise}: the perturbed state has bounded norm whatever $W$ is, so the noise cannot make the recursion diverge \citep{arnold1998rds,meyn2009markov}. Mean-square contraction gives a unique invariant law and geometric convergence in Wasserstein distance \citep{diaconis1999}. Correctness also converges if the stationary law gives no mass to the decision boundary; a geometric accuracy rate requires quantitative control of mass near that boundary (Proposition~\ref{full:prop:rds-contract}). Stationarity concerns the final-state law, and does not preclude new visits to correct states along a trajectory. These conditions are not verified for the trained network, so they do not settle its depth--breadth trade-off \citep{huang2026eqr,baek2026gram}. Part~(ii) separates the net gain $C_T-C_1$ from the gross churn that stochastic chains keep producing, and bounds the discrepancy between ``correct at $T$'' and ``ever correct by $T$'' by down-crossings; near absorption makes them close, not identical. Section~\ref{sec:readout-evidence} measures both.
+
+\subsection{Winner-take-all is optimism over noise paths}
+\label{full:sec:th-wta}
+
+Fix an input and a reference parameter value. Generate incoming carries and the first $R-1$ cycles at that reference value, and hold them fixed while differentiating the last cycle and readout. Write $\ell(\theta;\omega)$ for this local surrogate, where $\theta$ varies only in the recorded last cycle, input encoding and readout, and $\omega$ collects the parameter-free randomness used to generate a candidate. Thus $W$ receives a reparameterization gradient through the recorded noise injection only. An i.i.d. candidate law below means either a common fixed carry or i.i.d. carries from a frozen reference law; it is not a survival-conditioned training pool.
+
+\begin{proposition}[What winner-take-all optimizes]\label{full:prop:wta-objective}
+Let $F_\theta$ and $q_\theta$ be the distribution and quantile function of the local loss $\ell(\theta;\omega)$, and take $K$ i.i.d.\ candidates with $J=\argmin_k\ell(\theta;\omega_k)$.
+(i)~At the reference parameters, exact replay with unchanged parameters, incoming carries and random inputs returns $\nabla_\theta\min_k\ell(\theta;\omega_k)$, the gradient of the winning local branch. This samplewise identity assumes identical reconstructed prefixes and forward computations; it does not require independence. Finite precision replay is a numerical approximation to this identity when the reconstructed states differ.
+(ii)~Its expectation is the gradient of
+\begin{equation}
+\setlength{\jot}{4pt}
+\begin{aligned}
+R_K(\theta)&=\E\min_{k\le K}\ell(\theta;\omega_k)\\
+&=\int_0^1q_\theta(u)\,K(1-u)^{K-1}\,du,
+\end{aligned}
+\label{full:eq:spectral}
+\end{equation}
+and the noise path of the winner has density $K\,(1-F_\theta(\ell(\theta;\omega)))^{K-1}$ with respect to the prior.
+(iii)~Let $a_k=m\,\ell(\theta;\omega_k)$ for $m\ge1$ valid tokens, $\hat p_K=K^{-1}\sum_ke^{-a_k}$, $w=\mathrm{softmax}(-a)$ and $p^{\rm loc}=\E e^{-a_1}$. Then $\min_ka_k\le-\log\hat p_K\le\min_ka_k+\log K$,
+\begin{equation}
+\setlength{\jot}{4pt}
+\begin{aligned}
+\E[-\log\hat p_K]&\ge-\log p^{\rm loc},\\
+\E[-\log\hat p_K]&\le mR_K+\log K.
+\end{aligned}
+\label{full:eq:iwae}
+\end{equation}
+$\nabla(-\log\hat p_K)=\sum_kw_k\nabla a_k$ and $\|w-e_J\|_1\le2(K-1)e^{-\gamma}$, with $\gamma=a_{(2)}-a_{(1)}$ the gap between the two lowest total losses $a_k=m\,\ell(\theta;\omega_k)$ for $K\ge2$ (for $K=1$ the weights coincide). Equivalently, for the per-token gap $\gamma_\ell=\gamma/m$, the exponent is $-m\gamma_\ell$.
+\end{proposition}
+
+Under the frozen i.i.d.\ law in~(ii), replay is an \emph{unbiased} stochastic gradient of the local $R_K$, a functional of the loss distribution over noise paths with the decreasing spectrum $K(1-u)^{K-1}$; $K$ is part of the objective and not only the variance of its estimator. In the loss convention, spectral functionals with \emph{increasing} spectra give coherent risk measures of \citet{acerbi2002}; this one is their optimistic mirror image, and sampling the winner is truncation selection \citep{beyer2002es}. It is the multiple-choice-learning update \citep{guzmanrivera2012,lee2016mcl}, in which each hypothesis specializes where it wins \citep{rupprecht2017multiple,letzelter2024wta}; here the hypotheses are noise paths of one network. Part~(iii) is the probabilistic reading: Eq.~\eqref{full:eq:iwae} is the multi-sample bound of importance-weighted training \citep{burda2015iwae} with the prior as proposal, and $w$ defines importance resampling for the local likelihood $e^{-a}$. The winner is its highest-weight sampled candidate; choosing it is neither posterior sampling nor exact maximum-a-posteriori inference in continuous path space. GRAM learns this posterior with an amortized encoder and an ELBO \citep{baek2026gram}; \core{} replaces the encoder by a label-based assignment among prior samples. With $m=81$ and per-token gap $\gamma_\ell\ge0.1$ (total gap $\gamma\ge8.1$), $w$ is within $0.005$ of one-hot for $K=8$. Conditioning on row survival can couple the chains, invalidating the i.i.d.\ spectral and winner-density formulas; the samplewise local-gradient identity still applies under exact replay. The update used in training differentiates only the recorded last cycle (including its input encoding and noise parameters) and readout; it does not differentiate the detached prefix, the winning index or the row-level halt decision. With parameters changing after each update, this is not an unbiased gradient claim for a single fixed online-training objective. A numerical replay discrepancy alone gives no gradient-error bound without additional smoothness and branch-consistency control.
+
+\subsection{The batching policy is an occupation measure}
+\label{full:sec:th-occ}
+
+Both policies of Definition~\ref{def:batching} run the same kernel, so what they train depends on the update weights and on the surviving state histories at each $(x,t)$. Write $T^\beta$, $\surv^\beta_x(t)$, $\bar\surv^\beta(t)$ for the halting time and survival under the halting rule of policy $\beta$ (episodic: the base rule; refill: the base rule with TRM's veto).
+
+\begin{theorem}[Occupation measure]\label{full:thm:occupation}
+Under Assumption~\ref{full:as:frozen}, let $\varphi_t$ be an integrable per-row statistic at supervision step $t$ (a replay gradient, a Q gradient, a loss, a correctness indicator) and $\hat\varphi_u$ its average over the rows of update $u$. Almost surely,
+\begin{equation}
+\setlength{\jot}{4pt}
+\begin{aligned}
+\lim_{U\to\infty}\frac{1}{U}\sum_{u\le U}\hat\varphi_u
+&=\sum_{t=1}^{\Tmax}w^\beta_t\,
+  \E[\varphi_t\mid T^\beta\ge t].
+\end{aligned}
+\label{full:eq:occupation}
+\end{equation}
+\begin{equation}
+\setlength{\jot}{4pt}
+\begin{aligned}
+w^\rf_t&=\frac{\bar\surv^\rf(t)}{\E[T^\rf]},\\
+w^\ep_t&=\frac{\pi_B(t)}{\E[\tau]},\\
+\pi_B(t)&=1-(1-\bar\surv^\ep(t))^B,\\
+\E[\tau]&=\textstyle\sum_{t}\pi_B(t),
+\end{aligned}
+\label{full:eq:weights}
+\end{equation}
+where $\tau=\max_{i\le B}T^\ep_i$ is the episode length. Moreover: (i)~the occupation of a refill slot is $\occ^\rf(x,t)=p(x)\surv^\rf_x(t)/\E[T^\rf]$ and that of an episodic row is $\occ^\ep(x,t)=p(x)\surv^\ep_x(t)\,c_B(\bar\surv^\ep(t))/\E[\tau]$ with $c_B(s)=\sum_{j<B}(1-s)^j$; (ii)~fresh examples per update: $B/\E[T^\rf]$ versus $B/\E[\tau]$; (iii)~rows per update: $B$ versus $B\,\E[T^\ep]/\E[\tau]$; (iv)~if $T\equiv\Tmax$ the two policies coincide.
+\end{theorem}
+
+The proof is renewal--reward for a refill slot and for an episode (Appendix~\ref{full:app:proofs}).
+
+\begin{corollary}[Ordering and objective]\label{full:cor:order}
+(a)~If both policies share one halting law, $w^\ep_t/w^\rf_t=\frac{\E[T]}{\E[\tau]}c_B(\bar\surv(t))$ is nondecreasing on the common positive support, so $\sum_{t\ge t_0}w^\ep_t\ge\sum_{t\ge t_0}w^\rf_t$ for every $t_0$. With the veto ($\varepsilon>0$) no ordering follows: a head that requests a halt at every reached nonterminal step gives $\sum_{t\ge2}w^\ep_t=0<1-1/\E_\varepsilon[T]=\sum_{t\ge2}w^\rf_t$.
+(b)~Under exact replay, for the stated task and Q losses, the frozen-process long-run mean raw gradient of policy $\beta$ is $\nabla_{\theta'}\mathcal L_\beta(\theta';\theta)|_{\theta'=\theta}$ with
+\begin{equation}
+\setlength{\jot}{4pt}
+\begin{aligned}
+\mathcal L_\beta(\theta';\theta)
+&=\sum_tw^\beta_t\,
+  \E_\theta[\Psi_t(\theta';\theta)\mid T^\beta\ge t],\\
+\Psi_t(\theta';\theta)
+&=\min_k\ell^{\rm loc}_{t,k}(\theta';\theta)
+  +L_{Q,t}(\theta';\theta),
+\end{aligned}
+\label{full:eq:objective}
+\end{equation}
+where $L_{Q,t}$ is the mean all-candidate Q loss with states and correctness labels fixed at $\theta$. Both policies differentiate the same form of integrand $\Psi_t$; they differ in the weights $w^\beta_t$ and, when the halting rules differ, in the survival-conditioned law of the expectation, which is held at the reference $\theta$ (a semi-gradient). No derivative of the survival law, occupation weights, detached prefix, or target labels is included. A finite precision replay discrepancy also makes this gradient identification approximate.
+\end{corollary}
+
+At a common halting law, episodic batching, which spends one update on every step index however few rows remain, puts more weight on late steps than slot refill, at the price of updates that average over few rows; for the two trained runs the halting laws differ, so we report the measured number of active rows per update and the resulting per-row weight ratio (Section~\ref{sec:occupancy-evidence}) and do not claim the ordering for them. The frozen-law reading of Eq.~\eqref{full:eq:objective} is analogous to semi-gradients in temporal-difference learning \citep{tsitsiklis1997td} and performative prediction \citep{perdomo2020performative}; we claim no convergence and no statement about the step size of AdamATan2.
+
+\subsection{Halting couples the training data to the model}
+\label{full:sec:th-halt}
+
+Under refill the number of updates a step receives is proportional to the survival $\bar\surv(t)$, which is shaped by the correctness head that the model trains itself. The reference TRM rule redraws a veto coin and a minimum step $M\sim\mathrm{Unif}\{2,\dots,\Tmax\}$ at every step, so a halt is vetoed with probability $v_\varepsilon(t)=\varepsilon(\Tmax-t)/(\Tmax-1)$.
+
+\begin{theorem}[Depth floor and exposure]\label{full:thm:floor}
+For every base halting policy with the stated veto and every $1\le t<\Tmax$, $\Pr(T\ge t+1\mid T\ge t,\mathcal F_t)\ge v_\varepsilon(t)$, where $\mathcal F_t$ includes the base decision but precedes the current veto draws. Hence
+(i)~$\surv_x(t)\ge\surv_\varepsilon(t):=\prod_{s<t}v_\varepsilon(s)$ and $\E[T]\ge\E_\varepsilon[T]:=\sum_t\surv_\varepsilon(t)$;
+(ii)~for every depth threshold $d$,
+\begin{equation}
+\occ^\rf(t\ge d)
+\ge \frac{\sum_{t=d}^{\Tmax}\surv_\varepsilon(t)}
+              {\E_\varepsilon[T]};
+\label{full:eq:floor-all-depths}
+\end{equation}
+in particular the $d=2$ bound is $1-1/\E_\varepsilon[T]$. Always requesting a halt attains all these bounds. For $0<\varepsilon<1$, equality at any $2\le d\le\Tmax$ requires requesting a halt almost surely at every reached nonterminal step;
+(iii)~start with fresh slots and count entries when first processed. If at least one residency has completed, its sample mean $\bar T_U$ satisfies $|BU-F_U\bar T_U|\le B\Tmax$. For episodic batching, if at least one episode has completed, $|BU-F_U\bar\tau_U|\le B\Tmax$, where $\bar\tau_U$ is the mean completed episode length.
+\end{theorem}
+
+For $\Tmax=16$, $\varepsilon=0.1$, the exact floor has $\E_\varepsilon[T]\simeq\thFloorET$. The lower bounds in Eq.~\eqref{full:eq:floor-all-depths} are approximately $\thFloorNuTwo$ at $d=2$ and $\thFloorNuThree$ at $d=3$; the inequalities use the exact sums, before rounding. Holding both the exploration coin and $M$ fixed for an entire residency would instead give $\E[T]\ge\thStickyET$. The $K=1$ run that collapses ends at mean residency $B/(\text{fresh rows per update})=\expCoReOneResidency$ ($\expCoReOneResidencyLo$--$\expCoReOneResidencyHi$ over the five seeds), within $\expCoReOneFloorGapPct\%$ of the floor, while the $K=8$ model keeps $\expCoReResidency$ (Section~\ref{sec:occupancy-evidence}).
+
+\begin{proposition}[Self-confirming early halting]\label{full:prop:selfconfirm}
+For $K=\Ktr$ and $t<\Tmax$ with positive survival, let $J$ be the winner at step $t$, $b_t=\E[\frac1K\sum_k\mathrm{BCE}(q_{t,k},C_{t,k})\mid T\ge t]$ and $p_t=\Pr(C_{t,J}=1\mid T\ge t)$. Then $\Pr(C_{t,J}=1,q_{t,J}\le0\mid T\ge t)\le\Ktr b_t/\log2$, so
+\begin{equation}
+\setlength{\jot}{4pt}
+\begin{aligned}
+\Pr(\text{halt at }t\mid T\ge t)
+&\ge (1-v_\varepsilon(t))\\
+&\quad\times\bigl(p_t-\Ktr b_t/\log2\bigr),
+\end{aligned}
+\label{full:eq:selfconfirm}
+\end{equation}
+and $\E[T]\le\sum_t\prod_{s<t}\bigl[1-(1-v_\varepsilon(s))(p_s-\Ktr b_s/\log2)_+\bigr]$. Under refill $b_1\le\E[T]\,\bar L_Q$ for the long-run Q loss $\bar L_Q$.
+\end{proposition}
+
+By Eq.~\eqref{full:eq:selfconfirm}, if $(p_t-\Ktr b_t/\log2)_+$ approaches one at every reachable nonterminal step, the upper bound approaches $\E_\varepsilon[T]$ and matches the floor. High first-step correctness alone does not ensure this: rare survivors may remain until the cap. The result bounds residency, not generalization.
+
+\begin{hypothesis}[Memorization under floor occupation]\label{full:hyp:collapse}
+For a frozen model sampling with replacement from $N$ puzzles, almost surely $\lim_{U\to\infty}F_U/(NU)=B/(N\E[T])\le B/(N\E_\varepsilon[T])$. This is a long-run exposure rate, not a finite-run bound on passes; at the floor, deep steps receive very small occupation weight. We hypothesize that the extra passes cause memorization and the starved deep steps cause the validation collapse of the $K=1$ refill run; the two move together in our runs, and the frozen occupation calculation does not establish either causal link, even with i.i.d.\ draws from a finite training set.
+\end{hypothesis}
+
+\begin{hypothesis}[Why $K=8$ does not collapse]\label{full:hyp:k8}
+The naive argument runs the other way (the best of eight chains is correct at step~1 more often and should halt earlier). What we measured is that $K=8$ stays far above the floor: the mean residency at the end is $\expCoReResidencyLo$--$\expCoReResidencyHi$ over the five runs from scratch ($\expCoReSThreeResidency$ for the degraded run) and $\expFtRefillAllResidencyLo$--$\expFtRefillAllResidencyHi$ in the ten refill fine-tunes, against $\thFloorET$ for the floor and $\expCoReOneResidency$ for the collapsed $K=1$ run. The pool, the batch size ($\expCoReB$ versus $\expCoReOneB$) and the passes ($\expCoRePasses$ versus $\expCoReOnePasses$) are all confounded with $K$, and we cannot say which prevents the collapse.
+\end{hypothesis}
+
+\subsection{Coverage, depth and breadth}
+\label{full:sec:th-cover}
+
+Let $p_x=\Pr(C=1\mid x)$ be the success probability of one chain at the final step and $G(u)=\Pr(p_x\le u)$ the distribution of difficulty. Chains are conditionally i.i.d.\ given $x$, so $c\mid x\sim\mathrm{Bin}(K,p_x)$.
+
+\begin{proposition}[Coverage and reliability]\label{full:prop:pool}
+(i)~$\Single=\E p_x$ and $1-\Anyat{K}=\E(1-p_x)^K$.
+(ii)~\emph{Tail.} If $G(u)=u^aL(u)$ as $u\downarrow0$ for some $a>0$ and slowly varying $L$, then
+\begin{equation}
+\setlength{\jot}{4pt}
+\begin{aligned}
+1-\Anyat{K}&\sim\Gamma(a+1)\,L(1/K)\,K^{-a},\\
+&\qquad K\to\infty.
+\end{aligned}
+\label{full:eq:tail}
+\end{equation}
+If $G(0)=\pi_0>0$, $1-\Anyat{K}\downarrow\pi_0$. For $p_x\sim\mathrm{Beta}(a,b)$, $1-\Anyat{K}=B(a,b+K)/B(a,b)\sim\frac{\Gamma(a+b)}{\Gamma(b)}K^{-a}$.
+(iii)~For a fixed number $m\ge1$ of scored tokens, $1-\Anyat{K}\le\min\{1,m\E_xR_K(x)/\log2\}$, where $R_K(x)$ is the expected minimum final-step loss of a fresh evaluation pool conditional on $x$. This is informative only if $\E_xR_K(x)<\log2/m$; $\Pr(c=K)\le\Single$, so at least a fraction $\Anyat{K}-\Single$ of the puzzles has a partially correct pool; and a lower mean minimum loss does not imply a higher $\Single$.
+\end{proposition}
+
+Eq.~\eqref{full:eq:tail} applies classical regular variation to repeated sampling \citep{bingham1987regular}; the difficulty-mixture explanation of power laws is already established by \citet{schaeffer2025powerlaws}, following repeated-sampling evaluations \citep{brown2024monkeys,chen2021codex}. We do not claim this mechanism as new. Under the stated lower-tail assumption the asymptotic log--log exponent is $-a$, with a slowly varying correction. If $L(u)\to c\in(0,\infty)$, the pool size required for failure at most $\eta$ is asymptotic to $(\Gamma(a+1)c/\eta)^{1/a}$ as $\eta\downarrow0$. For $p_{\min,N}=\min_{i\le N}p_i$ from $N$ i.i.d.\ puzzles, $\Pr(N^{1/a}p_{\min,N}>z)\to e^{-cz^a}$ for $z\ge0$; this specifies a distributional scale. General slowly varying $L$ changes these scales \citep{dehaan2006evt,bingham1987regular}. A fixed finite benchmark instead approaches its unsolvable fraction exponentially whenever its smallest positive success probability is bounded away from zero.
+
+Depth is a second axis. Let $\tau_x$ be the first step at which a chain is correct and first suppose the correct set is absorbing. Section~\ref{sec:readout-evidence} measures departures from this assumption; Proposition~\ref{full:prop:pool-flux} bounds their effect on pool coverage.
+
+\begin{proposition}[Depth--breadth exchange]\label{full:prop:exchange}
+Assume an absorbing correct set, conditionally i.i.d.\ chains and $\Pr(\tau_x>t\mid x)=\exp(-\lambda_xg(t))$ with a finite nonnegative puzzle-specific rate $\lambda_x$ and a common nondecreasing time change $g$, $g(0)=0$, $g(\Tmax)=1$. Let $\psi(s)=\E_xe^{-s\lambda_x}$. Then:
+(i)~$1-\Anyat{K}(T)=\psi(K\,g(T))$: coverage depends on $(K,T)$ only through the effective number of chains $K\,g(T)$, and $\psi$ is completely monotone on $(0,\infty)$ and continuous at zero. Derivatives at zero require the corresponding moments of $\lambda_x$.
+(ii)~In the continuous allocation relaxation $K=N/T$, with $N\ge\Tmax$, the failure rate is $\psi(Ng(T)/T)$. If $\Pr(\lambda_x>0)>0$, an optimal depth maximizes $g(T)/T$: $T^*=1$ is optimal for concave $g$, $T^*=\Tmax$ for convex $g$, and $g'(T^*)=g(T^*)/T^*$ at an interior differentiable optimum. With integer chains and budget at most $N$, instead maximize $\lfloor N/T\rfloor g(T)$ over integer $1\le T\le\min\{N,\Tmax\}$; the optimizer can depend on $N$.
+(iii)~If $\psi(s)\sim Cs^{-a}$ and $g(T)>0$, then as $K\to\infty$, $1-\Anyat{K}(T)\sim C\,(K\,g(T))^{-a}$.
+(iv)~If $g$ has equal increments on $\{t_0,\dots,\Tmax\}$, the pooled first-hit hazard is nonincreasing across those increments, although every puzzle has a constant discrete hazard $1-e^{-\lambda_x\Delta g}$. This first-hit survival is distinct from training residency survival.
+\end{proposition}
+
+The stationarity condition in~(ii) resembles the marginal value condition in foraging \citep{charnov1976} and restart allocation \citep{luby1993las,evans2020resetting}. It is a fixed-depth allocation calculation; it does not establish an adaptive stopping rule. Part~(iv) is a warning: a decreasing pooled hazard follows from heterogeneity alone, since survivors are selected for small $\lambda_x$, so it is not a property of a chain. Without absorption, (i)--(iii) describe first-hit coverage $A_{\rm ever}(K,T)$ instead of final-step coverage; Proposition~\ref{full:prop:pool-flux} gives the exact final-step correction. For $\Pr(\lambda_x>0)>0$, $\psi$ is strictly decreasing on $[0,\infty)$, so the population equation $\psi(\kappa)=1-\Anyat{K}(T)$ has the unique solution $\kappa=K g(T)$. When all rates vanish, every nonnegative $\kappa$ solves it and coverage cannot identify $g$. The diagnostic in Appendix~\ref{app:dynamics} estimates this inverse by interpolating a finite grid. Its estimates of $\kappa/K$ can vary across $K$ even with exact population probabilities. For example, with $\lambda_x=1$, $g(t)=t/16$ and $T=12$, logarithmic interpolation of the exact integer-width curve gives $\sqrt{2}/2$ at $K=2$ and $3/4$ at $K=4$.
+
+Finally, $\Qat{K}=\Anyat{K}-G_{\rm info}-\mathcal R_Q$ (Proposition~\ref{full:prop:selector}). The nonnegative information gap is relative to a specified observation sigma-field $\mathcal I$, while $\mathcal R_Q\le\min\{1,\sqrt{2K\Delta}\}$ uses excess log-loss on that same evaluation law \citep{gneiting2007}. If $\mathcal I$ includes the input and decoded boards and a sound verifier determines correctness, then $G_{\rm info}=0$. This full-information benchmark makes the oracle--Q gap ranking regret, but does not show that the implemented head, which reads a detached prefix, can remove it. With scores alone as $\mathcal I$, an information gap may remain; training BCE is not automatically the evaluation $\Delta$.
+
+\subsection{Local linearization near a joint fixed point}
+\label{full:sec:th-lin}
+
+The margin and trapping statements above are one-step and global. A complementary, strictly local question asks what the deterministic skeleton $\xi=0$ does near a joint fixed point $s^\star$ with $\Phi_\theta(s^\star,x,0)=s^\star$. This subsection is conditional throughout: every statement assumes the regularity it states, none of the assumptions is verified for the trained network, and the counterexamples below show that two tempting global readings --- ``RMS normalization bounds the state, hence the solution is stable'' and ``the Jacobian at a fixed point has spectral radius below one'' --- are both false for the bare injection channel. Contraction analysis and its descendants provide exactly this kind of conditional local certificate for nonlinear and recurrent systems \citep{lohmiller1998contraction,revay2024recurrent}; what follows is the inventory of what would have to be checked.
+
+\begin{assumption}[Local regularity]\label{full:as:lin}
+$\Phi_\theta(\cdot,x,\cdot)$ is $C^2$ on a neighbourhood $U$ of $s^\star$ times a neighbourhood $V$ of $\xi=0$, with second partial derivatives bounded in operator norm by $C_2$; the noises $\xi_t$ are i.i.d., mean zero, covariance $\Sigma_\xi\succeq0$, with $\E\|\xi\|^4<\infty$. Define the full-map derivatives $A:=\partial_s\Phi_\theta(s^\star,x,0)$ and $B:=\partial_\xi\Phi_\theta(s^\star,x,0)$. Stability is an additional condition only where stated below.
+\end{assumption}
+
+Write $\delta_t=s_t-s^\star$ and $\xi_t=\varsigma\eta_t$, where $\varsigma\ge0$ scales the noise and $\eta_t$ has a fixed mean-zero law. The implementation uses untruncated Gaussian $\eta_t$ at $\varsigma=1$; its support is unbounded. A Taylor bound on $U\times V$ applies only when the line segment from $(s^\star,0)$ to $(s^\star+\delta_t,\xi_{t+1})$ stays in that domain. Neither unit amplitude nor finite fourth moments guarantee this event. A model with $\|\xi_t\|\le b$ is a separate bounded-noise model, not the Gaussian process used in training.
+
+For the bare injection $N(z,\xi)=\mathrm{RMS}_\epsilon(z+\xi\odot(zW))$, write column Jacobians with $zW$ interpreted in the row-vector convention of Eq.~\eqref{eq:noise}. Before normalization, $\partial_z v=I+\mathrm{diag}(\xi)W^\top$ and $\partial_\xi v=\mathrm{diag}(zW)$. The RMS Jacobian is
+\begin{equation}
+\setlength{\jot}{4pt}
+\begin{aligned}
+J_\epsilon(v)&=\frac{1}{\sqrt{m+\epsilon}}
+  \Bigl(I-\frac{vv^\top}{d(m+\epsilon)}\Bigr),
+\qquad m=\tfrac1d\|v\|^2.
+\end{aligned}
+\label{full:eq:rms-jac}
+\end{equation}
+Thus $A_{\rm inj}=\partial_zN(z,0)=J_\epsilon(z)$ and $B_{\rm inj}=\partial_\xi N(z,0)=A_{\rm inj}\mathrm{diag}(zW)$. For the chain-rule identities below, assume the learned block is differentiable at each noiseless intermediate input where its Jacobian is evaluated. For a single composition $\Phi=f\circ N$, the full derivatives are $A=J_fA_{\rm inj}$ and $B=J_fB_{\rm inj}$, with $J_f$ evaluated at $N(z,0)$. The learned block therefore enters both drift and noise gain. In a joint high/low-state transition with $L$ noisy stages $F_j$, evaluated along its noiseless intermediate states, let $J_j=\partial_sF_j$ and $G_j=\partial_{\xi_j}F_j$. For the stacked noise $\xi=(\xi_1,\dots,\xi_L)$, the chain rule gives
+\begin{equation*}
+\begin{aligned}
+ A&=J_L\cdots J_1,\\
+ B&=\bigl[J_L\cdots J_2G_1,\ J_L\cdots J_3G_2,\ \dots,\ G_L\bigr].
+\end{aligned}
+\end{equation*}
+Any noiseless stages are included in these products. The Lyapunov calculation below uses these full-map derivatives and the covariance of the stacked noise. The matrices $W$ disappear from the deterministic skeleton at zero noise, but generally enter its noise gain. For the bare channel alone, when $0<\epsilon<1$ its fixed points are the sphere $\{\|z^\star\|^2=d(1-\epsilon)\}$ together with the origin; this is not a fixed-point description of the learned composition.
+
+\begin{proposition}[Taylor expansion and Lyapunov covariance]\label{full:prop:linearization}
+Under Assumption~\ref{full:as:lin}, on the local-domain event stated above, with $R_t$ the second-order remainder,
+\begin{equation}
+\setlength{\jot}{4pt}
+\begin{aligned}
+\delta_{t+1}&=A\delta_t+B\xi_{t+1}+R_t,\\
+\|R_t\|&\le C_2\bigl(\|\delta_t\|^2+\|\delta_t\|\,\|\xi_{t+1}\|+\|\xi_{t+1}\|^2\bigr).
+\end{aligned}
+\label{full:eq:taylor}
+\end{equation}
+Equation~\eqref{full:eq:taylor} is a local Taylor identity with a remainder. For $\xi=\varsigma\eta$, its bound contains an $O(\varsigma^2\|\eta\|^2)$ term; at unit amplitude there is no asymptotic guarantee that this term is negligible. Dropping $R_t$ defines a separate linear recursion $\delta_{t+1}=A\delta_t+B\xi_{t+1}$. Put $Q=B\Sigma_\xi B^\top\succeq0$, where $\Sigma_\xi=\varsigma^2\Sigma_\eta$, and take zero initial covariance for the growth statements. Then:
+(i)~if $\rho(A)<1$, the stationary covariance is $\Sigma=\sum_{k\ge0}A^kQ(A^\top)^k$, the unique algebraic solution of $\Sigma=A\Sigma A^\top+Q$, and is positive semidefinite;
+(ii)~for a left eigenvector $v$ with eigenvalue $\lambda$, every solution satisfies $(|\lambda|^2-1)v^*\Sigma v=-v^*Qv$. If $v^*Qv>0$, a mode with $|\lambda|>1$ admits no positive-semidefinite solution, and one with $|\lambda|=1$ admits no solution. An unexcited neutral mode alone does not establish compatibility of the other modes; compatible neutral systems can have non-unique solutions;
+(iii)~for a Jordan block of size $r$ with $|\lambda|=1$, the covariance projected onto that block in Jordan coordinates has trace $\Theta(t^{2r-1})$ if the highest-order generalized direction is excited. An additional excited expanding block can make the full covariance grow exponentially. Without that excitation it can grow more slowly. For $J=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ and unit noise in the second coordinate, the first-coordinate variance is $\sum_{k=0}^{t-1}k^2=t(t-1)(2t-1)/6$, hence cubic; noise only in the first coordinate gives linear growth. Algebraic uniqueness requires $I-A\otimes A$ invertible; $\rho(A)<1$ is sufficient for both uniqueness and a stable stationary covariance, but is not necessary for algebraic uniqueness or for existence of a positive-semidefinite solution in a compatible unexcited system.
+\end{proposition}
+
+Two counterexamples bound what the architecture itself gives. \emph{Sphere:} at any fixed point of the bare channel with $\|z^\star\|^2=d(1-\epsilon)$, $A_{\rm inj}$ has eigenvalues $\epsilon$ radially and $1$ tangentially ($d-1$-fold, for $d\ge2$), so $\rho(A_{\rm inj})=1$ for every $W$: the tangential directions along the solution sphere are neutral, and the stability condition $\rho(A)<1$ fails for the bare injection. \emph{Origin:} $\mathrm{RMS}_\epsilon(0)=0$ and $J_\epsilon(0)=\epsilon^{-1/2}I$, so $\rho=\epsilon^{-1/2}$ --- the same map is locally expanding at the origin while its image is bounded by $\sqrt d$ everywhere. Boundedness and local contraction are different properties; the former is Proposition~\ref{full:prop:rds}(i), the latter is not implied by it. Contraction, if any, must come from the learned block inside the full Jacobian $A$, whose spectrum is not established by the preliminary probes of Section~\ref{sec:pilot}.
+
+\begin{proposition}[Margin preservation in the certified ball]\label{full:prop:margin-ball}
+Assume additionally that $L>0$, the decoding margin $m_x$ is $L$-Lipschitz on a set $U_L$ that \emph{contains the closed ball} $\bar B(s^\star,\gamma/L)$, and that $m_x(s^\star)\ge\gamma>0$; read correctness without ties as $C_t=\mathbf 1\{m_x(s_t)>0\}$. The coverage premise $\bar B(s^\star,\gamma/L)\subseteq U_L$ is part of the assumption, not a formality: Lipschitz control that holds only on a smaller neighbourhood says nothing about points at radius $\gamma/L$ that leave it.
+(i)~If $\|\delta_t\|<\gamma/L$, then $m_x(s_t)\ge\gamma-L\|\delta_t\|>0$ and $C_t=1$; at $\|\delta_t\|=\gamma/L$ the bound is zero and strict positivity is no longer certified. Outside the certified ball $\bar B(s^\star,\gamma/L)$ the proposition gives no guarantee: the equality model $m_x(s^\star+\delta)=\gamma-L\|\delta\|$ is $L$-Lipschitz with margin $\gamma$ and turns negative immediately beyond the radius.
+(ii)~If the local second-moment model bounds $\E\|\delta_t\|^2\le\mathrm{tr}\,\Sigma$, then $\Pr(C_t=0)\le\Pr(\|\delta_t\|\ge\gamma/L)\le L^2\mathrm{tr}\,\Sigma/\gamma^2$; the bound is vacuous once $L^2\mathrm{tr}\,\Sigma\ge\gamma^2$.
+(iii)~None of this is a statement about the trained network: $L$, $\gamma$ and the coverage premise are additional assumptions not implied by $\rho(A)<1$ or by Gaussian noise, and $\mathrm{tr}\,\Sigma$ is a prediction of the linear model of Proposition~\ref{full:prop:linearization}, whose remainder $R_t$ is not guaranteed negligible at unit noise amplitude or outside the regularity domain.
+\end{proposition}
+
+The certified open ball $B(s^\star,\gamma/L)$ is the largest open ball on which the Lipschitz premise and the margin at $s^\star$ jointly certify correctness; Section~\ref{sec:pilot} shows why we do not attempt to measure it for the trained checkpoints.
+
+\subsection{Readout-rule identities and order statistics}
+\label{full:sec:th-readout}
+
+The commit-x2 rule of Section~\ref{sec:formulation} also has exact algebra, pathwise and distribution-free.
+
+\begin{proposition}[A pathwise identity for commit-x2]\label{full:prop:commit-id}
+Fix a path with correctness $C_t$ and correctness logit $q_t$ ($1$-based steps, strict $q_t>0$), $S=\min\{t\ge2:q_t>0,\ q_{t-1}>0\}\in\{2,\dots,T\}\cup\{\infty\}$ and read step $\rho=\min(S,T)$. Then, pathwise,
+\begin{equation}
+\setlength{\jot}{4pt}
+\begin{aligned}
+C_{x2}-C_T&=\mathbf 1\{S\le T\}\,(C_S-C_T)=C_{\min(S,T)}-C_T\\
+&=\mathrm{resc}-\mathrm{harm},
+\end{aligned}
+\label{full:eq:commit-identity}
+\end{equation}
+with $\mathrm{resc}=\mathbf 1\{S\le T,C_S=1,C_T=0\}$, $\mathrm{harm}=\mathbf 1\{S\le T,C_S=0,C_T=1\}$, $\mathrm{resc}\cdot\mathrm{harm}=0$, and $\E[\min(S,T)]=\sum_{t=1}^{T}\Pr(S\ge t)$. The identity holds for any dependence between $q$ and $C$, including an oracle $q$ and an anti-oracle $q$, so it carries no empirical content by itself: a claim about commit-x2 is a claim about the joint law of $(q,C)$, and must be reported through $\Pr(\mathrm{resc})$ and $\Pr(\mathrm{harm})$ rather than through the accuracy delta alone. A commit exactly at $t=T$ contributes to the commit share but to neither count. If $q_t>0\iff C_t=1$ on the path, then $\mathrm{harm}\equiv0$ and $C_{x2}\ge C_T$ pathwise.
+\end{proposition}
+
+\begin{proposition}[Dwell tails under the veto, with and without absorption]\label{full:prop:dwell-product}
+Take $K{=}1$ refill (so the winner-take-all step is the identity and the slot's halting statistics are the chain's own), the ideal head $q_t>0\iff C_t=1$, and the veto of Section~\ref{full:sec:th-halt} redrawn independently at every step. On the underlying uninterrupted trajectory, let $\tau=\min\{t:C_t=1\}$. Condition on $\{\tau=t_0\}$ of positive probability for a fixed $t_0$. Let $D$ count consecutive correct steps from that hit within the residency, ending at a halt or a loss of correctness. If correctness stays absorbing on the dwell window, then for $1\le d\le\Tmax-t_0+1$
+\begin{equation}
+\setlength{\jot}{4pt}
+\begin{aligned}
+\Pr(D\ge d\mid\tau=t_0)=\prod_{s=t_0}^{t_0+d-2}v_\varepsilon(s),
+\end{aligned}
+\label{full:eq:dwell-product}
+\end{equation}
+the product of the veto continuation probabilities of Theorem~\ref{full:thm:floor}; without absorption the veto draws and the correctness process are independent, so $\Pr(D\ge d\mid\tau=t_0)$ equals the product times $\Pr(C_{t_0+1}=\dots=C_{t_0+d-1}=1\mid\tau=t_0)$. The product is an upper bound; when it is positive, equality holds exactly when this conditional stay probability is one for the specified window. Global absorption is sufficient but not necessary for that finite-window equality. The absorption premise cannot be derived from the veto construction or from $q=C$: a chain can be vetoed at a step at which it is correct and be wrong at the next, and then the product overstates the tail. Residency and dwell are different objects even here: an incorrect chain is not halted by the base rule, so its residency can exceed its dwell.
+\end{proposition}
+
+\begin{proposition}[Order-statistic increments]\label{full:prop:order-stat}
+Let $R_K=\E\min_{k\le K}\ell_k$ for the restrictions of one joint law of nonnegative losses. For the real-valued differences below assume $\E\ell_1<\infty$; pathwise monotonicity also holds with extended-valued expectations. Then $R_{K+1}\le R_K$ for \emph{every} joint law, dependence included, because $\min_{k\le K+1}\ell_k\le\min_{k\le K}\ell_k$ pathwise. For i.i.d.\ candidates with distribution function $F$,
+\begin{equation}
+\setlength{\jot}{4pt}
+\begin{aligned}
+R_K-R_{K+1}=\int_0^\infty(1-F(y))^K F(y)\,dy\ge0,
+\end{aligned}
+\label{full:eq:increments}
+\end{equation}
+the integrand of~\eqref{full:eq:increments} being the probability that the new candidate lands at or below $y$ while all $K$ incumbents lie strictly above it, which keeps atomic laws meaningful; the increments decrease in $K$, so $K\mapsto R_K$ is discretely convex at a fixed law. Dependence changes the size of the increment, not its sign; survival-conditioned sampling, as in a training pool, is a change of law, and comparing the two $R_K$ values across different laws is not a monotonicity statement. The three representations of Proposition~\ref{full:prop:wta-objective}(ii) --- expectation, survival integral and quantile spectral integral --- are not re-derived here.
+\end{proposition}
+
+Eq.~\eqref{full:eq:dwell-product} explains the floor arithmetic of Theorem~\ref{full:thm:floor} from the dwell side: the floor expectation $\E_\varepsilon[T]=1.1102$ is the mean dwell of a chain that is correct at every step, and the measured short deep dwells are compatible with a non-absorbing correctness process, which is what Section~\ref{sec:readout-evidence} measures.
+
+\paragraph{Implications we check.}
+The statements imply identities and bounds that Section~\ref{sec:experiments} compares with logged and measured quantities: (P1) rows and fresh examples per update (Theorem~\ref{full:thm:occupation}); (P2) exposure $B/\E[T]$ (Theorem~\ref{full:thm:floor}iii); (P3) the floor residency $\thFloorET$ of a run whose head requests a halt at every reached nonterminal step (Theorem~\ref{full:thm:floor}, Proposition~\ref{full:prop:selfconfirm}); (P4) departures from absorption and the conditional power-law and $K\,g(T)$ models (Propositions~\ref{full:prop:rds},~\ref{full:prop:pool}ii and~\ref{full:prop:exchange}); (P5) the oracle--Q gap as ranking regret (Proposition~\ref{full:prop:selector}).

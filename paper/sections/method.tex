@@ -1,0 +1,27 @@
+\section{Competitive Recursive Reasoners}
+\label{sec:method}
+CoRe trains multiple stochastic trajectories of a shared recursive network. Competition selects the task gradient, refill determines which trajectory depths enter an update, and readout determines which visited answers are retained.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/method_candidates/A/fig.pdf}
+\caption{\textbf{Training and reading a stochastic pool.} (a)~$K$ chains share $\theta$, draw independent noise $\xi_k$, and advance without gradient. Labels select the lowest-loss chain $J$, whose step is replayed with the same noise and parameters; the task gradient passes through its last cycle only. The correctness head is trained on stop-gradient states of all chains. A row halts when the winner scores $q_J>0$, subject to exploration $\varepsilon$ and the cap $H$, and its slot receives a fresh example. (b)~At inference each chain is read without labels at the second of its first two consecutive positive scores, or at step $H$; the chain with the highest score at its read step gives the answer. Glyphs and score signs are schematic.}
+\label{fig:method}
+\end{figure*}
+
+\paragraph{Stochastic recursion.}
+The state is a high/low pair $(z_H,z_L)$. Each supervision step applies three cycles of a shared two-layer attention block of width $512$: six updates $z_L\leftarrow f_\theta(z_L+z_H+E_\theta(x))$, then $z_H\leftarrow f_\theta(z_H+z_L)$. Before each cycle, each state receives its own learned multiplicative perturbation
+\begin{equation}
+\label{eq:noise}
+P_W(z,\xi)=\mathrm{RMS}_\epsilon(z+\xi\odot(zW)),\quad \xi\sim\mathcal N(0,I).
+\end{equation}
+Here $\mathrm{RMS}_\epsilon(v)=v/\sqrt{d^{-1}\|v\|^2+\epsilon}$ acts per latent position; $W_H,W_L$ start at $0.1I$. Carries are detached between supervision steps, and only the last cycle is differentiated.
+
+\paragraph{Select and replay.}
+For each row, all $K_{\rm tr}$ candidates first advance without gradients. Let $J=\argmin_k\ell_k$ for token-mean StableMax task loss \citep{prieto2025stablemax}. Replay advances $J$ from its incoming carry with its stored random inputs and unchanged parameters. Only this branch receives the task gradient; every candidate's carry remains available at the next step. The correctness head receives detached states from all candidates and a binary exact-correctness target. Thus its gradient does not train the recursive trunk.
+
+\paragraph{Halt and refill.}
+The pre-update winner requests halting when $q_J>0$. An exploration coin with probability $\varepsilon=0.1$ and $M\sim\mathrm{Unif}\{2,\ldots,H\}$ can veto that request; both are redrawn independently at each step. Every row ends by $H=16$. Each update averages over the $B$ refill slots. Replacing a row draws a fresh example and resets all its chains. Ablations vary the task-branch rule, batching or exploration as specified in Section~\ref{sec:experiments}.
+
+\paragraph{Evaluation.}
+EMA parameters run independent candidate chains. A reported readout contrast compares fixed and commit-x2 readings of the same rollout. Every rollout computes all $H$ steps, so an earlier read changes the retained answer rather than the amount of inference work.

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying CoRe preprint."
+type: software
+title: "Competitive Recursive Reasoners: Learning from Competing Trajectories and Reading Out Their Answers"
+authors:
+  - family-names: "Yao"
+    given-names: "Yuhao"
+    affiliation: "Zhejiang University"
+    email: "yaoyuhao03@zju.edu.cn"
+repository-code: "https://github.com/Luminousyyh/CoRE"
+date-released: 2026-12-17
+

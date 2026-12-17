@@ -1,0 +1,12 @@
+\section{Discussion}
+\label{sec:discussion}
+
+The fine-tuning and from-scratch comparisons answer different questions. Given a trained parent, changing which trajectory receives a gradient improves single-chain accuracy consistently across five parents. With random initialization, variation between runs obscures the corresponding contrast. Even when the candidate pool contains a solution, the returned chain may never visit it, may leave it, or may lose a selection contest.
+
+The occupancy analysis identifies a concrete blind spot. Halting can remove solved examples before training sees long post-solution dwell. In the degraded-run diagnostic, such states are common during evaluation and rare during training. The same mismatch appears in healthy runs, so it cannot explain degradation on its own. The failed continuation criteria further show that increasing residency alone need not repair the dynamics. Commitment is useful when the head marks a correct arrival window, but false confidence can make it harmful.
+
+\paragraph{Limitations.} Only the TRM and CoRe rows in Table~\ref{tab:main} share our evaluation protocol. Our Sudoku-Extreme TRM reaches $\oldTRMFirstKOne\pm\oldTRMFirstKOneSD\%$ under the final-update rule, compared with a published $\repTRMAtt\%$. We trained Maze TRM with our own recipe. Published results vary in test set, architecture, and checkpoint selection. These puzzles expose specific training and readout failures. Their solve rates say little about general reasoning.
+
+The three from-scratch winner runs span $51.32$--$88.87\%$. One preliminary run degraded late, and we have no validated early warning signal. Differences in hardware and implementation affect the occupancy controls. Exposure varies across competition rules. The from-scratch readout used separate rollouts, and we could not confirm the identity of all evaluated weights. The correctness head has no calibration guarantee. Net readout changes combine rescues and harms. Every evaluation computes all $16$ steps, and mean-loss updates require more backward computation. We did not establish a speed advantage.
+
+Reporting arrival, retention, and selection alongside exposure and compute would help distinguish improvements in search from improvements in how a model reads its output.

@@ -1,0 +1,34 @@
+\section{Formal Correspondence and Numerical Checks}
+\label{app:checks}
+The Lean development covers local replay under a frozen sampling law, the occupation measures of episodic batching and refill, the exploration floor of halting, and pathwise reading with stopping. The archived audit records 441 public declarations and reports no axioms beyond propositional extensionality, classical choice, and quotient soundness. This audit concerns the formal statements. Correspondence with Section~\ref{sec:theory} and Appendix~\ref{app:full-theory} depends on matching the hypotheses and quantifiers of each statement. The two causal mechanism hypotheses remain empirical.
+
+Numerical checks complement the proofs. They evaluate finite sums, synthetic simulations, finite differences, and the exchange, inverse, and integer-allocation identities used in the occupation analysis. Neither these checks nor the formal proofs establish a trained model's contraction, absorption, or margin assumptions. All mathematical conditions remain explicit in the full statements.
+
+\subsection{Why exchangeability needs a compatible read rule}
+Two deterministic, identical chains can both be correct at step~1 and wrong at step~2. Read chain~1 at step~1 and chain~2 at step~2. Then the first-chain correctness is $1$ and pool-average correctness is $1/2$, although the paths are exchangeable. Figure~\ref{fig:readout-counterexample} draws the two paths. The unequal index-specific reading breaks equivariance. This finite counterexample is also formally verified.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=2cm,y=.65cm,font=\small,>=Stealth]
+\definecolor{good}{HTML}{009E73}
+\definecolor{bad}{HTML}{D55E00}
+\node[anchor=east] at (0,1) {Chain 1};
+\node[anchor=east] at (0,0) {Chain 2};
+\node at (1,1.8) {Step 1};\node at (2,1.8) {Step 2};
+\foreach \y in {0,1}{
+\draw[->,gray] (.65,\y)--(2.35,\y);
+\node[circle,fill=good,text=white,minimum size=6mm] at (1,\y) {1};
+\node[rectangle,draw=bad,very thick,fill=white,text=bad,minimum size=5.4mm] at (2,\y) {0};}
+\draw[very thick,black] (1,1) circle (.26);
+\draw[very thick,black] (2,0) circle (.26);
+\node[anchor=west] at (2.6,1) {$\rho_1=1$: correct};
+\node[anchor=west] at (2.6,0) {$\rho_2=2$: wrong};
+\node at (1.5,-1) {Same paths, different index-specific read steps};
+\end{tikzpicture}
+\caption{\textbf{A read rule can break equal correctness marginals.} The two chains have identical paths (filled green circle: correct; hollow orange square: wrong). Black rings mark the read states. The first-chain result is $1$, while the average over the two retained answers is $1/2$.}
+\label{fig:readout-counterexample}
+\end{figure}
+
+\subsection{Local dynamics: what the assumptions certify}
+\label{app:dynamics}\label{sec:pilot}
+The full statements distinguish the Jacobians of the bare normalized injection from those of the complete learned recursive map. A single composition has $A=J_fA_{\rm inj}$ and $B=J_fB_{\rm inj}$; multiple injections propagate each derivative in computation order. Taylor bounds require the whole expansion segment to stay in the regular neighborhood, while the Gaussian noise used in training is untruncated. Stable covariance requires $\rho(A)<1$. An excited unit-modulus Jordan block of size $r$ has block-projected covariance growth $\Theta(t^{2r-1})$; another expanding block can make total covariance grow exponentially. Preliminary probes of trained models do not certify these spectral assumptions, so no contraction or covariance-growth conclusion is inferred for the trained CoRe models.

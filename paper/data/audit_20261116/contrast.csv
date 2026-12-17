@@ -1,0 +1,3 @@
+contrast_id,treated,control,control_role,n_treated,n_control,treated_seeds,control_seeds,treated_mean_pp,control_mean_pp,d_pp,treated_min_pp,control_max_pp,non_overlap,diff_se_pp_descriptive,rule_n_at_least_3,rule_mean_ge_2pp,rule_mean_lt_1pp,gate_state,note
+r_rf_minus_r_rf_rand,r_rf,r_rf_rand,random-chain,3,3,"0,1,2","0,1,2",74.658203,70.117188,4.541016,51.318359,71.923828,False,11.818155,True,True,False,inconclusive,"independent samples, no seed pairing; gate needs 3 seeds per arm"
+r_rf_minus_r_rf_mean_ck,r_rf,r_rf_mean_ck,mean-loss (ckpt),3,3,"0,1,2","0,1,2",74.658203,69.287109,5.371094,51.318359,76.269531,False,12.283808,True,True,False,inconclusive,"independent samples, no seed pairing; gate needs 3 seeds per arm"

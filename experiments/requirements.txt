@@ -1,0 +1,5 @@
+torch>=2.5,<3
+einops>=0.8
+pydantic>=2,<3
+numpy>=1.26,<3
+

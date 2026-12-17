@@ -1,0 +1,154 @@
+% Generated table command; input once, invoke where required.
+\newcommand{\EmpiricalAppendixTables}{
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Maze-Unique test accuracy (\%), three runs per model and $1{,}000$ test mazes per run. TRM is deterministic and is evaluated with one chain. Q-selected accuracy and label-based any-correct coverage are distinct metrics.}
+\label{tab:maze-runs}
+\begin{tabular}{lcrrrr}
+\toprule
+Model & Run & $K=1$ & \multicolumn{3}{c}{$K=8$ pool} \\
+\cmidrule(lr){4-6}
+ & & & Chain 0 & Q-selected & Any correct \\
+\midrule
+TRM & 0 & 42.40 & --- & --- & --- \\
+TRM & 1 & 15.30 & --- & --- & --- \\
+TRM & 2 & 11.00 & --- & --- & --- \\
+CoRe & 0 & 73.70 & 73.30 & 74.60 & 85.20 \\
+CoRe & 1 & 59.50 & 59.40 & 69.60 & 85.30 \\
+CoRe & 2 & 54.40 & 52.00 & 63.70 & 87.70 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Game-of-24 test accuracy (\%). Each run is tested on $409$ puzzles at a checkpoint chosen on $95$ validation puzzles. First-candidate accuracy and label-free verifier selection are separate metrics. Episodic training with $16$ chains has four runs; every other configuration has one run and no SD.}
+\label{tab:game24}
+\begin{tabular}{lccrr}
+\toprule
+Training & Chains $K$ & Runs & First candidate & Verifier-selected \\
+\midrule
+Episodic, 16 chains & 1 & 4 & 9.47 $\pm$ 2.33 & 9.47 $\pm$ 2.33 \\
+Episodic, 16 chains & 2 & 4 & 8.50 $\pm$ 1.08 & 14.12 $\pm$ 0.64 \\
+Episodic, 16 chains & 4 & 4 & 9.90 $\pm$ 2.17 & 20.05 $\pm$ 1.75 \\
+Episodic, 16 chains & 8 & 4 & 8.99 $\pm$ 1.39 & 27.51 $\pm$ 2.28 \\
+Episodic, 16 chains & 16 & 4 & 9.41 $\pm$ 0.32 & 33.19 $\pm$ 2.96 \\
+Episodic, 16 chains & 32 & 4 & 9.41 $\pm$ 1.79 & 40.40 $\pm$ 1.76 \\
+Refill, 16 chains & 1 & 1 & 6.36 & 6.36 \\
+Refill, 16 chains & 2 & 1 & 6.11 & 11.00 \\
+Refill, 16 chains & 4 & 1 & 6.36 & 13.45 \\
+Refill, 16 chains & 8 & 1 & 5.87 & 21.52 \\
+Refill, 16 chains & 16 & 1 & 6.11 & 28.85 \\
+Refill, 16 chains & 32 & 1 & 5.38 & 40.59 \\
+Episodic, 8 chains & 1 & 1 & 6.85 & 6.85 \\
+Episodic, 8 chains & 2 & 1 & 7.58 & 10.27 \\
+Episodic, 8 chains & 4 & 1 & 7.33 & 12.71 \\
+Episodic, 8 chains & 8 & 1 & 7.09 & 16.38 \\
+Episodic, 8 chains & 16 & 1 & 5.38 & 20.78 \\
+Episodic, 8 chains & 32 & 1 & 6.11 & 25.43 \\
+Refill, 8 chains & 1 & 1 & 6.11 & 6.11 \\
+Refill, 8 chains & 2 & 1 & 6.36 & 9.29 \\
+Refill, 8 chains & 4 & 1 & 7.09 & 12.71 \\
+Refill, 8 chains & 8 & 1 & 7.33 & 15.89 \\
+Refill, 8 chains & 16 & 1 & 5.62 & 18.34 \\
+Refill, 8 chains & 32 & 1 & 5.87 & 20.78 \\
+Episodic, 1 chain & 1 & 1 & 4.16 & 4.16 \\
+Episodic, 1 chain & 2 & 1 & 2.93 & 4.65 \\
+Episodic, 1 chain & 4 & 1 & 4.16 & 6.36 \\
+Episodic, 1 chain & 8 & 1 & 2.93 & 6.85 \\
+Episodic, 1 chain & 16 & 1 & 3.18 & 8.31 \\
+Episodic, 1 chain & 32 & 1 & 4.89 & 9.54 \\
+Refill, 1 chain & 1 & 1 & 5.38 & 5.38 \\
+Refill, 1 chain & 2 & 1 & 4.40 & 5.38 \\
+Refill, 1 chain & 4 & 1 & 5.13 & 6.11 \\
+Refill, 1 chain & 8 & 1 & 4.65 & 7.09 \\
+Refill, 1 chain & 16 & 1 & 4.40 & 7.09 \\
+Refill, 1 chain & 32 & 1 & 5.62 & 7.82 \\
+TRM & 1 & 1 & 5.87 & 5.87 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Fresh training examples seen by each configuration (millions, counting repeated presentations). Equal update counts do not imply equal exposure. Continuation rows count only examples seen after continuation began.}
+\label{tab:exposure}
+\begin{tabular}{llcr}
+\toprule
+Experiment & Configuration & Runs & Fresh examples ($10^6$) \\
+\midrule
+Batching control & Episodic & 5 & 0.07 $\pm$ 0.00 \\
+Batching control & Refill & 5 & 0.27 $\pm$ 0.02 \\
+From scratch, refill & 1 chain & 5 & 13.67 $\pm$ 1.14 \\
+From scratch, refill & 8 chains (preliminary runs) & 5 & 1.77 $\pm$ 0.16 \\
+Loss reweighting & Episodic, $n_t/B$ weights & 5 & 0.07 $\pm$ 0.00 \\
+Longer episodic & Episodic, $4\times$ updates & 2 & 0.27 $\pm$ 0.00 \\
+Continuation & 1-chain training & 2 & 6.85 $\pm$ 0.89 \\
+Continuation & 8-chain training & 2 & 1.38 $\pm$ 0.02 \\
+Fine-tuning competition & Winner replay & 5 & 0.27 $\pm$ 0.02 \\
+Fine-tuning competition & Random chain & 5 & 0.11 $\pm$ 0.01 \\
+Fine-tuning competition & Mean loss & 5 & 0.14 $\pm$ 0.02 \\
+From-scratch competition & Winner replay & 3 & 1.67 $\pm$ 0.21 \\
+From-scratch competition & Random chain & 3 & 0.90 $\pm$ 0.08 \\
+From-scratch competition & Mean loss & 3 & 1.33 $\pm$ 0.27 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Observed differences between training configurations of matched preliminary runs, first minus second, in points (mean $\pm$ sample SD over five seeds, paired by seed; independent $K=1$ accuracy and Q-selected accuracy at $K=8$, $2{,}048$ test puzzles per run). The configurations differ in more than the named component: the column ``Rows gives the training batch sizes of the two configurations, ``Env. counts the seeds whose two runs were trained in different computing environments, and the sampled noise is not paired between the two runs of a seed. The anchor adds the same-noise replay of chain~0 whenever it is not the winner. The eight-chain/one-chain row includes the degraded run (seed~3). These differences are descriptive and were not prespecified as a family; the SD of the anchor row is dominated by seed~1, whose reference run (with $\varepsilon=0.1$, no anchor) reaches only $65.77\%$.}
+\label{tab:factor-contrasts}
+\begin{tabular}{lllcrr}
+\toprule
+Comparison & Setting & Rows & Env. &$\Delta$ $K=1$ & $\Delta$ Q@8 \\
+\midrule
+With vs.\ without halt exploration ($\varepsilon=0.1$ vs.\ $0$) & Fine-tuning, refill & 132 / 132 & 4/5 & $-$1.11 $\pm$ 2.46 & $-$0.15 $\pm$ 0.60 \\
+With vs.\ without anchor replay of chain 0 & Fine-tuning, refill & 132 / 132 & 3/5 & +2.05 $\pm$ 9.23 & $-$2.30 $\pm$ 1.21 \\
+Eight-chain vs.\ one-chain training & From scratch, refill & 132 / 480 & 0/5 & +38.18 $\pm$ 20.69 & +38.45 $\pm$ 15.31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Inference noise scale $\tau$ on two preliminary from-scratch runs (final EMA weights, $1{,}024$ validation puzzles, eight chains, $16$ steps; one checkpoint each; scales are compared on the same puzzles, with paired differences in the text). The scale multiplies the sampled $\xi$ in Eq.~\eqref{eq:noise}, and $\tau=0$ removes the perturbation. Chain~0 and per-chain accuracy read step $16$; Q@8 selects by correctness score and Any@8 uses labels. Escape is the share of correct chain-steps followed by a wrong step, over steps $8$--$16$.}
+\label{tab:noise-scale}
+\begin{tabular}{lcrrrrr}
+\toprule
+Run & $\tau$ & Chain 0 & Per chain & Q@8 & Any@8 & Escape \\
+\midrule
+Seed 2 (healthy) & 1 & 89.65 & 89.45 & 99.32 & 99.61 & 0.00 \\
+ & 0.5 & 89.26 & 89.37 & 99.32 & 99.51 & 0.00 \\
+ & 0 & 90.53 & 89.89 & 99.61 & 99.71 & 0.00 \\
+Seed 3 (degraded) & 1 & 48.54 & 49.43 & 70.90 & 96.48 & 12.48 \\
+ & 0.5 & 50.10 & 48.80 & 69.04 & 95.90 & 11.84 \\
+ & 0 & 50.88 & 49.39 & 66.60 & 96.19 & 11.58 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Is commit-x2 only an early read? Chain-0 accuracy ($\%$) of the five preliminary runs on $2{,}048$ validation puzzles with eight chains, final EMA weights: every chain read at step $16$; at the best single step (in parentheses) chosen among steps $1$--$16$ on the same puzzles; at the step nearest the mean commit-x2 read step; and by commit-x2, which reads each chain at its own step. The best-step column is selected on the evaluated puzzles and is therefore optimistic. Commit-x2 was chosen after seeing seed~3 (post hoc), and these are validation values, not test results.}
+\label{tab:fixed-step}
+\begin{tabular}{lrrrrr}
+\toprule
+Run & Step 16 & Best step & Near mean read & Commit-x2 & Mean read step \\
+\midrule
+Seed 0 & 90.28 & 90.28 (16) & 73.29 (6) & 90.28 & 6.42 \\
+Seed 1 & 89.01 & 89.01 (16) & 70.85 (6) & 89.01 & 6.41 \\
+Seed 2 & 89.94 & 89.94 (16) & 72.36 (7) & 89.94 & 6.84 \\
+Seed 4 & 88.96 & 88.96 (16) & 72.27 (7) & 89.16 & 6.66 \\
+Seed 3 (degraded) & 48.24 & 66.55 (5) & 66.06 (6) & 91.11 & 6.25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+}

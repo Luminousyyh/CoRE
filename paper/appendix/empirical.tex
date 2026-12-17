@@ -1,0 +1,153 @@
+\section{Experimental Details and Per-Run Results}
+\label{app:empirical}
+
+\subsection{Data, implementation, and estimands}
+
+Sudoku-Extreme supplies $1{,}000$ base training puzzles, each with $1{,}000$ augmentations. A run's validation and test samples each contain $2{,}048$ puzzles. Within a seed, the from-scratch rules share test order; different seeds use different subsets, with pairwise overlaps of $13$, $11$, and $12$ puzzles. The between-run SD therefore includes training variation and test-subset variation. Equal seed numbers across from-scratch rules do not create matched initial weights, because the global random seed depends on the configuration while the data stream depends on the run seed. We therefore analyze the from-scratch experiment as three independent runs per rule. The fine-tuning experiment matches the parent checkpoint and data order of each of five seeds, while the sampled noise differs across rules.
+
+Two earlier sets of five from-scratch refill runs with $K=8$ use the same backbone. The \emph{preliminary runs} supply the training curves and the trajectory, dwell, and coverage diagnostics; their seed~3 degraded late in training. The \emph{repeat runs} use the same configuration, and none of them degraded: each ends at its highest validation accuracy. Neither set is pooled with the competition experiments.
+
+The attention backbone has two layers of width $512$, three high-level cycles, and six low-level updates per cycle. Training uses deep supervision with a $16$-step cap, AdamATan2, learning rate $10^{-4}$ after $2{,}000$ warm-up updates, weight decay $1.0$, and EMA decay $0.999$. Both competition experiments use $K=8$ candidates and $B=132$ refill slots. The fine-tuning runs disable halt exploration; the from-scratch runs keep the prespecified refill configuration. Mean-loss training backpropagates through all candidates.
+
+All Sudoku primary tests use final-update EMA weights and $16$ steps. K1 is a separately generated one-candidate pool, not the first candidate of a larger pool. In a K8 pool, chain~0 reads a prescribed candidate, Q@8 selects the candidate with the highest correctness logit, and Any@8 uses answer labels to ask whether at least one candidate is correct. A high Any@8 is candidate coverage; it is not an implementable label-free selector. Each reported mean weights training runs equally. SD uses denominator $n-1$ and is undefined for a one-run configuration. The $2{,}048$ puzzles are not counted as $2{,}048$ independent training repetitions.
+
+\subsection{Main-table runs and baselines}
+\label{app:baselines}
+The TRM and CoRe rows of Table~\ref{tab:main} come from our own runs. On Sudoku-Extreme, TRM \citep{jolicoeur2025trm} uses the authors' recipe with the attention block, batch $768$ and $65{,}104$ updates; its five runs reach $\oldTRMSeedList\%$. CoRe is the refill configuration with eight chains, five runs. On Maze-Unique, CoRe (eight chains, refill) and TRM each have three runs of $100{,}000$ updates with the small-model recipe of \citet{huang2026eqr}, scored on the $1{,}000$ test mazes at the final update. On Game-of-24, CoRe trains $16$ chains with episodic batching (four runs) and TRM has one run; each run is tested on $409$ puzzles at a checkpoint chosen on $95$ validation puzzles. TRM has no sampled noise at evaluation, so its pool columns are empty. All Game-of-24 configurations are listed in Table~\ref{tab:game24}.
+
+The cited rows of Table~\ref{tab:main} are published values with their authors' budgets, backbones, test sets and checkpoint rules. On Sudoku-Extreme they are $\repHRM\%$ for HRM \citep{wang2025hrm}, $\repURM\%$ for URM \citep{gao2025urm}, $\repEqRBase\%$ for EqR with one trajectory of $16$ steps \citep{huang2026eqr} and $\repGRAMOne\%$ for GRAM with one sample, a three-seed mean \citep{baek2026gram}. EqR scores its best checkpoint observed during training; we score the final update. On Maze-Unique, the HRM and URM values and the EqR value of $82.2\%$ are from the EqR paper, where the first two are its own runs. The original papers also report $\repTRMAtt\%$ and $\repTRMMLP\%$ for the attention and MLP-mixer variants of TRM. Our TRM runs are below the reported attention value and close to the TRM re-run of $\repURMTRM\%$ in the URM paper; EqR, GRAM and their TRM re-runs use the MLP-mixer variant. Because these protocols differ from ours, a difference between a cited row and one of our rows does not isolate the method. The episodic CoRe runs with one and eight chains share the backbone, optimizer and number of updates of the refill runs, and the eight-chain runs are the parents of both fine-tuning experiments. These runs and the TRM re-run were trained at a different time and in a different computing environment from the competition runs. For a given seed, every run in Table~\ref{tab:all-runs} reads the same $2{,}048$ test puzzles.
+
+Table~\ref{tab:main} reports one CoRe row, the five repeat runs. Table~\ref{tab:all-runs} lists every batch of this configuration together with the episodic and fine-tuned variants. The repeat runs all end at their highest validation accuracy. The preliminary batch includes seed~3, whose validation accuracy fell from $89.94\%$ to $49.86\%$ late in training, and the from-scratch competition batch includes run~2, which fell from $\ValWinnerTwoPeak\%$ to $\ValWinnerTwoFinal\%$. The repeat batch therefore shows the configuration without a late degradation, not its average outcome; the competition conclusions in Section~\ref{sec:competition} use only the prespecified competition runs.
+
+\AllRunsTable
+
+\subsection{Competition experiments and their decision rules}
+
+Table~\ref{tab:finetune-runs} gives the five parent-matched fine-tuning results. Each rule continues the episodic parent for $8{,}192$ updates, reaching update $73{,}296$. The fine-tuning winner-replay runs repeat the configuration of the refill condition of the batching control but were trained separately; they are not added to that control's five runs. Positive differences on all five parents meet both prespecified requirements: a mean gain of at least two points and at least four positive differences for each control. This is the fine-tuning outcome, not a replacement for the from-scratch experiment.
+
+\begin{table*}[t]
+\centering\small
+\caption{\textbf{Fine-tuning competition, five matched parents.} Single-chain test accuracy ($K=1$, \%) and differences in points. Each run adds $8{,}192$ updates to its parent and is tested on $2{,}048$ puzzles. Parents and data order are matched across rules; the sampled noise is not. Summaries are mean $\pm$ sample SD.}
+\label{tab:finetune-runs}
+\begin{tabular}{lrrrrr}
+\toprule
+Parent & Winner replay & Random chain & Mean loss & Winner $-$ random & Winner $-$ mean\\
+\midrule
+0 & 83.64 & 56.59 & 70.51 & +27.05 & +13.13\\
+1 & 71.39 & 55.76 & 62.16 & +15.62 & +9.23\\
+2 & 85.30 & 34.33 & 66.94 & +50.98 & +18.36\\
+3 & 81.20 & 49.76 & 55.27 & +31.45 & +25.93\\
+4 & 83.89 & 30.76 & 60.60 & +53.12 & +23.29\\
+\midrule
+Mean$\pm$SD & $81.08\pm5.62$ & $45.44\pm12.13$ & $63.10\pm5.87$ & $+35.64\pm16.07$ & $+17.99\pm6.92$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The from-scratch experiment trains to $65{,}104$ updates. Table~\ref{tab:scratch-runs} includes all nine prespecified runs. Its decision rule requires both control comparisons to have a mean gain of at least two points and the lowest winner-replay accuracy to exceed the highest control accuracy. A mean gain below one point against either control yields \emph{not supported}; all remaining cases yield \emph{inconclusive}. The mean gains exceed two points, but $51.32\%$ is below the random-chain maximum of $71.92\%$ and the mean-loss maximum of $76.27\%$. Both nonoverlap conditions fail. Neither difference is below one point, so the final category is inconclusive. We retain the low winner-replay run and do not replace K1 with Q@8 or the commitment readout.
+
+\begin{table*}[t]
+\centering\small
+\caption{\textbf{From-scratch competition, three independent runs per rule.} Correct test puzzles out of $2{,}048$ per run. The $K=1$ column reads a separately sampled single-chain pool; the three $K=8$ columns read one shared pool of eight chains. Q-selected takes the chain with the highest correctness score; any-correct coverage uses labels. All nine runs are retained.}
+\label{tab:scratch-runs}
+\begin{tabular}{llrrrr}
+\toprule
+Rule & Run & $K=1$ & \multicolumn{3}{c}{$K=8$ pool}\\
+\cmidrule(lr){4-6}
+ & & & Chain 0 & Q-selected & Any correct\\
+\midrule
+Winner replay & 0 & 1820 & 1821 & 2039 & 2040\\
+Winner replay & 1 & 1716 & 1703 & 2020 & 2034\\
+Winner replay & 2 & 1051 & 1086 & 1943 & 1990\\
+Random chain & 0 & 1392 & 1389 & 1554 & 1555\\
+Random chain & 1 & 1473 & 1480 & 1669 & 1669\\
+Random chain & 2 & 1443 & 1435 & 1610 & 1610\\
+Mean loss & 0 & 1326 & 1302 & 1574 & 1575\\
+Mean loss & 1 & 1562 & 1565 & 1735 & 1736\\
+Mean loss & 2 & 1369 & 1367 & 1582 & 1582\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+From-scratch winner replay reaches Q@8 of $97.69\pm2.48\%$, compared with $78.66\pm2.81\%$ for random chain and $79.61\pm4.43\%$ for mean loss. Its Any@8 is $98.70\pm1.33\%$, compared with $78.68\pm2.78\%$ and $79.64\pm4.44\%$. Across pool sizes $K=1,\ldots,32$ (Figure~\ref{fig:competition}c), mean Q-selected accuracy increases monotonically for every rule and reaches $\PoolQThirtyTwoWinner$, $\PoolQThirtyTwoRandom$, and $\PoolQThirtyTwoMean\%$ at $K=32$, while mean chain-0 accuracy stays in the ranges \PoolChainZeroRangeWinner\%, \PoolChainZeroRangeRandom\%, and \PoolChainZeroRangeMean\%. These are descriptive secondary metrics. In particular, run~2's high coverage and low K1 can coexist without changing the prespecified primary outcome or identifying why the run differs. Its validation curve (Figure~\ref{fig:competition}d) records the decline but not its cause.
+
+\paragraph{Exposure and computation.}
+From-scratch winner-replay fresh-example presentations are $1{,}890{,}759$, $1{,}638{,}461$, and $1{,}484{,}532$; random chain has $824{,}362$, $974{,}147$, and $913{,}650$; mean loss has $1{,}496{,}151$, $1{,}021{,}747$, and $1{,}482{,}782$. The counts include repeated presentations. Equal updates therefore do not hold exposure fixed. Mean-loss training also differs in the amount of backward computation, and no common computation budget was measured.
+
+\paragraph{Protocol deviations.}
+In both competition experiments, the primary tests and the commitment readouts were computed in separate rollouts, contrary to the prespecified same-rollout requirement. For the from-scratch runs, we could not independently confirm that the readout analysis evaluated the same final weights as the primary test; later checks support but do not prove this. The primary K1 and K8 counts and the test puzzle identities are internally consistent. These deviations are reported together with the completion of all nine runs, and the prespecified classification is unchanged. We do not relabel the protocol after seeing the outcomes, and we never subtract a readout accuracy from a primary-test accuracy.
+
+\subsection{Occupancy and continuation controls}
+
+The batching control compares refill without halt exploration with episodic batching from five matched parents, at $8{,}192$ additional updates. Its per-parent independent K1 differences are $+18.46$, $+18.21$, $+16.21$, $+19.24$, and $+20.26$ points. The loss-reweighting control retains episodic batching and multiplies task and correctness losses by the surviving-row fraction $n_t/B$, producing $+5.66$, $+0.83$, $+4.69$, $+2.05$, and $+6.05$ points. It tests the scalar weighting as processed by AdamATan2, not an optimizer-free equivalence of gradients. In both controls, baselines and treatments were trained with different implementations and computing environments.
+
+The longer episodic control extends episodic fine-tuning to $32{,}768$ updates. Its two matched differences favor refill by $+21.39$ and $+10.11$ points. These seeds were previously used to choose settings. The control sees approximately as many fresh examples but about twice as many row-steps; it is a descriptive exposure comparison, not independent confirmation at matched computation. None of these effects is added to the fine-tuning competition effect.
+
+The continuation control continues a solved slot with probability $0.5$ while retaining the $16$-step cap. Its K1-training criterion uses the K8 validation per-chain mean: final accuracy must be within five points of the highest validation accuracy observed during training, for both runs. Observed drops are $23.69$ and $17.21$ points. The K8-training criterion compares independent K1 with the corresponding base and permits at most a one-point loss; observed differences are $-2.25$ and $-1.51$ points. Both criteria fail. The degraded preliminary run was excluded in advance, and these continuations do not test a repair of that particular run.
+
+Table~\ref{tab:factor-contrasts} lists observed differences between three pairs of training configurations among the preliminary runs. The pairs differ in more than the named component: the eight-chain and one-chain runs use batches of $132$ and $480$ rows, and the sampled noise is not paired between the runs of a seed. The halt-exploration and anchor pairs have $4$ and $3$ of their $5$ seeds trained in different computing environments, so the environment is confounded with the component. Halt exploration changes independent K1 accuracy by $-1.11\pm2.46$ points and Q@8 by $-0.15\pm0.60$, so these five seeds give no evidence that the exploration coin helps or hurts accuracy. Anchoring chain~0 changes K1 by $+2.05\pm9.23$ points, a difference carried by one reference run, and changes Q@8 by $-2.30\pm1.21$ points. Training with eight chains instead of one gives $+38.18\pm20.69$ points of K1 accuracy from scratch, with the two configurations differing in batch size. None of these differences was prespecified as a family, and none enters the main claims.
+
+Table~\ref{tab:noise-scale} varies the inference noise scale $\tau$ on the healthy (seed~2) and degraded (seed~3) preliminary runs, using $1{,}024$ of the validation puzzles. In the healthy run no correct chain leaves a correct board at any $\tau$. In the degraded run the escape rate over steps $8$--$16$ is $12.48\%$ at $\tau=1$, $11.84\%$ at $\tau=0.5$ and $11.58\%$ at $\tau=0$, so correct chains still leave correct boards when the sampled perturbation is removed. Section~\ref{sec:readout-evidence} reports $12.7\%$ for the same run on all $2{,}048$ puzzles. On the same $1{,}024$ puzzles of the degraded checkpoint, chain~0 at step $16$ turns from wrong to correct on $\TauZeroGainDegraded$ puzzles and from correct to wrong on $\TauZeroLossDegraded$ when $\tau$ goes from $1$ to $0$, a net change of $\TauZeroNetDegraded$ points with a paired standard error of $\TauZeroSEDegraded$ points; the healthy checkpoint gives $\TauZeroGainHealthy$ and $\TauZeroLossHealthy$ puzzles, $\TauZeroNetHealthy\pm\TauZeroSEHealthy$ points. The table covers two checkpoints and does not test other scales or other runs.
+
+\subsection{Readout and trajectory diagnostics}
+
+Commit-x2 reads each chain at the first step with two consecutive positive correctness logits; chains that never commit use the final step. Q selection then compares the logits at each chain's own read step. Reading uses no answer label. The rule was first chosen from validation behavior and later prespecified as a descriptive secondary readout; its original validation recovery is post-hoc evidence. Table~\ref{tab:readout-scratch} reports every from-scratch readout. The within-rollout mean chain~0 changes are $+13.22\pm18.44$ points for winner replay, $-0.08\pm0.07$ for random chain, and $-0.94\pm1.13$ for mean loss. The rule is neutral on winner-replay run~0 and improves the other two readouts.
+
+Table~\ref{tab:fixed-step} asks whether commit-x2 is only an early read. In the four preliminary runs that did not degrade, no fixed step beats step $16$ for chain~0, and reading every chain at the step nearest the mean commit-x2 read step (step $6$ or $7$) loses $16.7$ to $18.2$ points ($73.29$ against $90.28\%$ in seed~0). Commit-x2 matches step $16$ within $0.20$ points in these runs while reading at a mean step of $6.4$ to $6.8$, because it reads each chain at its own step. In the degraded run (seed~3) the best fixed step is step~5, at $66.55\%$, and commit-x2 reaches $91.11\%$ against $48.24\%$ at step $16$. These are validation values from five checkpoints of one configuration, and the rule was chosen after seeing seed~3.
+
+\ReadoutScratchTable
+
+Figure~\ref{fig:readout-seeds}b places these changes beside the five repeat runs and the three Maze runs. Of these $\ReadoutRunsTotal$ runs, $\ReadoutRunsNearZero$ change by at most $0.2$ points in either direction, $\ReadoutRunsAboveOne$ gain more than one point, and $\ReadoutRunsBelowHalf$ mean-loss runs lose more than half a point. For winner-replay run~2, Q-selected accuracy in its readout changes from $93.65\%$ to $98.68\%$ and any-correct coverage from $96.53\%$ to $99.46\%$. These differences are smaller than its chain~0 change and concern distinct metrics. The readouts report totals over $2{,}048$ puzzles without puzzle identities, so the readout puzzle set cannot be confirmed to equal the primary test set. Joint per-puzzle fixed and commit-x2 outcomes are also absent; a net increase cannot reveal how many puzzles were rescued or harmed. All trajectories were computed through step~16, and the returned read step is not a measurement of saved computation.
+
+The degraded-run diagnostic uses validation data only, with eight chains per puzzle and $32$ steps. Within the $32$ steps, $96.50\%$ of chains are correct at some step, while correct-to-wrong escapes over steps eight to sixteen occur at $12.7\%$ per step. Escape also depends on dwell: the hazard at dwell three is $5.63\%$, rising to $\HazardDegradedSix\%$ (95\% interval $\HazardDegradedSixLo$--$\HazardDegradedSixHi$) at dwell six before declining. The four rising bins at dwell three through six contain $18{,}364$, $16{,}515$, $13{,}298$, and $9{,}866$ correct chain-steps. Because chains of one puzzle are not independent, the intervals in Figure~\ref{fig:trajectory-dwell}i resample puzzles with replacement ($2{,}000$ resamples). The healthy seed-2 run has no escape in any dwell bin of the $16$-step window, and the healthy seed-4 run stays at or below $\HazardHealthyFourMax\%$ in every dwell bin. Pooled over steps eight to sixteen without conditioning on dwell, the healthy escape rates are at most $0.12\%$ per step, the figure quoted in Section~\ref{sec:readout-evidence}. A training replay on $1{,}000$ puzzles has only $0.55$--$0.62\%$ of correct chain-steps at dwell at least three, compared with $69$--$83\%$ at evaluation. Training replay uses raw weights and the training process; evaluation uses EMA weights and a fixed rollout. Their mismatch identifies an underrepresented state region but is not a causal explanation of the degraded run, since healthy runs share it.
+
+Figure~\ref{fig:readout-dynamics} shows puzzle~0, chain~0 of the degraded run with snapshots at steps $1,3,7,16$. The chain is correct at steps $2$--$6$, commits at step~3, and first exits at step~7. Additional examples are puzzles $78$, $978$, and $447$, with the healthy seed-2 run as a reference. This selection was fixed before plotting; its pictures do not estimate a population frequency. Latent-state projections show the recorded trajectory and have no interpretation as descent on a learned energy.
+
+\subsection{Maze and Game-of-24}
+
+The Maze extension contains three CoRe and three TRM runs, each scored on $1{,}000$ test mazes. The CoRe K1 values are $73.70$, $59.50$, and $54.40\%$; TRM values are $42.40$, $15.30$, and $11.00\%$. The two models were trained in different computing environments and evaluated in the same one. TRM has only K1 measurements; its K8 and commitment metrics are unavailable. CoRe's same-rollout commit-x2 changes are $+7.70$, $+1.10$, and $+0.20$ points (mean $+3.00\pm4.10$); the resulting chain~0 accuracies are $81.00$, $60.50$, and $52.20\%$. Each training run contributes one evaluation. Mean Q-selected accuracy peaks at $K=8$ ($\MazeQEightMean\%$) and declines slightly at larger $K$, while any-correct coverage rises to $\MazeAnyThirtyTwoMean\%$ at $K=32$. Table~\ref{tab:maze-runs} lists every Maze run, and Table~\ref{tab:exposure} gives the fresh-example exposure behind the Sudoku comparisons.
+
+For Game-of-24, each of the four episodic $K=16$ runs selects a checkpoint on $95$ validation puzzles before testing on $409$ puzzles. Selected updates for runs $0$--$3$ are $38{,}000$, $58{,}012$, $65{,}104$, and $16{,}000$. K1 first-candidate values are $11.98$, $10.02$, $9.54$, and $6.36\%$. Verifier@8 is $30.81$, $26.41$, $25.67$, and $27.14\%$; Verifier@32 is $43.03$, $39.61$, $39.61$, and $39.36\%$. The verifier checks expression validity and the target symbolically, without held-out answer labels. First-candidate accuracy reads a fixed candidate rather than searching the pool.
+
+The other Game-of-24 configurations have one run each. For run~0, $K=16$ refill reaches $6.36\%$ K1 and $40.59\%$ Verifier@32, versus $11.98\%$ and $43.03\%$ for episodic batching. These descriptive outcomes do not support carrying the Sudoku refill gain over to this task. Table~\ref{tab:game24} preserves the different candidate counts and run counts; they are not combined with Sudoku into a common estimator.
+
+\EmpiricalAppendixTables
+
+\subsection{Additional measurements and visualizations}
+
+Figure~\ref{fig:training-exposure} separates exposure, residency, and post-solution dwell; these are empirical views of the training occupation measure rather than interchangeable budgets. Figure~\ref{fig:parameter-slices} shows measured task and correctness losses in parameter space; it does not assign an energy to a latent trajectory. Figure~\ref{fig:trajectory-dwell} places the fixed examples alongside the population dwell diagnostics. Figure~\ref{fig:depth-coverage} compares breadth and depth in the coverage measurements of the preliminary runs. Figure~\ref{fig:readout-seeds} keeps the repeat runs separate from the from-scratch competition and distinguishes each readout's own fixed comparator from the primary K1 and K8 results.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_training_exposure.pdf}
+\caption{\textbf{Training exposure, residency, and dwell.} (a,~b)~Smoothed fresh examples per update and slot residency in the five preliminary runs; the degraded run (seed~3) is highlighted. (c)~Fresh examples presented during fine-tuning with episodic, refill, loss-reweighted episodic, and longer episodic training; points are runs and bars their means. (d)~Share of correct chain-steps with dwell at least three for seeds $2,3,4$: raw-weight training replay versus EMA evaluation, which follow different sampling protocols (log scale). Fresh examples, updates, and row-steps are distinct budgets.}
+\label{fig:training-exposure}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_parameter_slices.pdf}
+\caption{\textbf{Measured parameter-space loss slices.} Each panel evaluates a loss on a $21\times21$ grid of perturbations $\theta+\alpha d_1+\beta d_2$ around the final EMA parameters of the healthy (seed~2) or degraded (seed~3) preliminary run, with filter-normalized random directions $d_1,d_2$, eight validation puzzles, four candidates, one supervision step, and common random numbers. The top row shows the task loss of the winning chain and the bottom row the correctness loss over all chains. Each row shares one logarithmic color scale; white lines are contours, $+$ marks the unperturbed parameters, and $\circ$ the grid minimum. Task-loss minima lie within $0.2$ of the unperturbed parameters along both directions, whereas the correctness loss reaches values $\SliceQRatioHealthy$ (healthy) and $\SliceQRatioDegraded$ (degraded) times below its unperturbed value elsewhere on the grid. Coordinates are parameter perturbations, not latent states, and no trajectory is drawn on these surfaces. The slices do not establish a monotone inference energy or identify the cause of the degraded run.}
+\label{fig:parameter-slices}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_trajectory_dwell.pdf}
+\caption{\textbf{Trajectories and dwell diagnostics of the preliminary runs.} (a--h)~PCA planes for the fixed puzzles $0,78,978,447$ of the degraded (seed~3) and a healthy (seed~2) run. Each plane is fitted separately, and its two components explain the stated share of variance, so distances are not comparable across panels. Gray lines are the $32$ chains; one chain is highlighted (green circles correct, orange squares wrong), triangles mark starts and diamonds final states; each subtitle counts the chains correct at step~16. (i)~Probability that a correct chain is wrong at the next step, by dwell, in the $16$-step window ($2{,}048$ validation puzzles, eight chains); bars are puzzle-level bootstrap 95\% intervals, truncated at the axis floor when they extend below it, and hollow markers at the floor denote bins with no observed escape. (j)~Probability of returning to a correct board after a wrong run within $32$ steps, for the degraded run with a bootstrap 95\% band, beside memoryless null models matched to its overall and per-puzzle rates. The selected examples and the population measurements answer different questions.}
+\label{fig:trajectory-dwell}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_depth_coverage.pdf}
+\caption{\textbf{Depth and breadth in the coverage measurements.} (a)~Share of validation puzzles with at least one correct chain among $K$ chains read at depth $T$, for preliminary run~0, estimated by exact thinning without replacement from $32$ chains; contours mark $50$, $90$, and $99\%$. (b)~Effective-depth identification for the same run with a linear fit. (c)~Coverage at fixed budgets of $16$, $32$, and $64$ chain-steps against depth, mean $\pm$ sample SD over preliminary runs $0,1,2$. These are coverage measurements under the recorded rollout and thinning protocol, not compute-matched comparisons or results of the competition experiments.}
+\label{fig:depth-coverage}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_readout_seeds.pdf}
+\caption{\textbf{Per-run readout effects and validation selection.} (a)~Chain-0 accuracy of the nine from-scratch runs at the fixed step~16 and under commit-x2, both within the same readout rollout. (b)~Commit-x2 minus fixed for every run with a commitment readout: the from-scratch runs, the five repeat runs, and three Maze runs (symmetric-log axis, linear within $\pm1$ point). (c)~Validation Q@8 during from-scratch training, one line per run. Primary K1 and K8 test results are never subtracted from readout values, and every trajectory was computed through step~16.}
+\label{fig:readout-seeds}
+\end{figure*}

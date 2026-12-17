@@ -1,0 +1,306 @@
+\section{Proofs}
+\label{full:app:proofs}
+
+Throughout, $\Tmax=16$ and Assumption~\ref{full:as:frozen} holds. $\{T\ge t\}$ is determined by the history before step $t$, and $\E[\varphi_t\mid T\ge t]$ is only used where $\bar\surv(t)>0$. Superscripts $\beta$ on $T,\surv$ are dropped when the policy is clear. Stationary occupation refers to frozen parameters and fresh independent residencies; conditioning on survival need not preserve independence between chains within a row.
+
+\subsection{Chains as a random dynamical system}
+
+\begin{proof}[Proof of Proposition~\ref{full:prop:rds}]
+\emph{(i)} For a row $v=z+\xi\odot(zW)$ the normalization gives $\|\mathrm{RMS}_\epsilon(v)\|^2=d\,m/(m+\epsilon)<d$ with $m=d^{-1}\|v\|^2$, for every $z$, $W$ and $\xi$. Put $A=\sqrt{L_sd}$ for $L_s$ latent positions. Define $B_0=A$, $B_j=\max_{\|u\|\le B_{j-1}+A+e}\|f_\theta(u)\|$ for the $n$ low-level updates ($e=\|E_\theta(x)\|$) and $B_H=\max_{\|u\|\le A+B_n}\|f_\theta(u)\|$; each maximum is finite by continuity on a compact ball, and none involves $W$. The set $\mathcal K_x=\{\|z_H\|\le B_H,\|z_L\|\le B_n\}$ is compact, and one cycle maps every finite state into it, including for later cycles with new noises. For fixed noise the cycle is continuous in the state, so for bounded continuous $h$ dominated convergence gives that $Ph(s)=\E h(\Phi(s,\xi))$ is continuous (the Feller property). For $s\in\mathcal K_x$ put $\nu_N=N^{-1}\sum_{t<N}\delta_sP^t$. By compactness a subsequence converges weakly to some $\pi$, and $|\int h\,d(\nu_NP-\nu_N)|\le2\|h\|_\infty/N$; since $Ph$ is continuous, $\pi P=\pi$ (Krylov--Bogoliubov; \citealp{meyn2009markov}).
+
+\emph{(ii)} $C_T-C_1=\sum_{t<T}(C_{t+1}-C_t)=\sum_{t<T}(u_t-d_t)$. Next $E_T\ge C_T$. If $E_T=1$ and $C_T=0$ there is $t<T$ with $C_t=1$ and $C_T=0$, hence at least one down-crossing, so $E_T-C_T=1\le\sum_td_t$; in all other cases $E_T-C_T=0$.
+\end{proof}
+
+\begin{proposition}[Contraction and horizon]\label{full:prop:rds-contract}
+Under the conditions of Proposition~\ref{full:prop:rds}(i), suppose that for a weighted norm $\|\cdot\|_\omega$ and some $0\le r<1$, $\E\|\Phi_\theta(s,x,\xi)-\Phi_\theta(s',x,\xi)\|_\omega^2\le r^2\|s-s'\|_\omega^2$ on $\mathcal K_x$ (the same noise for both arguments). Then
+(i)~$\pi_x$ is unique and $W_2(\mathrm{law}(s_t),\pi_x)\le r^{t-1}\Delta_{\rm W}$ with $\Delta_{\rm W}=W_2(\mathrm{law}(s_1),\pi_x)$;
+(ii)~with $\mathrm{Lip}_x$ the Lipschitz constant of the decoding margin $m_x$ in $\|\cdot\|_\omega$, for every $\delta>0$ and $t\ge1$,
+\begin{equation}
+\setlength{\jot}{4pt}
+\begin{aligned}
+e_t(\delta)&=r^{2(t-1)}\Delta_{\rm W}^2/\delta^2,\\
+p_x(t)&\ge\pi_x(m_x>\mathrm{Lip}_x\delta)-e_t(\delta),\\
+p_x(t)&\le\pi_x(m_x>-\mathrm{Lip}_x\delta)+e_t(\delta).
+\end{aligned}
+\label{full:eq:horizon}
+\end{equation}
+(iii)~If $\pi_x(m_x=0)=0$, then $p_x(t)\to\pi_x(m_x>0)$. If, additionally, $\pi_x(|m_x|\le u)\le A u^\alpha$ for small $u>0$, $\alpha>0$, and $0<r<1$, then
+\begin{equation}
+|p_x(t)-\pi_x(m_x>0)|
+=O\!\left(r^{2\alpha(t-1)/(\alpha+2)}\right).
+\label{full:eq:margin-rate}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{(i)} Let $\nu,\nu'$ be laws on $\mathcal K_x$ with an optimal $W_2$-coupling $(S,S')$ in $\|\cdot\|_\omega$, and apply the same noise $\xi$ to both. Then 
+\begin{equation*}
+\setlength{\jot}{4pt}
+\begin{aligned}
+W_2(\nu P,\nu'P)^2
+&\le\E\|\Phi(S,\xi)-\Phi(S',\xi)\|_\omega^2\\
+&\le r^2\E\|S-S'\|_\omega^2\\
+&=r^2W_2(\nu,\nu')^2.
+\end{aligned}
+\end{equation*} The space of laws on the closed set $\mathcal K_x$ with finite second moment is complete under $W_2$, so Banach's fixed-point theorem gives a unique invariant law $\pi_x$ and $W_2(\mathrm{law}(s_t),\pi_x)\le r^{t-1}W_2(\mathrm{law}(s_1),\pi_x)$ \citep{diaconis1999}.
+
+\emph{(ii)} Couple $s_t$ with $S\sim\pi_x$ optimally, so $\E\|s_t-S\|_\omega^2\le r^{2(t-1)}\Delta_{\rm W}^2$. Since $m_x$ is $\mathrm{Lip}_x$-Lipschitz, $\{m_x(S)>\mathrm{Lip}_x\delta\}\cap\{\|s_t-S\|\le\delta\}\subseteq\{m_x(s_t)>0\}$, and Markov's inequality bounds $\Pr(\|s_t-S\|>\delta)\le r^{2(t-1)}\Delta_{\rm W}^2/\delta^2$. This is the lower bound. All distances here use $\|\cdot\|_\omega$. Likewise $\{m_x(s_t)>0\}\cap\{\|s_t-S\|\le\delta\}\subseteq\{m_x(S)>-\mathrm{Lip}_x\delta\}$ gives the upper bound.
+
+\emph{(iii)} First let $t\to\infty$ in~\eqref{full:eq:horizon} with $\delta$ fixed, then let $\delta\downarrow0$; the boundary-mass condition makes the two limiting bounds equal. Under the quantitative condition,
+\begin{equation*}
+\setlength{\jot}{4pt}
+\begin{aligned}
+|p_x(t)-\pi_x(m_x>0)|
+&\le A(\mathrm{Lip}_x\delta)^\alpha
+   +\frac{r^{2(t-1)}\Delta_{\rm W}^2}{\delta^2}.
+\end{aligned}
+\end{equation*}
+Taking $\delta=r^{2(t-1)/(\alpha+2)}$ for sufficiently large $t$ proves~\eqref{full:eq:margin-rate}. If $\mathrm{Lip}_x=0$, the margin is constant and the conclusion is immediate.
+\end{proof}
+
+The boundary condition cannot be dropped: on $[0,1]$, the deterministic map $\Phi(s)=s/2$ contracts with $r=1/2$, but for $s_1=1$ and margin $m(s)=s$, $p_x(t)=1$ at every finite $t$ while its invariant law $\delta_0$ has $\pi_x(m>0)=0$. Thus Wasserstein convergence alone does not give accuracy convergence.
+
+\subsection{Proposition~\ref{full:prop:wta-objective}: what winner-take-all optimizes}
+
+\begin{proof}
+\emph{(i)} Under exact replay, the stored incoming carry, noise, unchanged parameters and identical forward computations reconstruct the state after the first $R-1$ cycles exactly; autodifferentiation treats that state as a constant and records the last cycle, the readout, the input encoding and the noise matrices. This is $\nabla_\theta\ell(\theta;\omega_J)$ for the local surrogate whose pre-last-cycle state is frozen at the reference parameters. Recomputing that prefix numerically does not differentiate its parameter dependence. Losses are almost surely distinct, so the winner $J$ is almost surely unique and, by continuity of the branches, remains the minimizer in a neighbourhood of $\theta$; there $\min_k\ell(\cdot;\omega_k)=\ell(\cdot;\omega_J)$ and the gradients coincide. At a tie the implementation takes the first-index branch, but differentiability of the minimum is then not asserted. This is an exact-arithmetic identity for the stated local surrogate. If finite precision reconstruction changes the prefix, logits or selected branch, it is an approximation; identical random inputs alone do not bound the gradient discrepancy.
+
+\emph{(ii)} Write $\ell=q_\theta(U)$ with $U$ uniform and $q_\theta$ nondecreasing. Then $\min_k\ell_k=q_\theta(\min_kU_k)$ and $\min_kU_k$ has density $K(1-u)^{K-1}$, which is the integral in~\eqref{full:eq:spectral}; the equivalent form $R_K=\int_0^\infty(1-F_\theta(y))^K\,dy$ follows from $\ell\ge0$ and independence. The minimum of the $K$ branches is Lipschitz in $\theta$ with an integrable constant, so differentiation and expectation commute by dominated convergence, and $\E\nabla_\theta\min_k\ell(\theta;\omega_k)=\nabla_\theta R_K$; by~(i) the left side is the expected replay gradient. For the winner's noise, write $\ell_1=\ell(\theta;\omega_1)$. For bounded measurable $g$ and continuous $F_\theta$,
+\begin{equation*}
+\setlength{\jot}{4pt}
+\begin{aligned}
+\E g(\omega_J)
+&=\sum_k\E[g(\omega_k)\mathbf 1\{J=k\}]\\
+&=K\E[g(\omega_1)(1-F_\theta(\ell_1))^{K-1}].
+\end{aligned}
+\end{equation*}
+The last equality conditions on $\omega_1$ and uses independence of its $K-1$ competitors. Almost surely distinct i.i.d.\ losses imply that this marginal law is atomless. These order-statistic formulas require the frozen i.i.d.\ law; they are not applied after conditioning on a row-level stopping event.
+
+\emph{(iii)} Since $a_k\ge0$, $e^{-\min a}\le\sum_ke^{-a_k}\le Ke^{-\min a}$, so $\hat p_K\in[e^{-\min a}/K,e^{-\min a}]$ and $\min_ka_k\le-\log\hat p_K\le\min_ka_k+\log K$. Taking expectations, $\E\min_ka_k=mR_K$. For the left side of~\eqref{full:eq:iwae}, exchangeability gives $\E\hat p_K=\E e^{-a_1}=p^{\rm loc}$, and Jensen's inequality for $-\log$ gives $\E[-\log\hat p_K]\ge-\log p^{\rm loc}$. Further $\nabla(-\log\hat p_K)=-\sum_k\nabla e^{-a_k}/\sum_je^{-a_j}=\sum_kw_k\nabla a_k$ with $w=\mathrm{softmax}(-a)$. For $k\ne J$, $w_k\le e^{-(a_k-a_J)}\le e^{-\gamma}$, so $\|w-e_J\|_1=2\sum_{k\ne J}w_k\le2(K-1)e^{-\gamma}$. Here $\gamma$ is a total-loss gap. If instead $\gamma_\ell$ denotes the per-token gap, $\gamma=m\gamma_\ell$. For $m=81$, $\gamma_\ell\ge0.1$ and $K=8$, the bound is $14e^{-8.1}<0.005$. For comparison, with $K=2$ and total gap $\gamma=0.1$, the exact distance is $2/(1+e^{0.1})\simeq0.950$; the token count does not sharpen that fixed-total-gap example.
+\end{proof}
+
+\subsection{Theorem~\ref{full:thm:occupation} and Corollary~\ref{full:cor:order}}
+
+\begin{proof}[Proof of Theorem~\ref{full:thm:occupation}]
+\emph{Refill.} Fix a slot. Its timeline is a sequence of cycles; cycle $c$ holds one example $X_c$, runs for $T_c\le\Tmax$ updates and contributes $\varphi_{c,1},\dots,\varphi_{c,T_c}$. Under Assumption~\ref{full:as:frozen} the cycles are i.i.d., $T_c$ is bounded and $\sum_{t\le T_c}|\varphi_{c,t}|$ is integrable. By the strong law for renewal--reward processes (time averages, so no lattice condition is needed) the long-run average of the slot's statistic per update converges almost surely to $\E[\sum_{t\le T}\varphi_t]/\E[T]$, and the number of cycles started per update to $1/\E[T]$. Moreover 
+\begin{equation*}
+\setlength{\jot}{4pt}
+\begin{aligned}
+\E\sum_{t\le T}\varphi_t
+&=\sum_t\E[\varphi_t\mathbf 1\{T\ge t\}]\\
+&=\sum_t\bar\surv(t)\E[\varphi_t\mid T\ge t].
+\end{aligned}
+\end{equation*} An update averages over the $B$ slots with weight $1/B$ and every slot has the same limit, so~\eqref{full:eq:occupation} holds with $w^\rf_t=\bar\surv^\rf(t)/\E[T^\rf]$. Taking $\varphi_t=\mathbf 1\{X=x\}$ gives $\occ^\rf(x,t)=p(x)\surv^\rf_x(t)/\E[T^\rf]$; fresh examples per update are $B/\E[T^\rf]$ and the rows processed are $B$ by construction.
+
+\emph{Episodic.} Episodes are i.i.d.\ cycles of $\tau=\max_{i\le B}T_i\ge1$ updates, with $T_i$ drawn under the base rule. At step $t\le\tau$ the update averages over the set $A_t=\{i:T_i\ge t\}$ of $n_t=|A_t|$ rows. By renewal--reward the long-run average per update equals $\E[\sum_{t\le\tau}\hat\varphi_t]/\E[\tau]$ with $\hat\varphi_t=n_t^{-1}\sum_{i\in A_t}\varphi_{i,t}$ on $\{n_t\ge1\}$. Conditioned on the set $A_t$ the rows in it are i.i.d.\ from the law of a row given $T\ge t$, so $\E[\hat\varphi_t\mid A_t]=\E[\varphi_t\mid T\ge t]$ on $\{A_t\ne\emptyset\}$. Hence $\E[\mathbf 1\{n_t\ge1\}\hat\varphi_t]=\Pr(n_t\ge1)\E[\varphi_t\mid T\ge t]$ with $\Pr(n_t\ge1)=1-(1-\bar\surv^\ep(t))^B$, and $\E[\tau]=\sum_t\Pr(\tau\ge t)=\sum_t\Pr(n_t\ge1)$. This is~\eqref{full:eq:weights}. For $\varphi_t=\mathbf 1\{X=x\}$ the same conditioning gives $\Pr(X=x\mid T\ge t)=p(x)\surv^\ep_x(t)/\bar\surv^\ep(t)$, hence $\occ^\ep(x,t)=p(x)\surv^\ep_x(t)c_B(\bar\surv^\ep(t))/\E[\tau]$ with $c_B(s)=(1-(1-s)^B)/s=\sum_{j<B}(1-s)^j$. An episode draws $B$ fresh examples over $\E[\tau]$ updates and processes $\sum_tn_t=\sum_iT_i$ rows, in expectation $B\,\E[T^\ep]$.
+
+\emph{(iv)} If $T\equiv\Tmax$ then $\bar\surv\equiv1$, $\tau=\Tmax$, $w^\ep_t=w^\rf_t=1/\Tmax$, and since all slots start halted at the same update they stay synchronized under refill, so every update of both policies holds $B$ rows at a common step. Both process $B$ rows per update with row weight $1/B$ and draw $B/\Tmax$ fresh examples per update. At the other extreme, an always-halt base rule gives episodic weights $w^\ep_1=1$ and $w^\ep_t=0$ for $t\ge2$, with $B$ fresh examples per update; refill with the veto instead has $w^\rf_t=\surv_\varepsilon(t)/\E_\varepsilon[T]$ and $B/\E_\varepsilon[T]$ fresh examples per update. These are frozen-process time averages, not identities for a changing model at each update.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{full:cor:order}]
+(a)~Under a common law $\pi_B(t)=\bar\surv(t)c_B(\bar\surv(t))$, so $w^\ep_t/w^\rf_t=\frac{\E[T]}{\E[\tau]}c_B(\bar\surv(t))$. The function $c_B$ is nonincreasing in $s$ and $\bar\surv$ is nonincreasing in $t$, so the ratio is nondecreasing in $t$. Both vectors sum to one. Under the refill weights, the covariance of the nondecreasing likelihood ratio with $\mathbf 1\{t\ge t_0\}$ is nonnegative, giving the stated tail inequality. Zero-survival steps have zero weight under both laws and are omitted from the ratio. If the head requests a halt at every reached nonterminal step, then under the base rule $\bar\surv^\ep(1)=1$ and $\bar\surv^\ep(t)=0$ for $t\ge2$, so $\pi_B(t)=0$ for $t\ge2$, $\E[\tau]=1$ and $\sum_{t\ge2}w^\ep_t=0$. Under refill with the veto $\bar\surv^\rf(t)=\surv_\varepsilon(t)$ and by Theorem~\ref{full:thm:floor}(ii) with equality $\sum_{t\ge2}w^\rf_t=1-1/\E_\varepsilon[T]>0$ (approximately $\thFloorNuTwo$ at the stated numerical parameters).
+
+(b)~Apply Theorem~\ref{full:thm:occupation} with $\varphi_t=g_t$, the replay gradient plus the Q gradient of one row at step $t$: the frozen-process long-run mean raw gradient is $\sum_tw^\beta_t\E[g_t\mid T^\beta\ge t]$. Under exact replay, Proposition~\ref{full:prop:wta-objective}(i) identifies the replay gradient of a row as $\nabla\min_k\ell^{\rm loc}_{t,k}$, and the Q gradient is $\nabla L_{Q,t}$, which involves only the head parameters because the head input is detached. The gradients are dominated by an integrable Lipschitz constant (Assumption~\ref{full:as:frozen}), so differentiation and conditional expectation commute, which gives $\nabla_{\theta'}\mathcal L_\beta(\theta';\theta)|_{\theta'=\theta}$. The weights $w^\beta_t$, the joint survival-conditioned state law, the detached prefix, and the correctness labels are all fixed at $\theta$. Differentiating $\mathcal L_\beta(\theta;\theta)$ along both arguments would add terms absent from replay. The argument uses the samplewise part of Proposition~\ref{full:prop:wta-objective}, so no conditional independence of chains is needed.
+\end{proof}
+
+\subsection{Theorem~\ref{full:thm:floor} and Proposition~\ref{full:prop:selfconfirm}}
+
+\begin{proof}[Proof of Theorem~\ref{full:thm:floor}]
+A slot halts at step $t<\Tmax$ only if the base rule fires and no veto occurs, where the veto is $\{\text{explore}\}\cap\{M>t\}$ with $M\sim\mathrm{Unif}\{2,\dots,\Tmax\}$. Both draws are independent of the past and of the base rule, so $\Pr(\text{veto})=\varepsilon\Pr(M>t)=\varepsilon(\Tmax-t)/(\Tmax-1)=v_\varepsilon(t)$, and $\Pr(T\ge t+1\mid T\ge t,\mathcal F_t)\ge v_\varepsilon(t)$ whatever the base rule is. At $t=\Tmax$ the cap halts. Induction gives $\surv_x(t)\ge\surv_\varepsilon(t)=\prod_{s<t}v_\varepsilon(s)$, with equality when the base rule fires at every step, and summing over $t$ gives~(i).
+
+(ii)~For $0<\varepsilon\le1$, every $\surv_\varepsilon(t)>0$. Let $R_t=\bar\surv(t)/\surv_\varepsilon(t)$. The conditional continuation lower bound implies
+\begin{equation*}
+\setlength{\jot}{4pt}
+\begin{aligned}
+\frac{R_{t+1}}{R_t}
+&=\frac{\bar\surv(t+1)/\bar\surv(t)}{v_\varepsilon(t)}\\
+&\ge1,\\
+&\qquad 1\le t<\Tmax.
+\end{aligned}
+\end{equation*}
+Writing $w^0_t=\surv_\varepsilon(t)/\E_\varepsilon[T]$, the refill weights are $w^\rf_t=w^0_tR_t/\E_{w^0}R_t$. Hence
+\begin{equation*}
+\setlength{\jot}{4pt}
+\begin{aligned}
+\sum_{t\ge d}(w^\rf_t-w^0_t)
+&=\frac{\operatorname{Cov}_{w^0}
+  (R_t,\mathbf 1\{t\ge d\})}{\E_{w^0}R_t}\\
+&\ge0.
+\end{aligned}
+\end{equation*}
+Indeed, twice the covariance is
+$\sum_{i,j}w^0_iw^0_j(R_i-R_j)
+(\mathbf 1\{i\ge d\}-\mathbf 1\{j\ge d\})$, whose terms are nonnegative. This proves every depth threshold in~\eqref{full:eq:floor-all-depths}. If $\varepsilon=0$, the floor puts all mass at step one and the conclusion is immediate. For $0<\varepsilon<1$ and $2\le d\le\Tmax$, equality forces $R_i=R_j$ for every $i<d\le j$, hence $R_t\equiv R_1=1$. At each reached step the continuation probability is
+$v_\varepsilon(t)+(1-v_\varepsilon(t))\Pr(\text{base does not halt}\mid T\ge t)$; equality with $v_\varepsilon(t)<1$ forces the base to halt almost surely. The converse is immediate.
+
+(iii)~Let $N_c\ge1$ be the number of completed residencies and $n_U\le B$ the number in progress after update $U$. With ages $a_j$ for those in progress, counting entries when first processed gives
+\begin{equation*}
+\setlength{\jot}{4pt}
+\begin{aligned}
+F_U&=N_c+n_U,\\
+BU&=N_c\bar T_U+\sum_{j=1}^{n_U}a_j,\\
+BU-F_U\bar T_U&=\sum_{j=1}^{n_U}(a_j-\bar T_U).
+\end{aligned}
+\end{equation*}
+Since $a_j,\bar T_U\in[1,\Tmax]$, the absolute value is at most $B\Tmax$. For episodic batching, let $C\ge1$ episodes be complete and let $r$ updates of the next episode have been processed, with $0\le r<\Tmax$. Then
+\begin{equation*}
+\setlength{\jot}{4pt}
+\begin{aligned}
+U&=C\bar\tau_U+r,\\
+F_U&=B(C+\mathbf 1\{r>0\}),\\
+BU-F_U\bar\tau_U
+&=B\bigl(r-\mathbf 1\{r>0\}\bar\tau_U\bigr),
+\end{aligned}
+\end{equation*}
+which gives the asserted bound. A claim that $F_U$ differs from $BU/\bar\tau_U$ by at most $B$ is false: after completed length-one episodes, process fifteen steps of a length-sixteen episode. The discrepancy is then $14B$. Neither sample mean is defined before the first corresponding completion.
+
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{full:prop:selfconfirm}]
+For $q\le0$ and $C=1$, $\mathrm{BCE}(q,1)=\log(1+e^{-q})\ge\log2$. Let $E_k=\{C_{t,k}=1,q_{t,k}\le0\}$. By Markov's inequality under $\Pr(\cdot\mid T\ge t)$, $\Pr(E_k\mid T\ge t)\le\E[\mathrm{BCE}_{t,k}\mid T\ge t]/\log2$, and summing these bounds gives $\sum_{k\le K}\Pr(E_k\mid T\ge t)\le Kb_t/\log2$ without any independence or exchangeability assumption. The union bound gives $\Pr(C_{t,J}=1,q_{t,J}\le0\mid T\ge t)\le\Pr(\cup_kE_k\mid T\ge t)\le\Ktr b_t/\log2$. Halting at $t<\Tmax$ happens iff $q_{t,J}>0$ and no veto occurs; the veto is independent of the past and of $q$, so 
+\begin{equation*}
+\setlength{\jot}{4pt}
+\begin{aligned}
+\Pr(\text{halt at }t\mid T\ge t)
+&=(1-v_\varepsilon(t))\Pr(q_{t,J}>0\mid T\ge t)\\
+&\ge(1-v_\varepsilon(t))
+  \bigl(p_t-\Ktr b_t/\log2\bigr),
+\end{aligned}
+\end{equation*} because $\Pr(q_{t,J}>0\mid T\ge t)\ge p_t-\Pr(C_{t,J}=1,q_{t,J}\le0\mid T\ge t)$. At $t=\Tmax$ the forced cap halts with probability one; the product for $\E[T]$ uses only earlier steps. Because $1-\bar\surv(t+1)/\bar\surv(t)=\Pr(\text{halt at }t\mid T\ge t)$ and a probability is at least the positive part of a lower bound, $\bar\surv(t+1)/\bar\surv(t)\le1-(1-v_\varepsilon(t))(p_t-\Ktr b_t/\log2)_+$; multiplying and summing gives the bound on $\E[T]=\sum_t\bar\surv(t)$. Under refill the long-run per-update Q loss is, by Theorem~\ref{full:thm:occupation} with $\varphi_t$ the mean BCE over chains, $\bar L_Q=\sum_tw^\rf_tb_t\ge w^\rf_1b_1=b_1/\E[T]$.
+\end{proof}
+
+\subsection{Propositions~\ref{full:prop:pool} and~\ref{full:prop:exchange}}
+
+\begin{proof}[Proof of Proposition~\ref{full:prop:pool}]
+(i)~Given $x$ the chains are i.i.d.\ Bernoulli($p_x$), so $\Pr(c=0\mid x)=(1-p_x)^K$ and $\Single=\E p_x$.
+
+(ii)~Write $1-\Anyat{K}=\int_0^1(1-u)^K\,dG(u)$. If $G(u)=u^aL(u)$ with $L$ slowly varying at $0$, Karamata's Tauberian theorem for Laplace--Stieltjes transforms \citep[Thm.~1.7.1]{bingham1987regular} gives $\int e^{-su}dG(u)\sim\Gamma(a+1)G(1/s)$ as $s\to\infty$. For $u\in[0,1]$, $(1-u)^K\le e^{-Ku}$, and for $u\le\delta\le1/2$, $(1-u)^K\ge e^{-K(1+\delta)u}$ because $\log(1-u)\ge-u(1+u)$. The part $u>\delta$ is exponentially small, hence $o(K^{-a}L(1/K))$ for positive slowly varying $L$. Hence for every $\delta$,
+put $b_K=K^a(1-\Anyat{K})/L(1/K)$. Then
+\begin{equation*}
+\setlength{\jot}{4pt}
+\begin{aligned}
+\Gamma(a+1)(1+\delta)^{-a}
+&\le\liminf_{K\to\infty}b_K\\
+&\le\limsup_{K\to\infty}b_K\\
+&\le\Gamma(a+1),
+\end{aligned}
+\end{equation*} and $\delta\downarrow0$ gives~\eqref{full:eq:tail}. If $G(0)=\pi_0>0$ then $(1-p)^K\downarrow\mathbf 1\{p=0\}$ and bounded convergence gives the limit $\pi_0$. For $p\sim\mathrm{Beta}(a,b)$, 
+\begin{equation*}
+\setlength{\jot}{4pt}
+\begin{aligned}
+\E(1-p)^K
+&=\frac{B(a,b+K)}{B(a,b)}\\
+&=\frac{\Gamma(a+b)\Gamma(b+K)}
+        {\Gamma(b)\Gamma(a+b+K)}\\
+&\sim\frac{\Gamma(a+b)}{\Gamma(b)}K^{-a}.
+\end{aligned}
+\end{equation*}
+
+(iii)~A wrong decoded answer has at least one token whose true-class probability is at most $1/2$ (the tokens are scored by a normalized categorical), hence $\ell\ge\log2/m$. So $\{\forall k:C_k=0\}\subseteq\{\min_k\ell_k\ge\log2/m\}$ and Markov's inequality, followed by averaging over inputs, gives $1-\Anyat{K}\le m\E_xR_K(x)/\log2$. For variable numbers $m_x$ of scored tokens, the valid replacement is $\E[m_x\min_k\ell_k]/\log2$; a constant-$m$ bound must not be used without that restriction. Next, $c=K$ implies $C_1=1$, so $\Pr(c=K)\le\Pr(C_1=1)=\Single$ by exchangeability, and $\Pr(0<c<K)=\Pr(c\ge1)-\Pr(c=K)\ge\Anyat{K}-\Single$. Finally take binary one-token prediction with true-class probability $e^{-\ell}$. Predictor A has $\ell=0.2$ surely (correct, $\Single=1$). Predictor B has $\ell=0.01$ with probability $0.3$ and $\ell=1$ otherwise, independently across chains ($\Single=0.3$). Then $R_8(B)=0.01+0.99\cdot0.7^8\approx0.0671<0.2=R_8(A)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{full:prop:exchange}]
+(i)~Absorption identifies ``correct at $T$'' with $\tau_x\le T$. Chains are conditionally i.i.d., so $\Pr(\text{no chain correct by }T\mid x)=\Pr(\tau_x>T)^K=e^{-K\lambda_xg(T)}$, and averaging over $x$ gives $\psi(Kg(T))$ with $\psi(s)=\E e^{-s\lambda_x}$, the Laplace transform of a probability law, which is completely monotone by Bernstein's theorem.
+(ii)~In the continuous allocation relaxation with $N\ge\Tmax$, $K=N/T\ge1$ and the failure rate is $\psi(Ng(T)/T)$. If $\lambda_x$ is not almost surely zero, $\psi$ is strictly decreasing, so minimizing failure means maximizing $g(T)/T$, which depends neither on $N$ nor on $\psi$. If $g$ is concave with $g(0)=0$ then $g(T)/T$ is nonincreasing and $T^*=1$; if $g$ is convex, $g(T)/T$ is nondecreasing and $T^*=\Tmax$; at an interior maximum of differentiable $g(T)/T$ we have $g'(T)T-g(T)=0$. For integer allocation, at each feasible depth the largest admissible pool is $K=\lfloor N/T\rfloor$; maximizing its argument of $\psi$ gives the stated integer rule. If all rates vanish, every allocation ties. On any tested grid whose depths divide $N$, the integer criterion also reduces to maximizing $g(T)/T$. Outside such a grid an increasing ratio alone does not determine the integer optimum. For example, take $\lambda_x=1$, $g(t)=\max(t-1,0)/15$, and $N=24$. Then $g(T)/T=(1-1/T)/15$ increases on $[1,16]$, yet three depth-eight chains have effective width $7/5$ and one depth-sixteen chain has effective width $1$. Independent unit-exponential draws $E_k$ and indicators $\mathbf 1\{E_k\le g(t)\}$ realize the specified absorbing law.
+For the population inverse, strict decrease gives $\psi(\kappa)=\psi(Kg(T))$ iff $\kappa=Kg(T)$ on the nonnegative domain. When $\lambda_x=1$ the reference curve is $\psi(s)=e^{-s}$. At target failure $e^{-3/2}$, interpolating $\log\kappa$ linearly against $-\log\psi$ between widths one and two gives $\log\kappa=(\log 1+\log 2)/2$. The estimate is therefore $\sqrt{2}$, whereas the target $e^{-3}$ returns the grid point three exactly. These two targets correspond to the same $g(12)=3/4$ at widths two and four.
+
+(iii)~Immediate from $\psi(s)\sim Cs^{-a}$ and $g(T)>0$ fixed.
+(iv)~Write $c=\Delta g\ge0$. The population first-hit survival is $\Pr(\tau_x>t)=\psi(g(t))$; no assumption that $g(t_0)=0$ is needed. For $s=g(t-1)$ the discrete pooled hazard is $1-\psi(s+c)/\psi(s)$. By Cauchy--Schwarz, $\psi((s_1+s_2)/2)^2\le\psi(s_1)\psi(s_2)$; continuity gives log-convexity. Thus $\log\psi(s+c)-\log\psi(s)$ is nondecreasing in $s$, and the pooled hazard is nonincreasing. For each individual puzzle the corresponding discrete hazard is $1-e^{-\lambda_xc}$, whereas $\lambda_xc$ is its cumulative-hazard increment.
+
+\end{proof}
+
+\begin{proposition}[Coverage error from departures from absorption]
+\label{full:prop:pool-flux}
+For a fixed evaluation horizon $T$ and conditionally i.i.d.\ chain trajectories, let
+\begin{equation*}
+\setlength{\jot}{4pt}
+\begin{aligned}
+h_x(T)&=\Pr(\tau_x>T\mid x),\\
+r_x(T)&=\Pr(\tau_x\le T,\ C_T=0\mid x),\\
+A_{\rm ever}(K,T)&=\Pr(\exists k\le K,\ t\le T:C_{t,k}=1).
+\end{aligned}
+\end{equation*}
+Without an absorption assumption, the final-time coverage deficit satisfies
+\begin{equation}
+\setlength{\jot}{4pt}
+\begin{aligned}
+D_{K,T}&:=A_{\rm ever}(K,T)-\Anyat{K}(T)\\
+&=\E_x[(h_x(T)+r_x(T))^K-h_x(T)^K],\\
+D_{K,T}&\ge0,\\
+D_{K,T}&\le\min\left\{1,\ K\E\sum_{t<T}d_t\right\}.
+\end{aligned}
+\label{full:eq:pool-flux-error}
+\end{equation}
+If the first-hit survival model of Proposition~\ref{full:prop:exchange} holds, its final-time failure approximation has the explicit error
+\begin{equation*}
+1-\Anyat{K}(T)=\psi(Kg(T))+D_{K,T}.
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+For one chain, never being correct by $T$ and being correct at some step but wrong at $T$ are disjoint events whose union is $\{C_T=0\}$. Thus $1-p_x(T)=h_x(T)+r_x(T)$. Conditional independence gives all-chain final failure $(h_x+r_x)^K$ and all-chain never-hit probability $h_x^K$. Subtracting and averaging proves the identity. For $0\le a\le b\le1$,
+\begin{equation*}
+\setlength{\jot}{4pt}
+\begin{aligned}
+b^K-a^K
+&=(b-a)\sum_{j=0}^{K-1}b^{K-1-j}a^j\\
+&\le K(b-a)b^{K-1}\\
+&\le K(b-a).
+\end{aligned}
+\end{equation*}
+Consequently $D_{K,T}\le K\E_xr_x(T)$. Proposition~\ref{full:prop:rds}(ii) gives $r_x(T)\le\E[\sum_{t<T}d_t\mid x]$, and $D_{K,T}\le1$ is trivial. Under the first-hit model, $\E h_x(T)^K=\psi(Kg(T))$, proving the last statement.
+\end{proof}
+
+Eq.~\eqref{full:eq:pool-flux-error} is a direct finite-horizon consequence of the flux identity and conditional independence. It quantifies the approximation needed when using an absorbing model for a network with measured down-crossings; small per-chain churn need not give a small uniform error as $K$ grows.
+
+For conditionally independent trajectories with different laws, write $h_{x,k}=\Pr(\tau_k>T\mid x)$ and $r_{x,k}=\Pr(\tau_k\le T,C_{T,k}=0\mid x)$. The same partition of the failure event gives
+\begin{equation*}
+\begin{aligned}
+D_{K,T}&=\E_x\left[\prod_{k=1}^K(h_{x,k}+r_{x,k})-\prod_{k=1}^Kh_{x,k}\right],\\
+0\le D_{K,T}&\le\min\left\{1,\sum_{k=1}^K\E\sum_{t<T}d_{t,k}\right\}.
+\end{aligned}
+\end{equation*}
+The product bound follows by telescoping one factor at a time, since all factors lie in $[0,1]$. Common conditional trajectory laws recover the powers in Eq.~\eqref{full:eq:pool-flux-error}. For example, two independent deterministic paths $(1,0)$ and $(1,1)$ have zero pool deficit; using the first path's $h=0,r=1$ in a common-law power would incorrectly give one.
+
+\subsection{Generation, information and ranking}
+
+\begin{proposition}[Generation, information and ranking]\label{full:prop:selector}
+Fix an evaluation law and a deterministic tie-breaking rule. Let $\mathcal I$ be a sigma-field containing $\sigma(p_1,\dots,p_K)$ for the scores $p_k=\mathrm{sigmoid}(q_k)$, let $\eta_k=\Pr(C_k=1\mid\mathcal I)$, $V^*=\E\max_k\eta_k$, $\Delta=\E K^{-1}\sum_k\KL(\Bern(\eta_k)\,\|\,\Bern(p_k))$ and $\mathcal R_Q=V^*-\Qat{K}$. Then $\Qat{K}=\Anyat{K}-G_{\rm info}-\mathcal R_Q$ with $G_{\rm info}=\Anyat{K}-V^*\ge0$ and $\mathcal R_Q\le\min\{1,\sqrt{2K\Delta}\}$. Here $\Delta$ is excess conditional log-loss relative to the Bayes probabilities for $\mathcal I$, on this same evaluation law. If $\mathcal I$ contains the input and decoded boards and correctness is measurable from them (e.g., a sound constraint verifier on uniquely solvable Sudoku), then $G_{\rm info}=0$. This says nothing about whether those probabilities are representable by the implemented prefix-only head.
+\end{proposition}
+
+\begin{proof}
+Because $\mathcal I\supseteq\sigma(p_1,\dots,p_K)$ the selected index $I_Q=\argmax_kp_k$ is $\mathcal I$-measurable, so $\Qat{K}=\Pr(C_{I_Q}=1)=\E\eta_{I_Q}$ and $\mathcal R_Q=\E[\max_k\eta_k-\eta_{I_Q}]\ge0$. Let $j^*$ be a measurable maximizer of $\eta_k$; since $p_{I_Q}\ge p_{j^*}$, $\max_k\eta_k-\eta_{I_Q}\le|\eta_{j^*}-p_{j^*}|+|p_{I_Q}-\eta_{I_Q}|\le2\max_k|\eta_k-p_k|$. Pinsker's inequality for Bernoulli laws, $\KL(\Bern(a)\|\Bern(p))\ge2(a-p)^2$, yields pointwise $\max_k\eta_k-\eta_{I_Q}\le\sqrt{2\sum_k\KL(\eta_k\|p_k)}$; taking expectations, Jensen's inequality gives $\mathcal R_Q\le\sqrt{2K\Delta}$, and trivially $\mathcal R_Q\le1$. The conditional expected BCE is $H(\eta_k)+\KL(\Bern(\eta_k)\|\Bern(p_k))$, so the stated KL is exactly conditional excess log-loss; the entropy $H(\eta_k)$ vanishes only when correctness is measurable from $\mathcal I$. Since $C_k\le\max_jC_j$, $\eta_k\le\E[\max_jC_j\mid\mathcal I]$ and $G_{\rm info}=\Anyat{K}-V^*\ge0$. By definition $\Qat{K}=V^*-\mathcal R_Q=\Anyat{K}-G_{\rm info}-\mathcal R_Q$. If $\mathcal I$ contains $x$ and the decoded boards and the correctness of a board is a function of them, $\eta_k=C_k$ and $V^*=\E\max_kC_k=\Anyat{K}$.
+\end{proof}
+
+
+To see why the information field matters, take two candidates with identical constant scores and exactly one correct, each index being correct with probability $1/2$. For $\mathcal I=\sigma(p_1,p_2)$, $\eta_1=\eta_2=1/2$, so $\Anyat{2}=1$, $V^*=1/2$ and $G_{\rm info}=1/2$. Observing verifiable decoded boards can make this gap zero, but the constant-score head has not thereby improved. Likewise, a training occupation-weighted BCE cannot be substituted for evaluation $\Delta$ without assumptions connecting the two laws.
+
+\subsection{Propositions~\ref{full:prop:linearization} and~\ref{full:prop:margin-ball}: local linearization}
+
+\begin{proof}[Proof of Proposition~\ref{full:prop:linearization}]
+For a single injection followed by a learned block, the ordinary chain rule gives both $A=J_fA_{\rm inj}$ and $B=J_fB_{\rm inj}$. Applying that rule successively gives the displayed full-stage products, with each noise derivative propagated through all later stages; $B\Sigma_\xi B^\top$ uses the joint noise covariance. For~\eqref{full:eq:taylor}, expand $(\delta,\xi)\mapsto\Phi(s^\star+\delta,x,\xi)-\Phi(s^\star,x,0)$ to second order at $(0,0)$; the first-order terms are $A\delta+B\xi$ and the remainder is bounded by $C_2$ times the sum of the three mixed quadratic terms because the second partials are bounded by $C_2$ on $U\times V$ and the segment of expansion stays there. With $\xi=\varsigma\eta$, the three terms scale as $\|\delta\|^2$, $\varsigma\|\delta\|\|\eta\|$ and $\varsigma^2\|\eta\|^2$. At $\varsigma=1$ there is no small-noise parameter; a local derivative bound does not control unbounded Gaussian draws outside $V$. A bounded-noise invariant-ball argument therefore requires an additional support restriction and is not a certificate for the Gaussian process used in training.
+
+(i)~If $\rho(A)<1$ then $\rho(A\otimes A)=\rho(A)^2<1$, so the Neumann series $\sum_{k\ge0}A^k\otimes A^k$ converges absolutely and $\mathrm{vec}\,\Sigma=(I-A\otimes A)^{-1}\mathrm{vec}(B\Sigma_\xi B^\top)$ is the unique solution of the Lyapunov equation; each term of the series is positive semidefinite. (ii)~Left-multiply the Lyapunov equation by a left eigenvector $v^*$ and right-multiply by $v$: $(|\lambda|^2-1)v^*\Sigma v=-v^*Qv$. If $|\lambda|>1$ and $v^*Qv>0$, no positive-semidefinite solution exists; in one dimension the algebraic solution is $\Sigma=-Q/(|\lambda|^2-1)<0$. If $|\lambda|=1$ and $v^*Qv>0$, the equality is inconsistent. If $v^*Qv=0$, this scalar condition is compatible, but other directions may still be inconsistent. For example, $A=I$, $Q=0$ admits every positive-semidefinite $\Sigma$, while adding a separate excited expanding direction destroys positive-semidefinite solvability.
+
+(iii)~From zero initial covariance, $\Sigma_t=\sum_{k=0}^{t-1}A^kQ(A^\top)^k$. In Jordan coordinates for $J=\lambda I+N$ of size $r$, $J^k=\sum_{j=0}^{r-1}\binom{k}{j}\lambda^{k-j}N^j$. At $|\lambda|=1$, excitation in the highest-order generalized direction ($Q_{rr}>0$ in this block's coordinates) gives a nonzero leading covariance term of order $k^{2r-2}$. Summing gives $\Theta(t^{2r-1})$ for the trace of the covariance projected onto this block. For example, the direct sum of the displayed neutral block and the scalar block $[2]$, with independent unit noise in the last coordinate, has expanding-coordinate variance $\sum_{k<t}4^k=(4^t-1)/3$; its full covariance has exponential growth. If that direction is unexcited, the leading term can vanish: for the displayed size-two block, $Q=e_2e_2^\top$ gives first-coordinate variance $\sum_{k<t}k^2=t(t-1)(2t-1)/6$, whereas $Q=e_1e_1^\top$ gives $\Sigma_t=t e_1e_1^\top$. These statements concern the linear model, not the bounded nonlinear process.
+
+Finally, vectorizing the algebraic equation shows that uniqueness is equivalent to invertibility of $I-A\otimes A$; the eigenvalues of $A\otimes A$ are $\lambda_i\lambda_j$. A resonant pair with product one, as in $A=\mathrm{diag}(2,1/2)$, makes it singular. A nonresonant expanding spectrum can instead give a unique algebraic solution that is not positive semidefinite. Stability is sufficient for the convergent stationary-covariance series, but compatibility and algebraic uniqueness outside that regime are separate questions.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{full:prop:margin-ball}]
+(i)~If $\|\delta_t\|<\gamma/L$, the coverage premise puts $s_t=s^\star+\delta_t$ in $U_L$, where $|m_x(s_t)-m_x(s^\star)|\le L\|\delta_t\|$, so $m_x(s_t)\ge\gamma-L\|\delta_t\|>0$. At $\|\delta_t\|=\gamma/L$ the lower bound is $0$ and strict positivity is not certified. Outside the certified ball no general statement holds: $m_x(s^\star+\delta)=\gamma-L\|\delta\|$ satisfies the premise exactly and is negative for $\|\delta\|>\gamma/L$; for a general $L$-Lipschitz margin the same radius only turns the lower bound negative. (ii)~The contrapositive of~(i) gives $\{C_t=0\}\subseteq\{\|\delta_t\|\ge\gamma/L\}$. Markov's inequality applied to the stated second moment gives the probability bound. This argument requires Lipschitz control only inside the certified ball. (iii)~is the standing scope: none of $L$, $\gamma$, the coverage premise or $\Sigma$ is measured for the trained network, and the Lyapunov model neglects $R_t$, which is not guaranteed small at unit noise amplitude and is controlled only on the stated local domain.
+\end{proof}
+
+\subsection{Propositions~\ref{full:prop:commit-id},~\ref{full:prop:dwell-product} and~\ref{full:prop:order-stat}: readout identities}
+
+\begin{proof}[Proof of Proposition~\ref{full:prop:commit-id}]
+If $S>T$ (including $S=\infty$) then $\rho=T$ and both sides of~\eqref{full:eq:commit-identity} are $0$; if $S\le T$ then $\rho=S$ and both sides are $C_S-C_T$. If $S>T$ the indicator vanishes and $\min(S,T)=T$. If $S=T$, the indicator equals one and the correctness difference is zero. These cases establish the equality of the indicator and $\min(S,T)$ forms. For the decomposition, on $\{S\le T\}$ the pair $(C_S,C_T)$ takes four values, giving $+1$, $-1$, $0$, $0$; on $\{S>T\}$ both counts vanish, and the two events are disjoint. The tail-sum formula $\E[X]=\sum_{t\ge1}\Pr(X\ge t)$ applied to $X=\min(S,T)\in\{1,\dots,T\}$ gives $\E[\min(S,T)]=\sum_{t=1}^T\Pr(S\ge t)$ since $\{\min(S,T)\ge t\}=\{S\ge t\}$ for $t\le T$. If $q_t>0\iff C_t=1$ then $S$ finite implies $C_S=1$, so $\mathrm{harm}\equiv0$ and $C_{x2}=C_{\min(S,T)}\ge C_T$, with strict inequality exactly when $S\le T$ and $C_T=0$. A departure followed by a return before $T$ gives zero gain. Nothing in the argument uses the joint law of $(q,C)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{full:prop:dwell-product}]
+Condition on the first-hit event $\{\tau=t_0\}$ with the ideal head, the base rule fires at every correct step. $D\ge d$ requires continuation at steps $s=t_0,\dots,t_0+d-2$; with absorption each such step is a correct step at which the base rule fires, so continuation is exactly the veto event $\{E_s=1\}\cap\{M_s>s\}$ of probability $v_\varepsilon(s)=\varepsilon(\Tmax-s)/(\Tmax-1)$, and independence of the redrawn pairs gives the product. Without absorption, continuation at step $s$ still requires the veto event, but the chain must additionally stay correct through the window; the veto draws are independent of the correctness process, so the probability factorizes into the product and the stated stay probability conditional on $\{\tau=t_0\}$, which is at most one. When the veto product is positive, equality holds iff this conditional probability is one on the specified window; global absorption is not necessary. Residency exceeds dwell because the base rule does not fire on incorrect steps: such a chain is simply not halted.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{full:prop:order-stat}]
+Pathwise monotonicity is immediate and survives any dependence structure because the minimum over more candidates is smaller. For i.i.d.\ losses, $R_K-R_{K+1}=\E[(m_K-\ell)^+]$ with $m_K$ the incumbent minimum and $\ell$ the new candidate, and $\E[(X-Y)^+]=\int\Pr(Y\le y<X)\,dy$; independence turns the integrand into $(1-F(y))^KF(y)$. Nonnegativity is pointwise, and $(1-F)^K$ decreases in $K$, so the increments decrease: discrete convexity. For the counterexample direction, completely antithetic candidates with marginals $\{0.2,0.9\}$ at half each give $R_1=0.55$ and $R_2=0.20$, against $R_2=0.375$ under independence: the sign of the increment is unchanged, its value is not, and the integral representation requires the product form that only independence gives.
+\end{proof}

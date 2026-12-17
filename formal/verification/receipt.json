@@ -1,0 +1,2255 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "theorems": {
+    "CoRe.Architecture.select_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.embed_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.join_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.join_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.high_join": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.low_join": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.lowStep_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.highStep_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.iterate_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.post_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.lowProduct_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.post_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.rows_coordinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.rows_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.inject_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.cycle_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.splitJac": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.step_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.cycle_skeleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.step_skeleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.smooth_composite_nondifferentiable_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.continuous_post": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.actual_trap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.continuous_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Architecture.continuous_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Blocks.shift_power": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Blocks.shift_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Blocks.shift_nilpotent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Blocks.top_energy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Blocks.critical_block": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Blocks.resonant_diagonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Blocks.expanding_coordinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Blocks.project_covariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Blocks.projected_critical_block": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Chain.run_zero_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Chain.propagate_diag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Chain.run_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Chain.jac_expansion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Chain.run_derivative_upto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Chain.jac_blocks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.ComplexRMS.real_spectrum_complexify": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.ComplexRMS.hermitian_complexify": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.ComplexRMS.complex_spectrum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.ComplexRMS.radius_transport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.ComplexRMS.rms_entries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.ComplexRMS.rms_hermitian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.ComplexRMS.coordinate_spectrum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.ComplexRMS.coordinate_radius": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.ComplexRMS.sphere_radius": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.ComplexRMS.origin_radius": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Coverage.measurable_covered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Coverage.covered_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Coverage.failure_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Coverage.failure_power": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Coverage.mixture_event": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Coverage.integrable_kernel_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Coverage.reliability_and_coverage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Coverage.one_chain_flux": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Coverage.flux_heterogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Coverage.flux_mixture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Coverage.flux_iid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Coverage.flux_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Coverage.rightAt_meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Coverage.ever_meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Coverage.rightAt_sub_ever": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Coverage.lost_subset_down": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Coverage.flux_downcrossing_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Coverage.absolute_restart_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Coverage.departure_then_return": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Differential.rms_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Differential.rms_fixed_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Differential.rmsJac_sphere": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Differential.sphere_radial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Differential.sphere_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Differential.origin_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Differential.origin_expansion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Differential.raw_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Differential.injection_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Differential.learned_composition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Differential.skeleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Differential.hadamard_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Differential.raw_coordinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Differential.tangent_dimension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Differential.sphere_eigenspace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Differential.sphere_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Differential.sphere_spectral_radius": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Differential.origin_spectral_radius": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Differential.euclidean_tangent_multiplicity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Differential.rowMatrix_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Differential.paper_raw_coordinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Differential.hadamard_diagonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Differential.paper_injection_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Dynamics.rms_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Dynamics.continuous_rms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Dynamics.compact_trap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Dynamics.continuous_lowUpdates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Dynamics.continuous_cyclePost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Dynamics.flux_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Dynamics.ever_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Dynamics.feller": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Dynamics.expectation_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Dynamics.integral_cesaro": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Dynamics.exists_invariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Episodic.measurable_cell": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Episodic.active_row_on_cell": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Episodic.active_average_on_cell": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Episodic.mem_cell_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Episodic.active_average": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.effective_chains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.tilted_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.integrable_moment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.derivative_moment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.completely_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.continuous_at_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.allocation_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.allocation_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.interior_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.integer_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.laplace_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.laplace_strictAnti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.zero_rates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.optimal_allocation_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.breadth_asymptotic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.adjacent_logconvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.pooled_hazard_decreases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.individual_hazard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.final_failure_correction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.absorbing_failure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.unique_effective_width": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.zero_rates_nonidentification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.divisible_budget_score": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.burnIn_ratio_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.integer_burnIn_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Exchange.exact_grid_interpolation_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Feedback.reached_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Feedback.signal_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Feedback.signal_le_requests": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Feedback.stopped_residency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Feedback.first_loss_schedule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Feedback.upper_tends_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Feedback.zero_veto_upper_tends_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Fresh.threshold_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Fresh.draw_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Fresh.above_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Fresh.veto_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Fresh.history_continuation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Fresh.measurable_tick": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Fresh.tick_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Fresh.independent_ticks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Fresh.dwell_with_fresh_veto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Fresh.sticky16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Fresh.stopping_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Fresh.reversal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Fresh.synchronized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Halting.survival_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Halting.survival_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Halting.independent_continuation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Halting.product_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Halting.expected_length_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Halting.cross_products": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Halting.normalized_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Halting.rounded_depth_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Halting.rounded_depth_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Halting.cast_ref16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Halting.cast_mean16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Halting.refill_edge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Halting.episodic_edge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Halting.logitLoss_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Halting.missed_correct_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Halting.minimum_above": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Halting.floor_equality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Halting.equality_forces_base_halt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Halting.winner_miss_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Halting.independent_halt_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Halting.integral_mean_logits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Halting.expected_length_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Halting.first_loss_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Joint.pack_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Joint.pack_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Joint.projection_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Joint.stageNoise_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Joint.full_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Joint.coordinates_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Joint.stacked_covariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Joint.covariance_entry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Joint.joint_remainder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Joint.scaled_noise_covariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Jordan.partial_sum_theta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Jordan.choose_scaled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Jordan.covariance_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Jordan.unipotent_power": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Jordan.scaled_unipotent_power": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Jordan.energy_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Jordan.continuous_energy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Jordan.energy_real_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Jordan.energy_unit_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Jordan.covariance_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Jordan.projected_trace_theta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Jordan.drift2_power": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Jordan.first_variance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Jordan.size_two_cubic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Jordan.size_two_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Linearization.term_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Linearization.covariance_iterates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Linearization.spectral_power_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Linearization.stable_covariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Linearization.projection_congruence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Linearization.projection_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Linearization.lyapunov_eigenmode": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Linearization.neutral_excited_impossible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Linearization.expanding_excited_impossible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Linearization.scalar_expanding_solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Linearization.neutral_nonunique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Linearization.lyapunov_vec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Linearization.lyapunov_unique_iff_invertible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.LocalDomain.derivatives_of_C2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.LocalDomain.gaussian_unbounded_fourth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.LocalDomain.bounded_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.LocalDomain.coarse_ball_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.LocalDomain.coarse_ball_smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.LogTail.slope_of_increments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.LogTail.interpolate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.LogTail.failure_exponent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Margin.lower_on_closedBall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Margin.positive_on_ball": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Margin.sharp_model_lipschitz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Margin.sharp_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Margin.sharp_exterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Margin.failure_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Margin.second_moment_eq_trace_add_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Moments.linear_L2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Moments.linear_covariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Moments.independent_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Moments.actual_recursion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Occupation.clock_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Occupation.clock_completed_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Occupation.lt_clock_next": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Occupation.completed_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Occupation.completed_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Occupation.physical_sandwich": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Occupation.physical_limit_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Occupation.renewal_reward_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Occupation.started_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Occupation.batch_exposure_rate_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Occupation.cutCovariance_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Occupation.normalized_tail_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Occupation.equality_on_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Occupation.activeProbability_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Occupation.batchFactor_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Occupation.common_law_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Occupation.common_law_weight_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Occupation.full_survival": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Occupation.no_survival": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Occupation.cycle_integral_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Occupation.uniform_depth_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.alive_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.episode_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.episode_survival": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.sum_until": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.mean_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.episode_mean_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.processed_in_episode": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.mean_processed_in_episode": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.puzzle_occupation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.stopped_sum_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.stopped_sum_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.row_renewal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.vector_row_renewal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.row_average_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.row_average_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.episodic_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.refill_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.episodic_renewal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.processed_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.refill_batch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.episodic_vector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.replay_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.frozen_on_stratum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.frozen_objective_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.objective_coordinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.gradient_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.refill_gradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Policy.episodic_gradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.PoolRisk.binary_decoding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.PoolRisk.lower_risk_lower_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.PoolRisk.partial_pool": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.PoolRisk.wrong_token": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.PoolRisk.wrong_chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.PoolRisk.token_bound_variable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.PoolRisk.min_mean_loss_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.PoolRisk.token_bound_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.PoolRisk.antithetic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.PoolRisk.constant_score": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.PoolRisk.iid_population_flux": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.PoolRisk.heterogeneous_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Readout.firstCommit_eq_some": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Readout.firstCommit_eq_none": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Readout.readStep_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Readout.commit_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Readout.commit_at_endpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Readout.oracle_no_harm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Readout.uncommittedBefore_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Readout.expected_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Readout.sum_ticks_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Readout.expected_readStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Readout.single_eq_expected_count_div_of_equal_marginals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Readout.equal_marginals_of_equivariant_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Readout.unequal_read_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Readout.hit_inter_dwell_eq_rectangle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Readout.given_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Readout.dwell_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Readout.dwell_product_upper_and_equality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Readout.dwell_product_of_absorption": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Readout.nonabsorbing_dwell_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.RegularVariation.failure_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.RegularVariation.failure_tendsto_atom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.RegularVariation.benchmark_exponential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.RegularVariation.beta_moment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.RegularVariation.beta_asymptotic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.RegularVariation.minimum_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.RegularVariation.minimum_scale_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Sampled.past_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Sampled.path_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Sampled.path_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Sampled.state_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Sampled.recursion_covariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Sampled.initial_ae_constant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Sampled.zero_covariance_recursion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Sampled.covariance_posSemidef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Selection.excess_bce": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Selection.bernoulli_pinsker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Selection.le_maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Selection.maximum_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Selection.maximum_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Selection.ranking_gap_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Selection.measurable_maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Selection.select_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Selection.selected_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Selection.selected_conditional_expectation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Selection.unit_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Selection.cond_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Selection.information_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Selection.full_information": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Selection.decomposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Selection.population_ranking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Selection.mean_excess_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Selection.selector_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.SpectralRisk.quantile_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.SpectralRisk.measurable_quantile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.SpectralRisk.weight_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.SpectralRisk.density_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.SpectralRisk.density_supported": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.SpectralRisk.minimum_pushforward": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.SpectralRisk.spectral_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Stopping.length_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Stopping.length_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Stopping.alive_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Stopping.alive_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Stopping.measurable_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Stopping.measurable_request": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Stopping.measurable_draw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Stopping.measurable_veto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Stopping.fill_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Stopping.fill_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Stopping.network_request_adapted": [
+      "propext"
+    ],
+    "CoRe.Stopping.alive_fill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Stopping.feature_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Stopping.feature_fill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Stopping.feature_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Stopping.draw_map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Stopping.transition_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Stopping.positive_reach": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Stopping.winner_residency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Tail.of_slowly_varying": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Tail.polynomial_majorant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Tail.cutoff_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Tail.cutoff_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Tail.exponential_tail_kernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Tail.exact_transform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Tail.failure_regular_variation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Tail.failure_asymptotic_equivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Tail.required_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Tail.required_asymptotic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Tail.required_pool_asymptotic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Taylor.line_remainder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Taylor.mixed_curvature": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Taylor.local_mixed_remainder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Taylor.noise_scaling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Transport.product_coupling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Transport.exists_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Transport.optimal_couples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Transport.optimal_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Transport.cost_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Transport.W₂_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Transport.W₂_separates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Transport.measurable_sync": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Transport.marginal_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Transport.sync_couples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Transport.synchronous_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Transport.W₂_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Transport.invariant_unique_and_geometric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Transport.marginal_event": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Transport.event_sandwich": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Transport.accuracy_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Transport.small_ball_tends_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Transport.accuracy_limit_of_geometric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Transport.accuracy_geometric_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.Transport.boundary_atom_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WinnerLaw.measurable_cell": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WinnerLaw.cell_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WinnerLaw.winner_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WinnerLaw.no_atoms_of_distinct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WinnerLaw.winner_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WinnerLaw.exp_81_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WinnerLaw.fixed_total_gap_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.best_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.le_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.best_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.best_lipschitz_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.exact_replay_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.frozen_risk_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.survival_eq_one_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.iid_minimum_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.integrable_best_iid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.iid_risk_survival": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.integrable_survival": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.integrable_survival_pow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.iid_increment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.iid_diminishing_increments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.dependent_risk_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.dependent_risk_monotone_extended": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.iid_increment_event": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.partition_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.exp_le_partition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.likelihood_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.likelihood_sandwich": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.sum_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.softmax_one_hot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.likelihood_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.jensen_neg_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoRe.WTA.expected_likelihood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "theorem_count": 441,
+  "missing_axiom_reports": [],
+  "unexpected_axioms": {},
+  "source_sha256": {
+    "CoRe\\Architecture.lean": "4fe4f295ad6813b9e426fdad0e84e6a8c8ea61fd3a36f7af54d1b256035e61aa",
+    "CoRe\\ArchitectureTrap.lean": "730145589e0f08a201e76f1997318f0b398c0fe0af0dff53951339a835661aa9",
+    "CoRe\\Blocks.lean": "735d6329e0353091166a607bd845fcd25500de6640209e448f4876354e4a21e3",
+    "CoRe\\Chain.lean": "db36d0bc6576f861fba97cdf6fe60396a2048b05c319e1a60cd8707b299aad74",
+    "CoRe\\ComplexRMS.lean": "3db2f1b1c49f2556be5b5ccd12a27d1b1d6611ec743e0d0cf2ef15d00bc8a632",
+    "CoRe\\Coverage.lean": "8cc536c8341fb27b270439841038710f9a6ed4fd261368f379942cd059eeab75",
+    "CoRe\\Differential.lean": "a6c0f62bbf16d50fa0b887d84373538a8b71b2117c9e3d025e2114601b7477e7",
+    "CoRe\\Dynamics.lean": "78dcc6130fca2a5183fd04fc1276294a1ef8a0ff06304c49fbd1abcc2cf0e095",
+    "CoRe\\Episodic.lean": "9654a3862b7abd9e3a97391e4d8f012175fa1dfcecc1abb96486d1dee49a6c0c",
+    "CoRe\\Exchange.lean": "d2d3bc59b0383350955420bbcd3bb274f6a60a657a0eeaed3d79b1a9a16d776c",
+    "CoRe\\Feedback.lean": "b699b185e186fc7588b865a26f6b75abeb116723b80adf5b61a1ae5e7cbd2360",
+    "CoRe\\Fresh.lean": "57cf32ef22edf0e808b57ca8dd925dbb21a4d12671ea0d43cbae8e83efb68c40",
+    "CoRe\\Halting.lean": "36a964ca79ecb2e809f59f6e824daf0a7b517fca8ff19ca4baea938e5d892923",
+    "CoRe\\Joint.lean": "eeed300c850c388001103f605f6e5a3e2b3dc3dd7c2d14c24ae74d6883b4b6b7",
+    "CoRe\\Jordan.lean": "0d37a6f693cfce886d44d609242daed064f162aa54831d6f70c2d61693deb7dd",
+    "CoRe\\Linearization.lean": "2e437b1ee86a4cca43fb9cbc2ebfaaa406d04e69bfabc340a2176b72cafaa356",
+    "CoRe\\LocalDomain.lean": "b49e31fe1ef9a8666f02f56591be706f1e67d311750328519b04cf91e5e8dc14",
+    "CoRe\\LogTail.lean": "755d5e72a35fddb85e6052770a68a3d4b48ece2a47d1d9fef2d0296409102e24",
+    "CoRe\\Margin.lean": "7bbeb1f565159e25bff15f7c5c64462b27ed62d4571208fc82b838a1a9e1f681",
+    "CoRe\\Moments.lean": "85d947478dd0df0280de9becf5861941f6742218416ea91637f0ce901593166c",
+    "CoRe\\Occupation.lean": "a2520f0e95b9e9064cf3bae9d7c69e6f8921341fe0a7367dda7d6753d1cfe1a0",
+    "CoRe\\Policy.lean": "7a1f6ab857a9745cd162d6e249088b81b54d2706d473e4edc470ccef2d7c1d6f",
+    "CoRe\\PoolRisk.lean": "6a3cb41d1852c1ea31c25c041a0b9133203e673ace9ed95918eac92096080c66",
+    "CoRe\\Readout.lean": "80a65d945d88bc548708dc836c58397c2a01872cc6bfcb55691352b305edc68a",
+    "CoRe\\RegularVariation.lean": "db83d86fd2d6b3305d407bde70769c148adb8ff285d500655b019b4082729758",
+    "CoRe\\Sampled.lean": "dc18b9fd30eace0224077df727f23a57140f86d7a4c6a7227af0f43df63d2e04",
+    "CoRe\\Selection.lean": "ee24c7e3240f9e60154550518278aa7b22f86ebaa70eb9deb46a5f3edfa79547",
+    "CoRe\\SpectralRisk.lean": "114bbc38f343f2531e5627d667039e82dc850cf3a94d2a4ca5234e3a18a623fd",
+    "CoRe\\Stopping.lean": "31dde76a392f364064c6978da11887baa45b1c0555a193ca7172162e48bdcbb8",
+    "CoRe\\Tail.lean": "a1a761ef2836fcd29a6bc72d982570da2af20046ea8603cbf9eb67579b592661",
+    "CoRe\\Taylor.lean": "60728128b60266c2d8aaf63a10d3bef070f1ffe67f0b25e546af60c5f24eb54f",
+    "CoRe\\Transport.lean": "fad1e1799fdb7317bfa17e48b24b498b67fd1a6ca538b66573e3de30e4637d54",
+    "CoRe\\WinnerLaw.lean": "9af301e33285cb5db761af20126ea2913a3aea7a28b515941c8608b0317398b8",
+    "CoRe\\WTA.lean": "fe901dd4d00075f3e8a99399aef6fa2e090efad19ae56348f5f0171299a244ca",
+    "CoRe.lean": "18f1e9d88e0c79e8a456d2f9b604a1e9a40823faeffccff8acbfaf2112e9e5bc",
+    "lean-toolchain": "a0ada3782cd088719516bbfdf37b9e7032230e211bf424b85d952ee650c51091",
+    "lakefile.toml": "7f2ff9bb97edfef8174826afe4b0b40c72c6d752174244162492db56c7f92830",
+    "lake-manifest.json": "0754d5ba8f586ed45504e78b53b0f4f14f9c6d16d3415b415379edb0d102ab53",
+    "verify.py": "89a4456ca082fbb86dca5bb261984afd2bf43212ae751fdde7a9e14caded7488"
+  },
+  "kernel_and_axiom_check_passed": true,
+  "sources_unchanged_during_audit": true,
+  "coverage_is_a_separate_requirement": true
+}

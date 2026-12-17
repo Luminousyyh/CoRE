@@ -1,0 +1,68 @@
+\documentclass{article}
+% Keep local figure filenames out of the public and review PDFs.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\relax\fi
+\usepackage{microtype}
+\usepackage{graphicx,booktabs,multirow}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{hyperref}
+\usepackage[preprint]{icml2027}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{algorithm,algorithmic}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{hypothesis}{Hypothesis}
+\input{sections/macros}
+\input{sections/legacy_numbers}
+\input{sections/result_numbers}
+\input{sections/result_tables}
+\input{sections/appendix_tables}
+\providecommand{\MethodCandidate}{A}
+\icmltitlerunning{Competitive Recursive Reasoners}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[1]
+\begin{document}
+\twocolumn[
+\icmltitle{Competitive Recursive Reasoners:\texorpdfstring{\\}{ }Learning from Competing Trajectories and Reading Out Their Answers}
+\hypersetup{pdfauthor={Yuhao Yao},pdftitle={Competitive Recursive Reasoners: Learning from Competing Trajectories and Reading Out Their Answers}}
+\begin{icmlauthorlist}
+\icmlauthor{Yuhao Yao}{zju}
+\end{icmlauthorlist}
+\icmlaffiliation{zju}{Zhejiang University}
+\icmlcorrespondingauthor{Yuhao Yao}{yaoyuhao03@zju.edu.cn}
+\icmlkeywords{recursive reasoning, winner-take-all, stochastic trajectories, adaptive computation}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+\input{sections/intro}
+\input{sections/related}
+\input{sections/formulation}
+\input{sections/method}
+\input{sections/theory}
+\input{sections/experiments}
+\input{sections/discussion}
+\label{end:main}
+\clearpage
+\section*{Impact Statement}
+\input{sections/impact}
+\section*{AI Disclosure Statement}
+\input{sections/ai_disclosure}
+\bibliography{refs}
+\bibliographystyle{icml2027}
+\clearpage
+\appendix
+\onecolumn
+\input{appendix/theory_full}
+\input{appendix/proofs_full}
+\input{appendix/verification}
+\input{appendix/empirical}
+\end{document}

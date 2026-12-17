@@ -1,0 +1,5 @@
+# Data tables and figures, Python 3.11 or 3.12 recommended
+numpy>=1.26,<3
+pandas>=2.1,<4
+matplotlib>=3.8,<4
+

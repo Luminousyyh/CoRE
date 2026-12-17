@@ -1,0 +1,10 @@
+* text=auto eol=lf
+formal/** -text
+crrm_lab/** -text
+repairs/** -text
+third_party/** -text
+paper/data/** -text
+paper/template/** -text
+*.pdf binary
+*.npz binary
+

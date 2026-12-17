@@ -1,0 +1,50 @@
+\section{What Training Selects and Readout Retains}
+\label{sec:theory}
+The following results isolate three operations in CoRe. They concern fixed parameters and integrable statistics; the optimizer changes these parameters between updates. Full statements, proofs and formal correspondence are in Appendices~\ref{app:full-theory}--\ref{app:checks}.
+
+\paragraph{Winner replay changes the objective.}
+Let $\ell(\theta;\omega)$ denote the loss of the differentiable last cycle with incoming carries and earlier cycles held fixed. At the reference parameters, define $J=\argmin_{k\le K}\ell(\theta;\omega_k)$.
+\begin{proposition}[Local winner objective]\label{prop:wta-objective}
+With differentiable candidate losses and a unique winner at the reference point, identical reconstructed prefixes and random inputs, and exact replay at unchanged parameters, the replay gradient equals $\nabla_\theta\min_k\ell(\theta;\omega_k)$. Under a frozen i.i.d. candidate law, integrable loss, almost-sure differentiability and unique winners at that point, and a local integrable Lipschitz envelope, its expectation differentiates
+\begin{equation}
+\label{eq:main-wta}
+\begin{aligned}
+R_K(\theta)&=\E\min_k\ell(\theta;\omega_k)\\
+&=\int_0^1Q_\theta(u)K(1-u)^{K-1}\,du,
+\end{aligned}
+\end{equation}
+where $Q_\theta$ is the loss quantile function.
+\end{proposition}
+Increasing $K$ changes the loss functional toward its lower tail. This is the optimistic multiple-choice objective \citep{guzmanrivera2012,lee2016mcl,letzelter2024wta}, applied to noise paths of one network. Survival conditioning can couple candidates, so the i.i.d. representation need not hold for an active training pool. The samplewise branch identity remains valid. Finite precision replay approximates it; detached prefixes, winner indices and halt decisions are not differentiated. Equation~\eqref{eq:main-wta} therefore describes a local frozen-law target.
+
+\paragraph{Batching changes training occupation.}
+For policy $\beta$, let $T^\beta\le H$ be a row's residency and $S_\beta(t)=\Pr(T^\beta\ge t)$. For episodic batching put $\tau=\max_{i\le B}T_i^{\ep}$.
+\begin{theorem}[Frozen occupation]\label{thm:occupation}
+Under fixed parameters and i.i.d. complete row trajectories across rows and renewals, with $1\le T^\beta\le H$ and integrable per-residency rewards, the physical-update average of $\varphi_t$ converges almost surely to the sum below (only terms with $S_\beta(t)>0$ are used):
+\begin{equation}
+\begin{aligned}
+&\sum_{t=1}^{H} w_t^\beta\E[\varphi_t\mid T^\beta\ge t],\\
+w_t^{\rf}&=\frac{S_{\rf}(t)}{\E T^{\rf}},\qquad
+w_t^{\ep}=\frac{1-(1-S_{\ep}(t))^B}{\E\tau}.
+\end{aligned}
+\label{eq:main-occupation}
+\end{equation}
+Fresh-example rates are $B/\E T^{\rf}$ and $B/\E\tau$ per update, respectively.
+\end{theorem}
+These weights explain why matching update counts does not match exposure. Under a common halting law, episodic batching puts relatively more weight on later depths. Exploration changes that law, so this ordering cannot be transferred directly to policies with different veto rules.
+
+\begin{corollary}[Exploration floor]\label{thm:floor}
+For the independently redrawn veto in Section~\ref{sec:method}, let $v(t)=\varepsilon(H-t)/(H-1)$ and $S_\varepsilon(t)=\prod_{s<t}v(s)$. Every base policy satisfies $\E T\ge\sum_{t=1}^{H}S_\varepsilon(t)$. Always requesting halting attains equality.
+\end{corollary}
+At $H=16,\varepsilon=0.1$, this floor is approximately $1.1102$ steps. It limits residency and exposure; it does not guarantee that deep steps train enough to generalize.
+
+\paragraph{Coverage and retention are different events.}
+For a conditionally i.i.d. final-step pool, $1-\Anyat{K}=\E_x(1-p_x)^K$ where $p_x$ is single-chain correctness. Absorption makes first-hit and final-step coverage equal. More generally, a chain can reach a correct answer and end wrong; its probability is their single-chain coverage difference.
+\begin{proposition}[Readout accounting]\label{prop:readout}\label{prop:pool}\label{prop:commit-id}
+For any correctness path $C_t$, let $E_H=\mathbf1\{\exists t\le H:C_t=1\}$ and $d_t=\mathbf1\{C_t=1,C_{t+1}=0\}$. Then
+\begin{equation}
+0\le E_H-C_H\le\sum_{t<H}d_t.
+\end{equation}
+For commit-x2 at $\rho$, $C_\rho-C_H=\mathrm{resc}-\mathrm{harm}$, where $\mathrm{resc}=\mathbf1\{C_\rho=1,C_H=0\}$ and $\mathrm{harm}=\mathbf1\{C_\rho=0,C_H=1\}$.
+\end{proposition}
+The identity imposes no sign on the benefit. A commit at $H$ contributes zero, and a net accuracy difference alone does not identify the two counts. The model needs a useful joint law of correctness and score. Section~\ref{sec:readout-evidence} measures the available contrasts; its validation example shows one pathwise failure of final-step reading.

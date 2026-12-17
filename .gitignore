@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.lake/
+paper/build/
+paper/evidence/
+paper/figures/*.png
+paper/sections/legacy_audit_numbers.tex
+formal/verification/*.log
+*.pt
+*.pth
+*.safetensors
+.env
+
